@@ -22,7 +22,7 @@ function Test-Adresse([string]$Adresse) {
 function Get-AdressesTailscale {
     [Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces() |
         Where-Object Name -match 'Tailscale' |
-        ForEach-Object { $_.GetIPProperties().UnicastAddresses.Address.ToString() }
+        ForEach-Object { $_.GetIPProperties().UnicastAddresses } | ForEach-Object { "$($_.Address)" }
 }
 
 # « tailscale » dans la config désigne l'adresse de l'interface Tailscale du poste
@@ -52,11 +52,11 @@ function Read-Etat([string]$Chemin) {
 }
 
 # Décide la réponse et journalise. Chemin = URL brute : /a/../etat n'est pas normalisé, il vaut 404.
-function Invoke-Requete($Config, [string]$Methode, [string]$Chemin, [string]$Client, [string]$Local) {
+function Invoke-Requete($Config, [string]$Methode, [string]$Chemin, [string]$Client, [string]$Local, [string]$Hote = $Local) {
     $route = ($Chemin -split '\?')[0]
     $r = @{ Code = 200; Type = 'text/plain'; Corps = '' }
-    # Seconde barrière : l'adresse d'arrivée doit être une de celles écoutées, quoi que fasse http.sys.
-    if (-not (Test-Adresse $Client) -or $Config.ecoute -notcontains ($Local -replace '^::ffff:')) { $r.Code = 403 }
+    # Arrivée et en-tête Host (contre le DNS rebinding : http.sys accepte tout Host) doivent être des adresses écoutées.
+    if (-not (Test-Adresse $Client) -or $Config.ecoute -notcontains ($Local -replace '^::ffff:') -or $Config.ecoute -notcontains ($Hote -replace ':\d+$')) { $r.Code = 403 }
     elseif ($Methode -cne 'GET') { $r.Code = 405 }
     elseif ($route -cne '/' -and $route -cne '/etat') { $r.Code = 404 }
     else {
@@ -71,7 +71,7 @@ function Invoke-Requete($Config, [string]$Methode, [string]$Chemin, [string]$Cli
         }
     }
     try {
-        if (-not (Test-Path $Config.journal)) {
+        if (-not (Test-Path (Join-Path $Config.journal '.gitignore'))) {
             $null = New-Item -ItemType Directory -Force $Config.journal
             Set-Content (Join-Path $Config.journal '.gitignore') '*'
         }
@@ -91,12 +91,13 @@ function Start-Samm($Config) {
     Write-Host "Sàmm en lecture seule : $($ecoute.Prefixes -join '  ') (Ctrl+C pour arrêter)"
     try {
         while ($true) {
-            $attente = $ecoute.GetContextAsync()
-            while (-not $attente.Wait(500)) { }   # rend la main à Ctrl+C
-            $ctx = $attente.Result
+            $ctx = $null
             try {
+                $attente = $ecoute.GetContextAsync()
+                while (-not $attente.Wait(500)) { }   # rend la main à Ctrl+C
+                $ctx = $attente.Result
                 $q = $ctx.Request
-                $r = Invoke-Requete $Config $q.HttpMethod $q.RawUrl $q.RemoteEndPoint.Address $q.LocalEndPoint.Address
+                $r = Invoke-Requete $Config $q.HttpMethod $q.RawUrl $q.RemoteEndPoint.Address $q.LocalEndPoint.Address $q.UserHostName
                 $s = $ctx.Response
                 $s.StatusCode = $r.Code
                 $s.ContentType = "$($r.Type); charset=utf-8"
@@ -109,8 +110,8 @@ function Start-Samm($Config) {
                     $s.OutputStream.Write($octets, 0, $octets.Length)
                 }
             }
-            catch { Write-Warning "Requête abandonnée : $_" }
-            finally { try { $ctx.Response.Close() } catch { } }
+            catch { if (-not $ecoute.IsListening) { throw }; Write-Warning "Requête abandonnée : $_"; Start-Sleep -Milliseconds 200 }
+            finally { if ($ctx) { try { $ctx.Response.Close() } catch { } } }
         }
     }
     finally { $ecoute.Close() }
