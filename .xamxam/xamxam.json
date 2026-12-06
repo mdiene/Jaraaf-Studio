@@ -1,0 +1,13 @@
+{
+  "version": "0.20",
+  "compteurs": {
+    "sujets": 0,
+    "lecons_actives": 0,
+    "decisions": 0,
+    "lots": 0,
+    "passations": 0
+  },
+  "derniere_passe": "2026-12-06T19:50:45",
+  "a_revoir": 0,
+  "alertes": []
+}

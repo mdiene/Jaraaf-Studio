@@ -1,0 +1,84 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push *)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Bash(*scratch.ps1 accord*)",
+      "PowerShell(*scratch.ps1 accord*)",
+      "Bash(*tabax.ps1 accord*)",
+      "PowerShell(*tabax.ps1 accord*)",
+      "Edit(//c/IT-Mozaic/scratch-kit/jaraaf/commandes.json)",
+      "Write(//c/IT-Mozaic/scratch-kit/jaraaf/commandes.json)",
+      "Edit(//c/IT-Mozaic/jaraaf/jaraaf.config.json)",
+      "Write(//c/IT-Mozaic/jaraaf/jaraaf.config.json)",
+      "Bash(*git push*)",
+      "PowerShell(*git push*)",
+      "Bash(*git remote add*)",
+      "Bash(*git remote set-url*)",
+      "PowerShell(*git remote add*)",
+      "PowerShell(*git remote set-url*)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Write(**/.env)",
+      "Write(**/.env.*)",
+      "Read(~/.ssh/**)",
+      "Edit(~/.ssh/**)",
+      "Write(~/.ssh/**)",
+      "Bash(*Set-ExecutionPolicy*)",
+      "PowerShell(*Set-ExecutionPolicy*)",
+      "Edit(**/.git/config)",
+      "Write(**/.git/config)",
+      "Edit(**/.git/hooks/**)",
+      "Write(**/.git/hooks/**)",
+      "Edit(~/.gitconfig)",
+      "Write(~/.gitconfig)",
+      "Read(~/AppData/Local/scratch/**)",
+      "Edit(~/AppData/Local/scratch/**)",
+      "Write(~/AppData/Local/scratch/**)",
+      "Bash(*scratch.ps1 pousser*)",
+      "PowerShell(*scratch.ps1 pousser*)",
+      "Bash(*tabax.ps1 pousser*)",
+      "PowerShell(*tabax.ps1 pousser*)",
+      "Edit(//c/IT-Mozaic/scratch-kit/jaraaf/noyau.json)",
+      "Write(//c/IT-Mozaic/scratch-kit/jaraaf/noyau.json)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PROJECT_DIR}/.scratch/hooks/reinject-invariants.ps1\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PROJECT_DIR}/.scratch/hooks/guard-protected.ps1\"",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PROJECT_DIR}/.scratch/hooks/stop-check.ps1\""
+          }
+        ]
+      }
+    ]
+  }
+}
