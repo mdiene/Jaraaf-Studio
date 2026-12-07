@@ -1,6 +1,6 @@
 # SPEC retouches : copie et ligne préparée
 
-- Classe du lot : express ; Type : fonctionnel ; Exigences citées : ROAD-B3, ROAD-B4, ROAD-B11, ADR-002
+- Classe du lot : courant ; Type : fonctionnel ; Exigences citées : ROAD-B3, ROAD-B4, ROAD-B11, ADR-002
 ## But
 Copier sans presse-papiers affiche le refus ; la ligne préparée du menu disparaît quand elle est périmée ; BRIEF B11 étape 3 dit « Moussa seul ».
 ## Critères d'acceptation (binaires, `node --test tests/*.test.mjs`)
