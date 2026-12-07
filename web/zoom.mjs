@@ -35,12 +35,15 @@ export function installer(doc) {
   doc.body.append(fenetre);
   let graphe = null, id = null, etat = null, choisi = null, cartes = [], vu = '';
   const boutons = new Map();
+  let commandes = []; // boutons de l'inspecteur
+  const commande = (texte, geste) => { const b = bouton(texte, geste); commandes.push(b); return b; };
+  const focusables = () => [...boutons.values(), ...commandes];
 
   const champs = c => el('dl', '', ...c.champs.flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
 
   function geste({ libelle, motif, resultat }) {
     if (motif) {
-      const b = bouton(libelle);
+      const b = commande(libelle);
       b.disabled = true;
       return el('div', '', b, el('p', motif));
     }
@@ -48,14 +51,15 @@ export function installer(doc) {
     // Dans la promesse : presse-papiers absent (HTTP hors localhost) donne aussi « Copie refusée ».
     const copier = b => new Promise(ok => ok(doc.defaultView.navigator.clipboard.writeText(resultat.ligne)))
       .then(() => { b.textContent = 'Copié'; }, () => { b.textContent = 'Copie refusée : sélectionner la ligne'; });
-    return el('div', '', el('p', libelle), el('code', resultat.ligne), el('p', resultat.ou), bouton('Copier', copier));
+    return el('div', '', el('p', libelle), el('code', resultat.ligne), el('p', resultat.ou), commande('Copier', copier));
   }
 
   function inspecter() {
     const c = cartes.find(c => c.nom === choisi);
     inspecteur.hidden = !c;
     for (const [nom, b] of boutons) b.setAttribute('aria-pressed', String(nom === choisi));
-    if (c) inspecteur.replaceChildren(bouton('Fermer', () => choisir(choisi)), el('h2', c.nom), el('p', c.etat), champs(c), ...c.gestes.map(geste));
+    commandes = [];
+    if (c) inspecteur.replaceChildren(commande('Fermer', () => choisir(choisi)), el('h2', c.nom), el('p', c.etat), champs(c), ...c.gestes.map(geste));
   }
 
   // Même carte : referme, et rend le focus à son bouton.
@@ -72,6 +76,7 @@ export function installer(doc) {
     const signature = JSON.stringify(cartes);
     if (signature === vu) return;
     vu = signature;
+    const rang = focusables().indexOf(doc.activeElement);
     boutons.clear();
     liste.replaceChildren(...cartes.map((c, i) => {
       const b = bouton('Détails'), mention = el('span', c.etat);
@@ -84,6 +89,7 @@ export function installer(doc) {
       return li;
     }));
     inspecter();
+    if (rang >= 0) focusables()[rang]?.focus({ preventScroll: true }); // même rang : le bouton équivalent
   }
 
   function montrer(ouvert) {

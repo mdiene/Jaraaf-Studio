@@ -57,7 +57,7 @@ function faux() {
       append: (...n) => e.enfants.push(...n),
       replaceChildren: (...n) => { e.enfants = n; },
       addEventListener: (t, f) => { e.ecouteurs[t] = f; },
-      focus() {},
+      focus: () => doc.surFocus?.(e),
     };
     return e;
   };
@@ -74,7 +74,7 @@ function faux() {
   zoom.rafraichir(graphe, etat);
   zoom.ouvrir('a');
   const texte = n => [n.textContent, ...n.enfants.map(texte)].join(' ');
-  return { zoom, liste, inspecteur, graphe, ecouteurs, texte, fenetre: doc.body.enfants[0] };
+  return { zoom, liste, inspecteur, graphe, ecouteurs, texte, doc, fenetre: doc.body.enfants[0] };
 }
 
 test('carte -> inspecteur ; second clic et Échap le ferment avant la fenêtre', () => {
@@ -106,6 +106,26 @@ test('relecture : sélection gardée, cartes refaites seulement si elles changen
   zoom.rafraichir(graphe, autre);
   assert.notEqual(liste.enfants[0], carte);
   assert.equal(inspecteur.hidden, false);
+});
+
+test('branche sans nom de lot : aucune ligne HANDOFF', () => {
+  const [dev] = equipe({ branches: [{ agent: 'developpeur', statut_lot: 'active' }] });
+  assert.equal(dev.gestes.find(g => g.libelle.startsWith('Voir son HANDOFF')).motif, 'aucun lot relevé');
+});
+
+test('carte changée à la relecture : le focus reste sur le bouton équivalent', () => {
+  const { zoom, liste, inspecteur, graphe, doc } = faux();
+  liste.enfants[0].ecouteurs.click();
+  const fermer = () => inspecteur.enfants[0];
+  doc.activeElement = fermer();
+  const avant = fermer();
+  let focalise = null;
+  const autre = structuredClone(etat);
+  autre.branches[0].statut_lot = 'paused';
+  doc.surFocus = e => { focalise = e; };
+  zoom.rafraichir(graphe, autre);
+  assert.notEqual(fermer(), avant);
+  assert.equal(focalise, fermer());
 });
 
 test('equipe : aucune requête, aucun balisage', () => {

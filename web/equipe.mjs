@@ -17,6 +17,7 @@ export function equipe(etat) {
     const dit = objets(etat?.equipe).find(a => a.id === IDS[i]) ?? {};
     const siens = branches.filter(b => b.agent === IDS[i]);
     const ouverts = siens.filter(b => b.statut_lot !== 'merged');
+    const nommes = siens.filter(b => typeof b.lot === 'string' && b.lot); // sans nom de lot : aucune passation à viser
     const deduit = !connu ? 'état inconnu' : ouverts.some(b => b.statut_lot === 'active') ? 'actif' : ouverts.length ? 'en attente' : 'repos';
     return {
       nom,
@@ -29,11 +30,11 @@ export function equipe(etat) {
       ],
       gestes: [
         { libelle: 'Pause', motif: 'hors liste fermée : sans exécution' },
-        ...siens.map(b => ({
+        ...nommes.map(b => ({
           libelle: `Voir son HANDOFF : ${lu(b.lot)}`,
           resultat: preparer({ action: 'preuve', args: { chemin: passation(b) }, ou: `dans le dépôt ${lu(etat.projet?.nom)}` }),
         })),
-        ...(siens.length ? [] : [{ libelle: 'Voir son HANDOFF', motif: 'aucun lot relevé' }]),
+        ...(nommes.length ? [] : [{ libelle: 'Voir son HANDOFF', motif: 'aucun lot relevé' }]),
         { libelle: 'Envoyer au contexte', motif: 'pas encore disponible (B8)' },
       ],
     };
