@@ -2,7 +2,7 @@
 
 Pour le lot Sàmm M1b. Références : `docs/cadrage/BRIEF.md` (fait foi), `docs/adr/ADR-002-contrat-lecture-seule.md`, `SPEC_SAMM_20261206.md` (trousse). Aucun code n'est recopié d'ici vers Sàmm : Sàmm sert le dossier `web/` de ce dépôt (`C:\IT-Mozaic\jaraaf-studio\web`) : c'est la copie de travail principale, donc la page de la branche qui y est extraite (`main`).
 
-Vérifié sur `main` au commit `7451fff` (07/12/2026), arbitrages (B4b) et multi-projets (B7) compris. B6 (tiroir du lot) et B8 (métriques) n'étaient pas fusionnés : à relire après leur fusion.
+Vérifié sur `main` au commit `ffc5b4e` (07/12/2026), arbitrages (B4b), tiroir du lot (B6) et multi-projets (B7) compris. B8 (métriques) n'était pas fusionné : à relire après sa fusion.
 
 ## 1. Fichiers à servir
 - `GET /` rend `web/index.html` ; tout le contenu de `web/` est servi à la racine, sous-dossiers `actions/` et `theme/` compris (adresses relatives).
@@ -43,7 +43,7 @@ SPEC_SAMM, lot M2 : état des serveurs remote-control. Aucun format n'est fixé 
 - Limite connue : en `http://` hors de `127.0.0.1` ou `localhost` (adresse Tailscale), le navigateur ne donne pas accès au presse-papiers. Des boutons « Copier » restent alors sans effet ; la ligne reste affichée et sélectionnable. Décision demandée par le ticket `T-20261207-1830-b9-copier-hors-https` ; HTTPS lève aussi la limite.
 
 ## 7. Plus tard
-`GET /lot?nom=` en lecture bornée (HANDOFF et fichiers modifiés d'un lot, brief B6) : à créer dans Sàmm ; vérifier à la fusion de B6 ce que la page en attend.
+`GET /lot?nom=` en lecture bornée (HANDOFF et fichiers modifiés d'un lot, brief B6) : à créer dans Sàmm. Le tiroir du lot ne l'appelle pas encore : il n'affiche que ce que porte l'état.
 
 ## 8. Essai sans Sàmm
 Depuis la racine de ce dépôt :
