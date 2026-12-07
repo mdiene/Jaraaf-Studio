@@ -28,3 +28,5 @@ dd { margin: 0; text-align: right; }
 .noeud.blocage .pilule { stroke: #e4002b; stroke-width: 3; }
 .noeud.blocage .pastille { fill: #c40025; }
 .noeud.prevu .pilule, .arete.prevu { stroke-dasharray: 5 4; }
+.badge { fill: #fff; font-size: 10px; font-weight: 600; text-anchor: middle; }
+.reglage { display: inline-flex; gap: 6px; align-items: center; color: #a0a4ab; cursor: pointer; }

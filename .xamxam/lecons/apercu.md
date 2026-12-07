@@ -18,3 +18,22 @@ cree_le: "2026-12-07"
 revue_le: "2027-03-07"
 utilisations: 0
 ```
+
+```yaml
+id: "L-apercu-002"
+declencheur: ""
+regle: "Le navigateur intégré est en prefers-reduced-motion : tester l'animation en appelant les modules à la main."
+preuve: "matchMedia reduce = true le 07/12, lot b2b-paquets"
+verification: ""
+type: "regle"
+tags: []
+chemins: []
+symptome: ""
+valable_pour: ""
+statut: "candidate"
+couche: "guidee"
+spec: ""
+cree_le: "2026-12-07"
+revue_le: "2027-03-07"
+utilisations: 0
+```
