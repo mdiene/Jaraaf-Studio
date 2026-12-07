@@ -3,11 +3,7 @@
 Source visuelle : `scratch-kit\_essais\studio\maquette-circuit.dc.html` et `maquette-plan.dc.html`. Valeurs dans `web/theme/jetons.css` ; habillage dans `web/theme/theme.css`.
 
 ## Brancher
-Une ligne dans `web/index.html`, après `style.css` :
-
-```html
-<link rel="stylesheet" href="theme/theme.css">
-```
+`web/style.css` importe `theme/theme.css` et range son apparence d'origine dans `@layer socle` : le thème, hors couche, l'emporte. Dans `style.css`, une nouvelle règle d'apparence va dans la couche ; une règle de comportement (position, focus, survol, mouvement coupé) reste hors couche.
 
 Un nouvel écran écrit ses couleurs, rayons et durées avec ces variables, jamais en dur.
 
@@ -37,7 +33,8 @@ L'état reste toujours écrit en toutes lettres : la couleur ne porte rien seule
 - Courbes : `--courbe-impulsion` (zoom, paquets), `--courbe-tiroir`.
 - Pour B10 : graphe `scale(2.6)` et fondu `--d-fondu` ; fenêtre `scale(.32)` vers 1 en `--d-zoom`.
 - Pour B12 et B13 : case à venir `#161b22` ; halo pulsé de `--d-halo` ; session en pause hachurée, sans halo.
-- `prefers-reduced-motion: reduce` coupe animations et transitions (`theme.css`).
+- `prefers-reduced-motion: reduce` et la case « Mouvement » coupent animations et transitions (`style.css`).
+- Pas de transition d'opacité sur le graphe (T-20261207-1540).
 
 ## Contrastes (calcul WCAG sur les jetons, 07/12/2026)
 | texte | fonds | rapport le plus bas |
@@ -56,9 +53,9 @@ Exception voulue : en focus (B3b), les éléments non liés tombent à 20 % (SPE
 
 ## Captures
 ```powershell
-pwsh -File scripts\captures.ps1 -Theme -Commentaire "ce qui change"
+pwsh -File scripts\captures.ps1 -Commentaire "ce qui change"
 ```
-Sans `-Theme` : l'état tel qu'il est. `-Racine <worktree>` montre le `web/` d'un autre lot (lecture seule), avec ce thème. Images et `INDEX.md` : `.scratch\reports\captures` du dépôt d'origine.
+`-Racine <dossier>` montre le `web/` d'un autre arbre, en lecture seule (l'état « avant » depuis `main`). Images et `INDEX.md` : `.scratch\reports\captures` du dépôt d'origine.
 
 ## Limite connue
 Le texte sombre des badges clairs vise la couleur posée par `web/paquets.mjs` (`rect[fill="#0f9f6e"] + .badge`) : si ce module change ses couleurs ou l'ordre rectangle puis texte, reprendre ce sélecteur.

@@ -1,10 +1,8 @@
 ﻿#Requires -Version 7
 <# Captures des vues sur les fixtures, navigateur sans tête, serveur sur 127.0.0.1 seulement.
-   Rien n'est modifié dans le dépôt : web/ et fixtures/ sont copiés dans un dossier temporaire,
-   où le thème (web/theme de ce worktree) est injecté avec -Theme.
-   Exemple : pwsh -File scripts\captures.ps1 -Theme -Commentaire "pilules et halos" #>
+   Rien n'est modifié dans le dépôt : web/ et fixtures/ sont copiés dans un dossier temporaire.
+   Exemple : pwsh -File scripts\captures.ps1 -Commentaire "pilules et halos" #>
 param(
-  [switch]$Theme,
   [string]$Racine = (Split-Path $PSScriptRoot),   # worktree dont on montre web/ (lecture seule)
   [string]$Lot = 'design-theme',
   [string]$Commentaire = '',
@@ -28,12 +26,6 @@ try {
   New-Item -ItemType Directory -Force $tmp, $Sortie | Out-Null
   Copy-Item (Join-Path $Racine 'web'), (Join-Path $Racine 'fixtures') $tmp -Recurse
   $page = Join-Path $tmp 'web\index.html'
-  $ajout = ''
-  if ($Theme) {
-    New-Item -ItemType Directory -Force (Join-Path $tmp 'web\theme') | Out-Null
-    Copy-Item (Join-Path $ici 'web\theme\*') (Join-Path $tmp 'web\theme') -Recurse -Force
-    $ajout += '<link rel="stylesheet" href="theme/theme.css">'
-  }
   $vues = [ordered]@{}
   foreach ($f in Get-ChildItem (Join-Path $tmp 'fixtures') -Filter *.json) { $vues[$f.BaseName] = "f=$($f.BaseName)" }
   # Vue avec un clic : seulement si l'interaction (B3b) est présente.
@@ -45,10 +37,10 @@ const essai = setInterval(() => {
   if (n) { clearInterval(essai); n.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 }, 100);
 '@
-    $ajout += '<script src="clic.js" defer></script>'
+    (Get-Content $page -Raw).Replace('</head>', '<script src="clic.js" defer></script></head>') | Set-Content $page
     $vues['depot-alpha-focus-porte'] = 'f=depot-alpha&clic=g'
+    $vues['depot-ticket-c-focus-jaraaf'] = 'f=depot-ticket-c&clic=j'
   }
-  if ($ajout) { (Get-Content $page -Raw).Replace('</head>', "$ajout</head>") | Set-Content $page }
 
   # Port libre demandé au système, puis marque propre à ce lancement : jamais le serveur d'un autre.
   $libre = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
@@ -66,13 +58,13 @@ const essai = setInterval(() => {
   $index = Join-Path $Sortie 'INDEX.md'
   if (-not (Test-Path $index)) { Set-Content $index "# Captures`n`n| date | image | vue | lot | commentaire |`n|---|---|---|---|---|" }
   foreach ($vue in $vues.Keys) {
-    $nom = "$date-$vue$(if ($Theme) { '-theme' }).png"
+    $nom = "$date-$vue.png"
     $image = Join-Path $Sortie $nom
     Remove-Item $image -ErrorAction Ignore   # une image de la même minute ne vaut pas preuve
     Start-Process $nav -Wait -ArgumentList '--headless', '--disable-gpu', '--hide-scrollbars', "--user-data-dir=`"$tmp\profil`"",
       '--window-size=1440,1200', '--virtual-time-budget=3000', "--screenshot=`"$image`"", "`"http://127.0.0.1:$Port/web/index.html?src=fixture&$($vues[$vue])`""
     if (-not (Test-Path $image)) { throw "Capture absente : $vue" }
-    Add-Content $index "| $date | $nom | $vue$(if ($Theme) { ' (thème)' }) | $Lot | $($Commentaire -replace '\|', '/') |"
+    Add-Content $index "| $date | $nom | $vue | $Lot | $($Commentaire -replace '\|', '/') |"
     $image
   }
 }

@@ -1,3 +1,6 @@
+/* Le thème est hors couche : il l'emporte sur tout ce qui est dans « socle ». */
+@import url("theme/theme.css");
+@layer socle {
 body { margin: 0; padding: 24px; background: #0b0d11; color: #e6e8eb; font: 14px/1.5 Inter, system-ui, sans-serif; }
 h1 { font-size: 18px; color: #5fd4e6; }
 h2 { font-size: 15px; margin: 0 0 8px; }
@@ -30,6 +33,7 @@ dd { margin: 0; text-align: right; }
 .noeud.prevu .pilule, .arete.prevu { stroke-dasharray: 5 4; }
 .badge { fill: #fff; font-size: 10px; font-weight: 600; text-anchor: middle; }
 .reglage { display: inline-flex; gap: 6px; align-items: center; color: #a0a4ab; cursor: pointer; }
+}
 
 /* Focus : le reste tombe à 20 %. Les ondes ont leur propre opacité animée : on les masque. */
 .noeud, .touche, .paquets [data-flux] { cursor: pointer; }
@@ -37,27 +41,28 @@ dd { margin: 0; text-align: right; }
 .graphe.focus .paquets > .onde:not(.lie) { visibility: hidden; }
 .touche { fill: none; stroke: transparent; stroke-width: 18; }
 .arete.survol { stroke-width: 4; }
-.noeud:focus-visible .pilule, .noeud[aria-pressed="true"] .pilule { stroke: #fff; stroke-width: 3; }
 .touche:focus-visible { stroke: #ffffff40; outline: none; }
 
 body.inspecte { padding-right: 324px; padding-bottom: 260px; }
-#menu, #inspecteur, #console { background: #101318; border: 1px solid #2c333e; border-radius: 8px; padding: 10px; overflow: auto; overflow-wrap: anywhere; }
+@layer socle { #menu, #inspecteur, #console { background: #101318; border: 1px solid #2c333e; border-radius: 8px; padding: 10px; overflow: auto; overflow-wrap: anywhere; } }
 #menu[hidden], #inspecteur[hidden], #console[hidden] { display: none; }
 #menu { position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 4px; width: 300px; max-height: 320px; }
 #inspecteur { position: fixed; top: 12px; right: 12px; bottom: 12px; width: 280px; }
+@layer socle {
 #console { position: fixed; z-index: 3; left: 12px; bottom: 12px; width: min(560px, calc(100% - 340px)); max-height: 230px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; }
 #console code { display: block; color: #5fd4e6; user-select: all; }
 #console .ou { color: #a0a4ab; }
 #console .refus { color: #ff5c75; }
 button, input { font: inherit; color: #e6e8eb; background: #0b0d11; border: 1px solid #2c333e; border-radius: 6px; padding: 4px 8px; }
+.choix[aria-pressed="true"] { border-color: #5fd4e6; }
+}
 button { cursor: pointer; text-align: left; }
 .formulaire { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; }
-.choix[aria-pressed="true"] { border-color: #5fd4e6; }
 .choix.flash { animation: flash .3s; }
 .tiroir[open] > .contenu { display: grid; grid-template-rows: 1fr; animation: tiroir .24s cubic-bezier(.16, 1, .3, 1); }
 .tiroir ul { overflow: hidden; min-height: 0; margin: 4px 0; padding: 0; list-style: none; }
 .tiroir[open] li { animation: coche .12s both; }
-@media (max-width: 900px) { body.inspecte { padding: 24px; } #inspecteur, #console { position: static; width: auto; max-height: none; margin-top: 12px; } }
+@media (max-width: 900px) { body.inspecte { padding: 0 0 20px; } #inspecteur, #console { position: static; width: auto; max-height: none; margin-top: 12px; } }
 @keyframes flash { from { box-shadow: 0 0 0 3px #5fd4e6; } }
 @keyframes tiroir { from { grid-template-rows: 0fr; } }
 @keyframes coche { from { opacity: 0; } }

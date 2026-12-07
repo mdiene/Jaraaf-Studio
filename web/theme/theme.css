@@ -1,4 +1,4 @@
-/* Habillage : à charger après style.css. Aucune règle métier, aucun texte, aucune donnée. */
+/* Habillage, importé par style.css hors de sa couche « socle ». Aucune règle métier, aucun texte, aucune donnée. */
 @import url("jetons.css");
 
 body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; padding: 0 0 var(--esp-5); background: var(--fond); color: var(--texte); font: var(--t-corps)/1.5 var(--police); -webkit-font-smoothing: antialiased; }
@@ -38,7 +38,7 @@ h3 { margin: var(--esp-3) 0 var(--esp-1); font-size: var(--t-menu); font-weight:
 /* Graphe */
 .graphe { max-width: none; margin: 0; background-color: var(--panneau); background-image: radial-gradient(var(--grille) 1px, transparent 1px); background-size: 20px 20px; border-color: var(--bordure); border-radius: var(--rayon-panneau); }
 .arete { stroke: var(--liaison); stroke-width: 1.6; stroke-linecap: round; }
-.noeud, .arete { transition: opacity var(--d-etat) ease, stroke-width var(--d-appui) ease; }
+.arete { transition: stroke-width var(--d-appui) ease; } /* pas de transition d'opacité : T-20261207-1540 */
 .pilule { fill: var(--carte); stroke: var(--bordure-forte); stroke-width: 1; transition: stroke var(--d-appui) ease; }
 .noeud:hover .pilule { stroke: var(--bordure-survol); }
 .noeud[data-id="a"] .pilule { rx: 16px; }
@@ -103,4 +103,3 @@ summary:hover { background: var(--survol); }
 #console pre { white-space: pre-wrap; }
 
 @media (max-width: 900px) { #inspecteur, #console { grid-column: 1 / -1; margin-inline: var(--esp-5); } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
