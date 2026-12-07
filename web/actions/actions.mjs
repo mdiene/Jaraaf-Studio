@@ -4,13 +4,22 @@ const NOM = /^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$/;
 const TICKET = /^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/;
 const CODE = /^[A-Za-z0-9][A-Za-z0-9-]{0,19}$/;
 const VALEUR = /^[A-Za-z0-9][A-Za-z0-9 ._/-]{0,39}$/;
-const FICHIER = /^(\.scratch|\.xamxam|etat)\/[A-Za-z0-9_.][A-Za-z0-9_./-]{0,200}$/;
+const FICHIER = /^(\.scratch|\.xamxam|etat|docs\/specs)\/[A-Za-z0-9_.][A-Za-z0-9_./-]{0,200}$/;
 const BRANCHE = /^lot\/[A-Za-z0-9][A-Za-z0-9._-]{0,59}$/;
 export const DEFAUT = 'DÉFAUT';
 
+const suspect = v => v.includes('..') || /\.env/i.test(v);
+
 function sur(v, motif, quoi) {
-  if (typeof v !== 'string' || !motif.test(v)) throw new Error(`${quoi} refusé : caractères non admis`);
+  if (typeof v !== 'string' || !motif.test(v) || suspect(v)) throw new Error(`${quoi} refusé : caractères non admis`);
   return v;
+}
+
+// La ligne de preuve lit tout ce que le chemin désigne : seulement un fichier de texte, ou un dossier de .scratch/preuves/.
+function fichierAdmis(c) {
+  if (!FICHIER.test(c) || c.split('/').some(s => s === '' || s.endsWith('.'))) return false;
+  if (/^\.scratch\/worktrees\/[^/]+$/i.test(c)) return false;
+  return /\.(json|jsonl|md)$/.test(c) || c.startsWith('.scratch/preuves/');
 }
 
 const serveur = verbe => a => `samm action ${verbe} ${sur(a.serveur, NOM, 'serveur')}`;
@@ -34,9 +43,9 @@ const ACTIONS = {
     return `jaraaf.ps1 repondre -Projet ${sur(projet, NOM, 'projet')} -Source samm -Reponse "${id} : ${reponse}"`;
   },
   preuve({ chemin }) {
-    const admis = typeof chemin === 'string' && !chemin.includes('..') && !/(^|\/)\.env/i.test(chemin);
+    const admis = typeof chemin === 'string' && !suspect(chemin);
     if (admis && BRANCHE.test(chemin)) return `git log --oneline -n 5 ${chemin}`;
-    if (admis && FICHIER.test(chemin)) return `Get-ChildItem -LiteralPath '${chemin}' -File | Get-Content`;
+    if (admis && fichierAdmis(chemin)) return `Get-ChildItem -LiteralPath '${chemin}' -File | Get-Content`;
     throw new Error('preuve refusée : chemin hors des dossiers admis');
   },
 };
@@ -50,11 +59,20 @@ const liste = v => Array.isArray(v) ? v.filter(Boolean) : [];
 // Étapes dont chaque nœud montre la preuve.
 const ETAPES = { s: [0, 1, 2, 6], g: [3, 5], sk: [4] };
 
+// Texte lu mis dans un libellé : borné, sans retour à la ligne ni caractère de direction.
+const texte = v => typeof v === 'string' || typeof v === 'number' ? String(v).replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ').slice(0, 120) : 'n/d';
+
+// Une action dont la ligne serait refusée n'est pas proposée.
+function proposable({ action, args }) {
+  if (action === 'repondre') return true;
+  try { commande(action, args); return true; } catch { return false; }
+}
+
 // Entrées du menu d'un nœud : { action, libelle, args, ou }. `repondre` attend encore choix, valeur et OUI.
 export function menu(etat, noeud) {
   if (etat?.portee !== 'depot') return [];
   const projet = etat.projet.nom;
-  const depot = `dans le dépôt ${projet}`;
+  const depot = `dans le dépôt ${texte(projet)}`;
   const entree = (action, libelle, args = {}, ou = depot) => ({ action, libelle, args, ou });
   const sorties = [];
 
@@ -63,7 +81,7 @@ export function menu(etat, noeud) {
   if (noeud === 'm' || noeud === 'j') {
     for (const ticket of liste(etat.tickets)) {
       if (noeud === 'm' && ticket.pour !== 'moussa') continue;
-      sorties.push(entree('repondre', `Répondre : ${ticket.id} (${ticket.classe})`, { projet, ticket },
+      sorties.push(entree('repondre', `Répondre : ${texte(ticket.id)} (${texte(ticket.classe)})`, { projet, ticket },
         'terminal PowerShell ; -Source samm attend la livraison K28c de la trousse'));
     }
   }
@@ -76,17 +94,17 @@ export function menu(etat, noeud) {
   const vues = new Set();
   for (const b of liste(etat.branches)) {
     if ((noeud === 's' || noeud === 'g') && ['active', 'paused'].includes(b.statut_lot)) {
-      sorties.push(entree('gate', `Porte du lot ${b.lot}`, { lot: b.lot }, `dans le worktree du lot ${b.lot}`));
+      sorties.push(entree('gate', `Porte du lot ${texte(b.lot)}`, { lot: b.lot }, `dans le worktree du lot ${texte(b.lot)}`));
     }
     for (const etape of liste(b.etapes)) {
-      if (!ETAPES[noeud]?.includes(etape.n)) continue;
+      if (!Object.hasOwn(ETAPES, noeud) || !ETAPES[noeud].includes(etape.n)) continue;
       for (const c of liste(etape.cases)) {
-        if (!c.preuve || vues.has(c.preuve)) continue;
+        if (typeof c.preuve !== 'string' || vues.has(c.preuve)) continue;
         vues.add(c.preuve);
-        sorties.push(entree('preuve', `Voir la preuve : ${b.lot}, ${c.texte}`, { chemin: c.preuve },
-          String(c.preuve).startsWith('etat/') ? `dans le dossier Jaraaf de ${projet}` : depot));
+        sorties.push(entree('preuve', `Voir la preuve : ${texte(b.lot)}, ${texte(c.texte)}`, { chemin: c.preuve },
+          c.preuve.startsWith('etat/') ? `dans le dossier Jaraaf de ${texte(projet)}` : depot));
       }
     }
   }
-  return sorties;
+  return sorties.filter(proposable);
 }
