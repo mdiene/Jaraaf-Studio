@@ -6,7 +6,7 @@ const COMPTES = [['tickets ouverts', 'tickets_ouverts'], ['tickets sans réponse
 function delai({ delai_moyen_fusion_h: h, fusions_14j: n }) {
   if (!Number.isFinite(h) || h < 0) return 'n/d';
   const heures = `${h.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} h`;
-  return Number.isInteger(n) && n >= 0 ? `${heures} (${n} fusions sur 14 j)` : heures;
+  return Number.isInteger(n) && n >= 0 ? `${heures} (${n} fusion${n > 1 ? 's' : ''} sur 14 j)` : heures;
 }
 
 const ligne = (nom, bloc) => {
