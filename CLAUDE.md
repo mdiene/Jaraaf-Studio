@@ -4,7 +4,7 @@
 Les règles sans exception (chemins protégés, `.env`, push, coupe-circuit, porte du lot) sont imposées par les hooks et les scripts. Ce bloc rappelle la façon de travailler.
 
 - Un lot = une spécification courte (`docs/specs/<lot>.md`), une session fraîche, un point de reprise, un changement autonome et petit, tests inclus.
-- Vérification rapide : `à renseigner dans .scratch/scratch.config.json`. Porte du lot : `scratch.ps1 gate`. Montrer la commande lancée et sa sortie, pas seulement « ça passe ».
+- Vérification rapide : `node --test tests/*.test.mjs`. Porte du lot : `scratch.ps1 gate`. Montrer la commande lancée et sa sortie, pas seulement « ça passe ».
 - Deux échecs de suite sur la même vérification ou le même fichier : arrêter, noter l'impasse (HANDOFF, ticket C « coupe-circuit »), reprendre dans une session neuve avec une spécification reformulée.
 - À l'ouverture : skill `scratch-methode`, puis `tabax.ps1 xamxam chercher` (base `.xamxam`) ; skills ceux de chaque étape selon `.scratch/skills.md`.
 - Tests : ajouter un nouveau fichier de test est permis ; un test existant ne se modifie ni ne se supprime, sauf s'il est listé sous « Tests modifiés » de la spécification (le diff part au résumé avant push). Scripts de vérification : ne pas les modifier ; proposer dans `.scratch/quarantine/`.
