@@ -75,3 +75,22 @@ cree_le: "2026-12-07"
 revue_le: "2027-03-07"
 utilisations: 0
 ```
+
+```yaml
+id: "L-apercu-005"
+declencheur: ""
+regle: "scripts/captures.ps1 peut dépasser 5 min (14 vues) : le lancer en arrière-plan."
+preuve: "docs/INTEGRATION_SAMM.md"
+verification: ""
+type: "regle"
+tags: []
+chemins: []
+symptome: ""
+valable_pour: ""
+statut: "candidate"
+couche: "guidee"
+spec: ""
+cree_le: "2026-12-07"
+revue_le: "2027-03-07"
+utilisations: 0
+```
