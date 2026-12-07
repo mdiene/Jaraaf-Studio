@@ -1,0 +1,12 @@
+body { margin: 0; padding: 24px; background: #0b0d11; color: #e6e8eb; font: 14px/1.5 Inter, system-ui, sans-serif; }
+h1 { font-size: 18px; color: #5fd4e6; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+.age { font-family: "JetBrains Mono", ui-monospace, monospace; color: #a0a4ab; }
+.bandeau { padding: 8px 12px; border-radius: 6px; font-weight: 600; }
+.bandeau.rouge { background: #c40025; color: #fff; }
+.bandeau.ambre { background: #e08a00; color: #0b0d11; }
+.carte { display: inline-block; vertical-align: top; min-width: 220px; margin: 0 12px 12px 0; padding: 12px 16px; background: #101318; border: 1px solid #1e232b; border-radius: 8px; overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; margin: 0; }
+dd { margin: 0; text-align: right; }
+.alerte.rouge { color: #ff5c75; }
+.alerte.ambre { color: #e08a00; }

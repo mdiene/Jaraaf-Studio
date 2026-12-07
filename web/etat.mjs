@@ -1,0 +1,52 @@
+// Lecture et contrôle de forme d'etat-circuit.json. Module pur : aucune règle recalculée, rien d'écrit.
+export const SANS_ETAT = 'Aucun état : lance jaraaf.ps1 passe';
+const LISTES = ['acteurs', 'branches', 'tickets', 'flux', 'alertes'];
+
+const objet = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const liste = v => Array.isArray(v) && v.every(objet);
+const projet = p => objet(p) && typeof p.nom === 'string' && typeof p.perime === 'boolean';
+
+// null si la forme est bonne, sinon la raison.
+export function controler(e) {
+  if (!objet(e) || e.schema !== 'etat-circuit/1') return 'schema différent de etat-circuit/1';
+  if (typeof e.genere !== 'string' || !objet(e.trousse)) return 'clé absente : genere ou trousse';
+  if (e.portee === 'amont') return Array.isArray(e.projets) && e.projets.every(projet) ? null : 'projets invalides';
+  if (e.portee !== 'depot') return 'portee inconnue';
+  if (!projet(e.projet) || !objet(e.xamxam)) return 'clé absente : projet ou xamxam';
+  const k = LISTES.find(k => !liste(e[k]));
+  return k ? `liste absente ou invalide : ${k}` : null;
+}
+
+export const projets = e => e.portee === 'amont' ? e.projets : [e.projet];
+export const perimes = e => projets(e).filter(p => p.perime).map(p => p.nom);
+
+export function age(genere, maintenant = Date.now()) {
+  const s = Math.max(0, Math.round((maintenant - Date.parse(genere)) / 1000));
+  if (Number.isNaN(s)) return 'n/d';
+  if (s < 60) return `${s} s`;
+  if (s < 3600) return `${Math.floor(s / 60)} min`;
+  if (s < 172800) return `${Math.floor(s / 3600)} h`;
+  return `${Math.floor(s / 86400)} j`;
+}
+
+// Seules deux formes d'URL possibles, toutes deux de même origine.
+export function urlSource(recherche) {
+  const q = new URLSearchParams(recherche);
+  if (q.get('src') !== 'fixture') return '/etat';
+  const f = q.get('f') ?? '';
+  return `../fixtures/${/^[a-z0-9-]+$/.test(f) ? f : 'amont'}.json`;
+}
+
+// Rend toujours {etat, erreur} : en échec, l'état précédent est gardé.
+export async function lire(avant, url, requete = fetch) {
+  try {
+    const r = await requete(url, { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(4000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const etat = await r.json();
+    const raison = controler(etat);
+    if (raison) throw new Error(raison);
+    return { etat, erreur: null };
+  } catch (e) {
+    return { etat: avant.etat, erreur: e.message };
+  }
+}
