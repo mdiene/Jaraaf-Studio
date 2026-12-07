@@ -54,4 +54,4 @@ python -m http.server 8787 --bind 127.0.0.1
 
 Puis `http://127.0.0.1:8787/web/index.html?src=fixture&f=depot-alpha` (autres valeurs de `f` : les noms des fichiers de `fixtures/` ; sans `f` : `amont`). Sans `src=fixture`, la page lit `/etat`, que ce serveur n'a pas.
 
-Constat du 07/12 : les 7 fixtures s'affichent, clic sur chaque nœud et zoom Équipe compris, sans erreur de console ni requête hors origine. Captures : `pwsh -File scripts\captures.ps1 -Lot b9-integration` (plusieurs minutes).
+Constat du 07/12 : les 7 fixtures s'affichent, clic sur chaque nœud, zoom Équipe, onglets et tiroir du lot compris, sans erreur de console ni requête hors origine. Captures : `pwsh -File scripts\captures.ps1 -Lot b9-integration` (plusieurs minutes).
