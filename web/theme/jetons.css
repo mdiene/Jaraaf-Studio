@@ -9,6 +9,7 @@
   --carte: #15181e;
   --carte-active: #141c20;
   --controle: #141820;
+  --menu: #181c23;
   --survol: #1f242d;
   --bordure: #1e232b;
   --bordure-forte: #2c3440;
@@ -45,12 +46,13 @@
 
   /* halos : drop-shadow (SVG) ou box-shadow (HTML) */
   --halo-actif: rgb(95 212 230 / .38);
-  --halo-blocage: rgb(228 0 43 / .55);
+  --halo-blocage: rgb(228 0 43 / .35);
   --halo-attente: rgb(224 138 0 / .45);
   --ombre-flottante: 0 12px 32px rgb(0 0 0 / .45);
 
   /* rayons : panneau > bloc interne > contrôle > ligne */
   --rayon-panneau: 14px;
+  --rayon-menu: 11px;
   --rayon-bloc: 10px;
   --rayon-controle: 9px;
   --rayon-ligne: 7px;

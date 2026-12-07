@@ -57,5 +57,17 @@ pwsh -File scripts\captures.ps1 -Commentaire "ce qui change"
 ```
 `-Racine <dossier>` montre le `web/` d'un autre arbre, en lecture seule (l'état « avant » depuis `main`). Images et `INDEX.md` : `.scratch\reports\captures` du dépôt d'origine.
 
+## Écarts avec les références (07/12/2026)
+Références : `scratch-kit\_essais\studio\html\`, capturées à chaque série (`ref-*.png`).
+
+| vue de Studio | référence | reste à faire (hors thème : il faut du DOM ou des données) |
+|---|---|---|
+| depot-alpha, depot-beta, depot-ticket-c | circuit | onglets de projets, boutons d'en-tête, titre et légende du circuit, tracé et mentions des nœuds, Équipe en pastilles, trace et arbitrages, palette |
+| depot-perime | circuit | mêmes écarts ; la maquette n'a pas de cas périmé |
+| focus (porte, jaraaf) | circuit | menu sans titre ni raccourcis, inspecteur sans étiquette de statut ni boutons, console sans barre de titre |
+| amont | circuit, onglet « Tous les projets » | cartes en liste, sans pastilles C, lot en cours ni âge (B7) |
+| aucune | plan | écran à construire : damier, paquets, carte, sessions (B12, B13) |
+| aucune | lot | écran à construire : étapes, tickets, onglets HANDOFF, Journal, Porte (B5, B6) |
+
 ## Limite connue
 Le texte sombre des badges clairs vise la couleur posée par `web/paquets.mjs` (`rect[fill="#0f9f6e"] + .badge`) : si ce module change ses couleurs ou l'ordre rectangle puis texte, reprendre ce sélecteur.

@@ -4,7 +4,8 @@
 body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; padding: 0 0 var(--esp-5); background: var(--fond); color: var(--texte); font: var(--t-corps)/1.5 var(--police); -webkit-font-smoothing: antialiased; }
 h1, .reglage { margin: 0; background: var(--fond-barre); border-bottom: 1px solid var(--bordure); }
 h1 { display: flex; align-items: center; gap: var(--esp-3); padding: var(--esp-3) var(--esp-5); color: var(--texte); font-size: var(--t-titre); font-weight: 600; }
-h1::before { content: ""; width: 10px; height: 10px; margin-inline: var(--esp-1); border-radius: var(--rayon-pilule); background: var(--actif); box-shadow: 0 0 0 4px var(--actif-fond), 0 0 14px var(--halo-actif); }
+/* logo de la maquette ; une URL data: ne lit pas var(), son trait recopie --actif */
+h1::before { content: ""; box-sizing: border-box; width: 32px; height: 32px; border: 1px solid var(--bordure-forte); border-radius: var(--rayon-controle); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235fd4e6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='12' r='2.5'/%3E%3Ccircle cx='19' cy='6' r='2.5'/%3E%3Ccircle cx='19' cy='18' r='2.5'/%3E%3Cpath d='M7.5 12h4l5-5M11.5 12l5 5'/%3E%3C/svg%3E") center / 18px no-repeat; }
 .reglage { padding: 0 var(--esp-5); color: var(--texte-3); font-size: var(--t-menu); }
 input[type="checkbox"] { width: 16px; height: 16px; min-height: 0; accent-color: var(--actif); }
 h2 { font-size: var(--t-titre); font-weight: 600; text-wrap: balance; }
@@ -42,8 +43,8 @@ h3 { margin: var(--esp-3) 0 var(--esp-1); font-size: var(--t-menu); font-weight:
 .pilule { fill: var(--carte); stroke: var(--bordure-forte); stroke-width: 1; transition: stroke var(--d-appui) ease; }
 .noeud:hover .pilule { stroke: var(--bordure-survol); }
 .noeud[data-id="a"] .pilule { rx: 16px; }
-.pastille { fill: var(--bordure); }
-.initiales { fill: var(--texte-2); font: 500 var(--t-mini) var(--police-mono); }
+.pastille { r: 15px; fill: var(--bordure); }
+.initiales { fill: var(--texte-2); font: 400 var(--t-mini) var(--police-mono); }
 .nom { fill: var(--texte); }
 .role { fill: var(--texte-discret); }
 .agent { fill: var(--agent-texte); font-size: var(--t-mini); }
@@ -71,8 +72,8 @@ h3 { margin: var(--esp-3) 0 var(--esp-1); font-size: var(--t-menu); font-weight:
 rect[fill="#0f9f6e"] + .badge, rect[fill="#e08a00"] + .badge, rect[fill="#8a8d93"] + .badge { fill: var(--fond); }
 
 .noeud:focus-visible { outline: none; }
-.noeud:focus-visible .pilule, .noeud[aria-pressed="true"] .pilule { stroke: var(--texte); stroke-width: 2.5; }
-.noeud:focus-visible .pilule { stroke-width: 4; } /* reste visible sur un nœud déjà choisi */
+.noeud[aria-pressed="true"] .pilule { stroke: var(--actif); stroke-width: 1.5; filter: drop-shadow(0 0 4px var(--halo-actif)) drop-shadow(0 0 14px var(--halo-actif)); }
+.noeud:focus-visible .pilule { stroke: var(--texte); stroke-width: 3; } /* clavier : visible aussi sur un nœud choisi */
 
 /* Contrôles */
 button, input, summary { font: inherit; font-size: var(--t-menu); }
@@ -87,7 +88,7 @@ summary:hover { background: var(--survol); }
 
 /* Panneaux de l'interaction (B3b) */
 #menu, #inspecteur, #console { border-color: var(--bordure-forte); border-radius: var(--rayon-panneau); }
-#menu { background: var(--controle); border-radius: var(--rayon-bloc); box-shadow: var(--ombre-flottante); padding: var(--esp-2); }
+#menu { background: var(--menu); border-radius: var(--rayon-menu); box-shadow: var(--ombre-flottante); padding: 6px; }
 #menu > button { background: transparent; border-color: transparent; border-radius: var(--rayon-ligne); }
 #menu > button:hover { background: var(--survol); }
 #inspecteur { background: var(--panneau); border-color: var(--bordure); padding: var(--esp-4); }

@@ -4,9 +4,11 @@
    Exemple : pwsh -File scripts\captures.ps1 -Commentaire "pilules et halos" #>
 param(
   [string]$Racine = (Split-Path $PSScriptRoot),   # worktree dont on montre web/ (lecture seule)
-  [string]$Lot = 'design-theme',
+  [string]$Lot = 'design-ref',
   [string]$Commentaire = '',
-  [string]$Sortie
+  [string]$Sortie,
+  # Maquettes de référence (lecture seule), capturées à chaque série sous le préfixe ref-.
+  [string]$References = 'C:\IT-Mozaic\scratch-kit\_essais\studio\html'
 )
 $ErrorActionPreference = 'Stop'
 $ici = Split-Path $PSScriptRoot
@@ -27,7 +29,12 @@ try {
   Copy-Item (Join-Path $Racine 'web'), (Join-Path $Racine 'fixtures') $tmp -Recurse
   $page = Join-Path $tmp 'web\index.html'
   $vues = [ordered]@{}
-  foreach ($f in Get-ChildItem (Join-Path $tmp 'fixtures') -Filter *.json) { $vues[$f.BaseName] = "f=$($f.BaseName)" }
+  foreach ($f in Get-ChildItem (Join-Path $tmp 'fixtures') -Filter *.json) { $vues[$f.BaseName] = "web/index.html?src=fixture&f=$($f.BaseName)" }
+  if (Test-Path $References) {
+    Copy-Item $References (Join-Path $tmp 'ref') -Recurse
+    foreach ($f in Get-ChildItem (Join-Path $tmp 'ref') -Filter *.html) { $vues["ref-$($f.BaseName)"] = "ref/$($f.Name)" }
+  }
+  else { Write-Warning "Références absentes : $References" }
   # Vue avec un clic : seulement si l'interaction (B3b) est présente.
   if (Test-Path (Join-Path $tmp 'web\panneaux.mjs')) {
     Set-Content (Join-Path $tmp 'web\clic.js') @'
@@ -38,8 +45,8 @@ const essai = setInterval(() => {
 }, 100);
 '@
     (Get-Content $page -Raw).Replace('</head>', '<script src="clic.js" defer></script></head>') | Set-Content $page
-    $vues['depot-alpha-focus-porte'] = 'f=depot-alpha&clic=g'
-    $vues['depot-ticket-c-focus-jaraaf'] = 'f=depot-ticket-c&clic=j'
+    $vues['depot-alpha-focus-porte'] = 'web/index.html?src=fixture&f=depot-alpha&clic=g'
+    $vues['depot-ticket-c-focus-jaraaf'] = 'web/index.html?src=fixture&f=depot-ticket-c&clic=j'
   }
 
   # Port libre demandé au système, puis marque propre à ce lancement : jamais le serveur d'un autre.
@@ -58,11 +65,12 @@ const essai = setInterval(() => {
   $index = Join-Path $Sortie 'INDEX.md'
   if (-not (Test-Path $index)) { Set-Content $index "# Captures`n`n| date | image | vue | lot | commentaire |`n|---|---|---|---|---|" }
   foreach ($vue in $vues.Keys) {
-    $nom = "$date-$vue.png"
+    $nom = if ($vue -like 'ref-*') { "ref-$date-$($vue.Substring(4)).png" } else { "$date-$vue.png" }
     $image = Join-Path $Sortie $nom
     Remove-Item $image -ErrorAction Ignore   # une image de la même minute ne vaut pas preuve
     Start-Process $nav -Wait -ArgumentList '--headless', '--disable-gpu', '--hide-scrollbars', "--user-data-dir=`"$tmp\profil`"",
-      '--window-size=1440,1200', '--virtual-time-budget=3000', "--screenshot=`"$image`"", "`"http://127.0.0.1:$Port/web/index.html?src=fixture&$($vues[$vue])`""
+      '--window-size=1440,1200', '--virtual-time-budget=3000', '--host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"',
+      "--screenshot=`"$image`"", "`"http://127.0.0.1:$Port/$($vues[$vue])`""
     if (-not (Test-Path $image)) { throw "Capture absente : $vue" }
     Add-Content $index "| $date | $nom | $vue | $Lot | $($Commentaire -replace '\|', '/') |"
     $image
