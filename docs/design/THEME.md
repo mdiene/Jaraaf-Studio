@@ -65,7 +65,7 @@ Références : `scratch-kit\_essais\studio\html\`, capturées à chaque série (
 | depot-alpha, depot-beta, depot-ticket-c | circuit | onglets de projets, boutons d'en-tête, titre et légende du circuit, tracé et mentions des nœuds, Équipe en pastilles, trace et arbitrages, palette |
 | depot-perime | circuit | mêmes écarts ; la maquette n'a pas de cas périmé |
 | focus (porte, jaraaf) | circuit | menu sans titre ni raccourcis, inspecteur sans étiquette de statut ni boutons, console sans barre de titre |
-| amont | circuit, onglet « Tous les projets » | cartes en liste, sans pastilles C, lot en cours ni âge (B7) |
+| amont | circuit, onglet « Tous les projets » | onglets à pastilles et cartes faits (B7, `web/projets.mjs`) ; reste le détail d'un projet |
 | aucune | plan | écran à construire : damier, paquets, carte, sessions (B12, B13) |
 | aucune | lot | écran à construire : étapes, tickets, onglets HANDOFF, Journal, Porte (B5, B6) |
 

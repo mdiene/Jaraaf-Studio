@@ -1,0 +1,16 @@
+/* Multi-projets (B7). Jetons seulement ; aucune animation. */
+#projets { grid-column: 1 / -1; box-sizing: border-box; width: 100%; max-width: 1240px; margin-inline: auto; padding: var(--esp-3) var(--esp-5) 0; }
+/* Les cartes de B1 sont remplacées par celles-ci en portée amont. */
+body:has(#projets:not([hidden])) #racine > .carte { display: none; }
+#projets .onglets { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin-bottom: var(--esp-3); }
+#projets button { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); overflow-wrap: anywhere; cursor: pointer; }
+#projets button[aria-pressed="true"] { background: var(--actif-fond); border-color: var(--actif); }
+#projets .cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--esp-3); align-items: start; }
+#projets .carte { border: 1px solid var(--bordure); }
+#projets h3 { margin: 0 0 var(--esp-2); font-size: var(--t-titre); }
+#projets .marques { display: flex; flex-wrap: wrap; gap: var(--esp-1); margin: 0 0 var(--esp-2); }
+#projets .marques:empty { display: none; }
+#projets .marque { padding: 0 var(--esp-2); font-size: var(--t-mini); border: 1px solid; border-radius: var(--rayon-pilule); }
+#projets .marque.c { color: var(--blocage-texte); background: var(--blocage-fond); }
+#projets .marque.lot { color: var(--actif-texte); background: var(--actif-fond); }
+#projets .marque.perime { color: var(--attente-texte); background: var(--attente-fond); }
