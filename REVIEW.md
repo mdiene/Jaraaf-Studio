@@ -11,7 +11,7 @@ Tout changement qui touche l'un de ces sujets est un constat « important », m�
 - fichiers protégés : tests officiels existants, scripts de vérification, `.scratch`, `.claude/settings*.json`.
 
 Chemins C du projet (tout fichier modifié sous ces motifs est « important ») :
-- (aucun chemin C déclaré pour ce projet)
+- `web/actions/**`
 
 Règles propres au projet :
 - (aucune règle propre au projet)

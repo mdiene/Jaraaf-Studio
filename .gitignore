@@ -13,3 +13,7 @@ dist
 .scratch/lots/
 .scratch/accords/
 .scratch/revues/
+
+# studio
+*.log
+/journal/

@@ -1,0 +1,109 @@
+{
+  "schema": "etat-circuit/1",
+  "genere": "2026-12-07T12:54:51Z",
+  "portee": "amont",
+  "trousse": {
+    "kit": "0.22",
+    "methode": "3.1"
+  },
+  "projets": [
+    {
+      "nom": "projet-alpha",
+      "registre_compile": "2026-12-07T12:54:00Z",
+      "perime": false,
+      "kpi": {
+        "branches_ouvertes": 1,
+        "decisions_c": 0,
+        "tickets_s": 0,
+        "tickets_j": 3,
+        "a_faire": 13,
+        "a_faire_en_cours": 3,
+        "lots_fusionnes": 28
+      }
+    },
+    {
+      "nom": "projet-beta",
+      "registre_compile": "2026-12-07T12:54:00Z",
+      "perime": false,
+      "kpi": {
+        "branches_ouvertes": 2,
+        "decisions_c": 0,
+        "tickets_s": 3,
+        "tickets_j": 2,
+        "a_faire": 0,
+        "a_faire_en_cours": 0,
+        "lots_fusionnes": 6
+      }
+    },
+    {
+      "nom": "projet-gamma",
+      "registre_compile": "2026-12-07T12:54:00Z",
+      "perime": false,
+      "kpi": {
+        "branches_ouvertes": 2,
+        "decisions_c": 0,
+        "tickets_s": 2,
+        "tickets_j": 1,
+        "a_faire": 0,
+        "a_faire_en_cours": 0,
+        "lots_fusionnes": 13
+      }
+    },
+    {
+      "nom": "projet-delta",
+      "registre_compile": "2026-12-07T12:54:00Z",
+      "perime": false,
+      "kpi": {
+        "branches_ouvertes": 1,
+        "decisions_c": 0,
+        "tickets_s": 0,
+        "tickets_j": 2,
+        "a_faire": 0,
+        "a_faire_en_cours": 0,
+        "lots_fusionnes": 0
+      }
+    },
+    {
+      "nom": "projet-epsilon",
+      "registre_compile": "2026-12-07T12:54:00Z",
+      "perime": false,
+      "kpi": {
+        "branches_ouvertes": 0,
+        "decisions_c": 1,
+        "tickets_s": 1,
+        "tickets_j": 5,
+        "a_faire": 6,
+        "a_faire_en_cours": 0,
+        "lots_fusionnes": 4
+      }
+    },
+    {
+      "nom": "projet-zeta",
+      "registre_compile": "2026-12-07T12:54:00Z",
+      "perime": false,
+      "kpi": {
+        "branches_ouvertes": 1,
+        "decisions_c": 0,
+        "tickets_s": 2,
+        "tickets_j": 1,
+        "a_faire": 11,
+        "a_faire_en_cours": 0,
+        "lots_fusionnes": 0
+      }
+    },
+    {
+      "nom": "projet-eta",
+      "registre_compile": "2026-12-07T12:54:00Z",
+      "perime": false,
+      "kpi": {
+        "branches_ouvertes": 0,
+        "decisions_c": 0,
+        "tickets_s": 0,
+        "tickets_j": 0,
+        "a_faire": 11,
+        "a_faire_en_cours": 0,
+        "lots_fusionnes": 0
+      }
+    }
+  ]
+}
