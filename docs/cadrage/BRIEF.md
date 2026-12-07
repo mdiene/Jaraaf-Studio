@@ -50,7 +50,7 @@ Chaque bloc donne un ou deux lots de 150 à 400 lignes, avec son critère vérif
 **B11. Nouveau projet pas à pas (ajout du 07/12, 12:13).** Bouton « Nouveau projet » : assistant en 7 étapes, chacune marquée par qui a le droit de l'exécuter.
 1. Identité (formulaire : nom, dossier sous `C:\IT-Mozaic\`, alias, criticité 1 à 3 obligatoire, chemins C, dépôt GitHub, finalité), validée champ par champ avec message à côté du champ.
 2. Créer le projet : commande `nouveau-projet.ps1` générée ; **Moussa seul, terminal, OUI** : verrouillé, copier seulement.
-3. Brancher GitHub : `git -C <dossier> remote add origin …` ; **Jaraaf, pwsh non destructif** : bouton « Envoyer à Jaraaf » (demande pwsh) ou copier.
+3. Brancher GitHub : `git -C <dossier> remote add origin …` ; **Moussa seul, copier seulement**.
 4. Superviser : `samm action demarrer`, puis `/jaraaf start` et `/bekneeg start` ; **Sàmm, liste fermée** : bouton « Exécuter via Sàmm » ou copier.
 5. Alimenter Bëkk-néeg : prompt rempli avec le nom du projet ; à coller.
 6. Session S0 : commandes et prompt de cadrage ; à coller.

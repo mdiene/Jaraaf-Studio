@@ -35,11 +35,13 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }, zo
     const { ligne, ou, erreur } = sortie ?? {};
     resultat.replaceChildren(...(ligne ? [
       el('code', ligne), el('p', ou, 'ou'),
-      bouton('Copier', b => doc.defaultView.navigator.clipboard.writeText(ligne)
+      // Dans la promesse : presse-papiers absent (HTTP hors localhost) donne aussi « Copie refusée ».
+      bouton('Copier', b => new Promise(ok => ok(doc.defaultView.navigator.clipboard.writeText(ligne)))
         .then(() => { b.textContent = 'Copié'; }, () => { b.textContent = 'Copie refusée : sélectionner la ligne'; })),
     ] : erreur ? [el('p', `Refusé : ${erreur}`, 'refus')] : []));
   }
-  const poserSortie = s => { sortie = s; peindreSortie(); };
+  let origine = ''; // entrée du menu dont vient la sortie : sans elle, la ligne est périmée
+  const poserSortie = (s, e) => { sortie = s; origine = JSON.stringify(e); peindreSortie(); };
 
   function formulaire(e) {
     const { ticket } = e.args;
@@ -47,15 +49,15 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }, zo
     const saisie = brouillons.get(signature) ?? {};
     brouillons.set(signature, saisie);
     const tiroir = el('details', '', '', el('summary', e.libelle), el('div', '', 'formulaire',
-      ...champs(doc, ticket, saisie),
-      bouton('Préparer la ligne', () => poserSortie(preparer(e, saisie)))));
+      ...champs(doc, ticket, saisie, () => { if (origine === JSON.stringify(e)) poserSortie(null); }),
+      bouton('Préparer la ligne', () => poserSortie(preparer(e, saisie), e))));
     tiroir.open = !!saisie.ouvert;
     tiroir.addEventListener('toggle', () => { saisie.ouvert = tiroir.open; });
     return tiroir;
   }
 
   function peindreMenu(entrees) {
-    const action = e => bouton(e.libelle, () => poserSortie(preparer(e)));
+    const action = e => bouton(e.libelle, () => poserSortie(preparer(e), e));
     const preuves = entrees.filter(e => e.action === 'preuve').map((e, i) => {
       const li = el('li', '', '', action(e));
       li.style.animationDelay = `${i * 30}ms`;
@@ -105,13 +107,17 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }, zo
         ...(f.flux.length ? [el('h3', 'Flux'), el('ul', '', '', ...f.flux.map(t => el('li', t)))] : []));
     }
     const signature = JSON.stringify([sel, f.entrees]);
-    if (signature !== vuMenu) { vuMenu = signature; peindreMenu(f.entrees); }
+    if (signature !== vuMenu) {
+      vuMenu = signature;
+      if (!f.entrees.some(e => JSON.stringify(e) === origine)) sortie = null;
+      peindreMenu(f.entrees);
+    }
     if (json.textContent !== f.json) json.textContent = f.json;
     peindreSortie();
     placerMenu();
   }
 
-  function choisir(nouvelle) { brouillons.clear(); sel = nouvelle && basculer(sel, nouvelle); peindre(); }
+  function choisir(nouvelle) { brouillons.clear(); sortie = null; sel =nouvelle && basculer(sel, nouvelle); peindre(); }
 
   // Un nœud à fenêtre zoome au lieu d'être choisi ; les panneaux se ferment avant, la mise en page est mesurée après.
   function agir(c) {

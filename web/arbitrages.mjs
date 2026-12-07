@@ -71,7 +71,7 @@ function installer(doc, boite) {
     }
     lignes.replaceChildren(...panier([...ajoutes.values()]).flatMap(({ ligne }) => [
       el('code', ligne), el('p', OU, 'ou'),
-      bouton('Copier', b => doc.defaultView.navigator.clipboard.writeText(ligne)
+      bouton('Copier', b => new Promise(ok => ok(doc.defaultView.navigator.clipboard.writeText(ligne)))
         .then(() => { b.textContent = 'Copié'; }, () => { b.textContent = 'Copie refusée : sélectionner la ligne'; })),
     ]));
   }
