@@ -53,7 +53,7 @@ export function installer(doc) {
 
   retour.addEventListener('click', fermer);
   doc.addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); });
-  doc.defaultView.addEventListener('resize', () => { if (id) { placer(); montrer(true); } });
+  doc.defaultView.addEventListener?.('resize',() => { if (id) { placer(); montrer(true); } });
 
   return {
     // false : ce nœud n'a pas de fenêtre.

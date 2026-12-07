@@ -74,6 +74,7 @@ button { cursor: pointer; text-align: left; }
 .graphe.anime { transition: transform var(--d-fondu) var(--courbe-impulsion), opacity var(--d-fondu); }
 .graphe.zoome { transform: scale(2.6); opacity: 0; visibility: hidden; }
 .graphe.zoome * { pointer-events: none; }
+@media (max-width: 779px) { .graphe.zoome { transform: none; } } /* rien ne coupe le débordement ici : fondu seul */
 .graphe.anime.zoome { transition: transform var(--d-fondu) var(--courbe-impulsion), opacity var(--d-fondu), visibility 0s var(--d-fondu); }
 #zoom.ouvert li { animation: carte var(--d-etat) var(--courbe-impulsion) both; animation-delay: calc(var(--i) * var(--d-cascade)); }
 @keyframes carte { from { opacity: 0; transform: translateY(8px); } }
