@@ -33,9 +33,11 @@ function verdict(s, cle, handoff) {
   return { verdict: NON, raison };
 }
 
+const connu = (table, v) => typeof v === 'string' && Object.hasOwn(table, v);
+
 function une(s) {
-  const cle = Object.hasOwn(ETATS, s.etat) ? s.etat : 'inconnue';
-  const handoff = Object.hasOwn(HANDOFFS, s.handoff) ? s.handoff : null;
+  const cle = connu(ETATS, s.etat) ? s.etat : 'inconnue';
+  const handoff = connu(HANDOFFS, s.handoff) ? s.handoff : null;
   return {
     lot: net(s.lot) || 'n/d',
     paquet: net(s.paquet) || 'n/d',
@@ -49,5 +51,5 @@ function une(s) {
 
 export function sessions(etat) {
   if (!Array.isArray(etat?.sessions)) return { releve: false, message: NON_RELEVE, sessions: [] };
-  return { releve: true, message: '', sessions: etat.sessions.filter(s => s !== null && typeof s === 'object').map(une) };
+  return { releve: true, message: '', sessions: etat.sessions.filter(s => s !== null && typeof s === 'object' && !Array.isArray(s)).map(une) };
 }

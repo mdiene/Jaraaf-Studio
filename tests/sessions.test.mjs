@@ -64,3 +64,9 @@ test('module pur : ni HTML, ni requête, ni écriture', () => {
   assert.doesNotMatch(readFileSync(new URL('../web/sessions.mjs', import.meta.url), 'utf8'),
     /innerHTML|insertAdjacentHTML|document\.|fetch\(|localStorage|XMLHttpRequest/);
 });
+
+test('types faux : ni état à moitié reconnu, ni session fantôme', () => {
+  const s = une({ etat: ['fermee'], handoff: ['a_jour'] });
+  assert.deepEqual([s.halo, s.etat, s.handoff, s.verdict], ['ambre', 'état inconnu', 'inconnu', NON]);
+  assert.deepEqual(sessions({ sessions: [[]] }).sessions, []);
+});
