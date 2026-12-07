@@ -47,6 +47,7 @@ const essai = setInterval(() => {
     (Get-Content $page -Raw).Replace('</head>', '<script src="clic.js" defer></script></head>') | Set-Content $page
     $vues['depot-alpha-focus-porte'] = 'web/index.html?src=fixture&f=depot-alpha&clic=g'
     $vues['depot-ticket-c-focus-jaraaf'] = 'web/index.html?src=fixture&f=depot-ticket-c&clic=j'
+    $vues['depot-alpha-zoom-equipe'] = 'web/index.html?src=fixture&f=depot-alpha&clic=a'
   }
 
   # Port libre demandé au système, puis marque propre à ce lancement : jamais le serveur d'un autre.

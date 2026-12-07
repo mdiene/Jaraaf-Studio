@@ -104,3 +104,10 @@ summary:hover { background: var(--survol); }
 #console pre { white-space: pre-wrap; }
 
 @media (max-width: 900px) { #inspecteur, #console { grid-column: 1 / -1; margin-inline: var(--esp-5); } }
+
+/* Fenêtre du zoom (B10) */
+#zoom { padding: var(--esp-4); background: var(--panneau); border: 1px solid var(--bordure); border-radius: var(--rayon-panneau); }
+#zoom nav { display: flex; align-items: center; gap: var(--esp-3); }
+#zoom nav span::before { content: "/"; margin-right: var(--esp-3); color: var(--texte-discret); }
+#zoom ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--esp-3); padding: 0; list-style: none; }
+#zoom li { padding: var(--esp-3) var(--esp-4); background: var(--carte); border: 1px solid var(--bordure-forte); border-radius: var(--rayon-bloc); color: var(--agent-texte); font-weight: 600; }

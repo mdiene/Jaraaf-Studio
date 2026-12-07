@@ -56,3 +56,22 @@ cree_le: "2026-12-07"
 revue_le: "2027-03-07"
 utilisations: 0
 ```
+
+```yaml
+id: "L-apercu-004"
+declencheur: ""
+regle: "Le navigateur intégré fige les transitions : les contrôler par document.getAnimations() (durées, délais) puis finish()."
+preuve: "b10a-zoom : transform resté à scale(.32) après 900 ms, 2.6 et 1 après finish()"
+verification: ""
+type: "regle"
+tags: []
+chemins: []
+symptome: ""
+valable_pour: ""
+statut: "candidate"
+couche: "guidee"
+spec: ""
+cree_le: "2026-12-07"
+revue_le: "2027-03-07"
+utilisations: 0
+```

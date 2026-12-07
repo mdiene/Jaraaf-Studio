@@ -2,8 +2,9 @@
 import { arete } from './graphe.mjs';
 import { DEFAUT } from './actions/actions.mjs';
 import { basculer, lies, fiche, preparer, lu, phrase, surArete } from './interaction.mjs';
+import { FENETRES } from './zoom.mjs';
 
-export function brancher(doc, { menu: boite, inspecteur, console: terminal }) {
+export function brancher(doc, { menu: boite, inspecteur, console: terminal }, zoomer) {
   let etat = null, graphe = null, sel = null, sortie = null, aFocaliser = null;
   let vuMenu = '', vuFiche = '', vuSortie = '';
   const brouillons = new Map(); // saisie par ticket inchangé : elle survit à un menu refait
@@ -129,6 +130,13 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }) {
 
   function choisir(nouvelle) { brouillons.clear(); sel = nouvelle && basculer(sel, nouvelle); peindre(); }
 
+  // Un nœud à fenêtre zoome au lieu d'être choisi ; les panneaux se ferment avant, la mise en page est mesurée après.
+  function agir(c) {
+    if (!c?.noeud || !Object.hasOwn(FENETRES, c.noeud)) return choisir(c);
+    choisir(null);
+    zoomer(c.noeud);
+  }
+
   // Nœud, flux (tracé, badge ou paquet) ou fond (null).
   function cible(depuis) {
     const n = depuis.closest('.noeud');
@@ -159,11 +167,11 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }) {
       zone.append(titre);
       graphe.insertBefore(zone, premier);
     }
-    graphe.addEventListener('click', e => choisir(cible(e.target)));
+    graphe.addEventListener('click', e => agir(cible(e.target)));
     graphe.addEventListener('keydown', e => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
-      choisir(cible(e.target));
+      agir(cible(e.target));
     });
     graphe.addEventListener('pointerover', e => surligner(e, true));
     graphe.addEventListener('pointerout', e => surligner(e, false));

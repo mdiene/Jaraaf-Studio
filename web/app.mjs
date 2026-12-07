@@ -2,12 +2,14 @@ import { lire, urlSource } from './etat.mjs';
 import { rendre } from './vue.mjs';
 import { animateur, poser } from './paquets.mjs';
 import { brancher } from './panneaux.mjs';
+import { installer } from './zoom.mjs';
 
+const zoom = installer(document);
 const interaction = brancher(document, {
   menu: document.getElementById('menu'),
   inspecteur: document.getElementById('inspecteur'),
   console: document.getElementById('console'),
-});
+}, zoom.ouvrir);
 const url = urlSource(location.search);
 const racine = document.getElementById('racine');
 let lecture = { etat: null, erreur: null };
@@ -36,10 +38,12 @@ async function tour() {
     const graphe = racine.querySelector('svg.graphe');
     tick = graphe ? poser(document, graphe, lecture.etat.flux) : null;
     interaction.rafraichir(lecture.etat, graphe);
+    zoom.rafraichir(graphe);
     animer();
   } catch (e) {
     racine.textContent = `Affichage en échec : ${e.message}`;
     interaction.rafraichir(null, null);
+    zoom.rafraichir(null);
     tick = null;
     animer();
   } finally {
