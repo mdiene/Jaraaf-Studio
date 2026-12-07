@@ -27,15 +27,19 @@ export function installerProjets(doc, ancre) {
   let etat = null;
   let choix = null; // null : tous les projets
   let boutons = []; // [nom, bouton]
+  let affiche = ''; // signature du dessin : inchangée, rien n'est recréé (un clic en cours n'est pas perdu)
 
   const marques = p => pastilles(p).map(([code, texte]) => el('span', texte, `marque ${code}`));
 
   function dessiner() {
     vue.hidden = etat?.portee !== 'amont';
-    if (vue.hidden) return vue.replaceChildren();
+    if (vue.hidden) { affiche = ''; return vue.replaceChildren(); }
     const projets = etat.projets;
-    if (!projets.length) return vue.replaceChildren(el('p', 'Aucun projet', 'vide'));
+    if (!projets.length) { affiche = ''; return vue.replaceChildren(el('p', 'Aucun projet', 'vide')); }
     if (!projets.some(p => p.nom === choix)) choix = null;
+    const signature = JSON.stringify([choix, projets, projets.map(p => age(p.registre_compile))]);
+    if (signature === affiche) return;
+    affiche = signature;
     const tenu = boutons.find(([, b]) => b === doc.activeElement); // le focus survit à la relecture
 
     boutons = [null, ...projets].map(p => {
@@ -56,7 +60,7 @@ export function installerProjets(doc, ancre) {
     vue.replaceChildren(
       el('nav', '', 'onglets', ...boutons.map(([, b]) => b)),
       el('div', '', 'cartes', ...projets.filter(p => choix === null || p.nom === choix).map(carte)));
-    if (tenu) boutons.find(([nom]) => nom === tenu[0])?.[1].focus();
+    if (tenu) (boutons.find(([nom]) => nom === tenu[0]) ?? boutons[0])[1].focus({ preventScroll: true });
   }
 
   return lu => { etat = lu; dessiner(); };
