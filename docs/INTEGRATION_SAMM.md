@@ -2,7 +2,7 @@
 
 Pour le lot Sàmm M1b. Références : `docs/cadrage/BRIEF.md` (fait foi), `docs/adr/ADR-002-contrat-lecture-seule.md`, `SPEC_SAMM_20261206.md` (trousse). Aucun code n'est recopié d'ici vers Sàmm : Sàmm sert le dossier `web/` de ce dépôt (`C:\IT-Mozaic\jaraaf-studio\web`) : c'est la copie de travail principale, donc la page de la branche qui y est extraite (`main`).
 
-Vérifié sur `main` au commit `ffc5b4e` (07/12/2026), arbitrages (B4b), tiroir du lot (B6) et multi-projets (B7) compris. B8 (métriques) n'était pas fusionné : à relire après sa fusion.
+Vérifié sur `main` au commit `ffc5b4e` (07/12/2026), arbitrages (B4b), tiroir du lot (B6) et multi-projets (B7) compris. Le premier lot de B8 (`014383c`, module du bandeau de métriques, pas encore branché dans la page) est arrivé ensuite : sa fixture `depot-metriques` s'affiche aussi sans erreur. Le reste de B8 n'était pas fusionné : à relire après sa fusion.
 
 ## 1. Fichiers à servir
 - `GET /` rend `web/index.html` ; tout le contenu de `web/` est servi à la racine, sous-dossiers `actions/` et `theme/` compris (adresses relatives).
