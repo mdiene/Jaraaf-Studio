@@ -20,7 +20,8 @@ export function changements(avant, apres) {
 
   const dejaPerimes = new Set(avant ? projets(avant).filter(p => p.perime).map(p => p.nom) : []);
   for (const p of projets(apres)) if (p.perime && !dejaPerimes.has(p.nom)) note('FAIL', p.nom, 'état périmé');
-  for (const a of neufs(avant?.alertes, apres.alertes, a => a.texte)) {
+  // Niveau dans la clé : une alerte qui s'aggrave est de nouveau signalée.
+  for (const a of neufs(avant?.alertes, apres.alertes, a => JSON.stringify([a.niveau, a.texte]))) {
     // La trousse nomme déjà le projet dans le texte d'une alerte : le préfixe n'est pas doublé.
     const texte = String(a.texte ?? '');
     note(a.niveau === 'rouge' ? 'FAIL' : 'INFO', nom, texte.startsWith(`${nom} : `) ? texte.slice(nom.length + 3) : texte);
@@ -63,7 +64,7 @@ export function tracer(doc, boite, { etat, erreur }, maintenant = Date.now()) {
   let m = memoires.get(boite);
   if (!m) {
     const ol = el('ol');
-    ol.setAttribute('role', 'log');
+    ol.setAttribute('aria-live', 'polite');
     boite.append(el('h2', 'Trace'), ol);
     memoires.set(boite, m = { ol, etat: null, erreur: null });
   }

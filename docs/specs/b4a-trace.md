@@ -12,4 +12,4 @@ Sous le circuit, la liste horodatée de ce qui a changé entre deux lectures, av
 - [ ] Texte lu par `textContent` seul, borné ; aucune requête ni écriture ; apparition animée coupée en mouvement réduit.
 
 ## Chemins prévus
-- web/trace.mjs, web/trace.css, web/vue.mjs, web/index.html, tests/trace.test.mjs, docs/specs/b4a-trace.md, .xamxam/sujets/trace.md, .claude/HANDOFF-b4a-trace.md
+- web/trace.mjs, web/trace.css, web/vue.mjs, web/index.html, tests/trace.test.mjs, tests/trace-relecture.test.mjs, docs/specs/b4a-trace.md, .xamxam/sujets/trace.md, .claude/HANDOFF-b4a-trace.md
