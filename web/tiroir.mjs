@@ -1,6 +1,9 @@
 // Tiroir du lot (B6) : cases, preuves et tickets liés. Texte lu par textContent ; aucune requête, rien d'écrit.
 import { ETATS, liste, texte, dit } from './lots.mjs';
 
+// Même règle que web/arbitrages.mjs : un texte de ticket ne se lit pas réordonné.
+const net = v => texte(v).replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ');
+
 export function detail(etat, nom) {
   const b = liste(etat?.branches).find(x => texte(x.lot) === nom);
   if (!b) return null;
@@ -12,8 +15,8 @@ export function detail(etat, nom) {
       cases: liste(e.cases).map(c => ({ fait: c.fait === true, texte: texte(c.texte), preuve: texte(c.preuve) })),
     })),
     tickets: liste(etat.tickets).filter(t => (b.lot && t.lot === b.lot) || cites.has(t.id)).map(t => ({
-      id: texte(t.id), classe: texte(t.classe), question: texte(t.question), defaut: texte(t.defaut),
-      options: liste(t.options).map(o => `${texte(o.code)} : ${texte(o.texte)}`),
+      id: net(t.id), classe: net(t.classe), question: net(t.question), defaut: net(t.defaut),
+      options: liste(t.options).map(o => `${net(o.code)} : ${net(o.texte)}`),
     })),
   };
 }
