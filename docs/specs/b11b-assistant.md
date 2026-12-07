@@ -9,4 +9,4 @@
 - [ ] Textes écrits par `textContent` ; seule requête : `actions/autorisations.json`, même origine ; aucun code de niveau dans l'écran ; aucune animation.
 
 ## Chemins
-- web/assistant.mjs, web/assistant.css, web/app.mjs, web/style.css, tests/assistant.test.mjs, docs/specs/b11b-assistant.md, .xamxam/sujets/nouveau-projet.md, .claude/HANDOFF-b11b-assistant.md
+- web/assistant.mjs, web/assistant.css, web/app.mjs, web/style.css, tests/assistant.test.mjs, tests/assistant-relecture.test.mjs, docs/specs/b11b-assistant.md, .xamxam/sujets/nouveau-projet.md, .claude/HANDOFF-b11b-assistant.md

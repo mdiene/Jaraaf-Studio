@@ -62,7 +62,8 @@ export function installerAssistant(doc, ancre, { charger = lireTable, copier = t
   const corps = el('div', '', 'corps');
   const message = el('p', '', 'erreur');
   message.setAttribute('role', 'alert');
-  const precedent = bouton('Précédent', () => montrer(rang - 1));
+  // Le focus reste dans le dialogue : « Précédent » se masque à l'étape 1.
+  const precedent = bouton('Précédent', () => { montrer(rang - 1); titre.focus(); });
   const suivant = bouton('Suivant', null, 'submit');
   const formulaire = el('form', '', '', titre, corps, message,
     el('div', '', 'pied', bouton('Fermer', () => dialogue.close()), precedent, suivant));
@@ -118,7 +119,8 @@ export function installerAssistant(doc, ancre, { charger = lireTable, copier = t
   // Échap ferme le dialogue seul, pas aussi le nœud choisi ou le zoom derrière.
   dialogue.addEventListener('keydown', e => e.stopPropagation());
 
-  const ouvrir = bouton('Nouveau projet', () => dialogue.showModal());
+  // Toujours rouvert sur le formulaire (saisie gardée), jamais sur une étape d'avant.
+  const ouvrir = bouton('Nouveau projet', () => { montrer(1); dialogue.showModal(); });
   ouvrir.className = 'ouvrir-assistant';
   ancre.after(ouvrir, dialogue);
   montrer(1);
