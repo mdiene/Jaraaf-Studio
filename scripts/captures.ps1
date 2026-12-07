@@ -40,7 +40,10 @@ try {
     Set-Content (Join-Path $tmp 'web\clic.js') @'
 const lot = new URLSearchParams(location.search).has('lot');
 const cible = new URLSearchParams(location.search).get('clic');
+const mode = new URLSearchParams(location.search).get('mode');
 const essai = setInterval(() => {
+  const m = mode && [...document.querySelectorAll('#plan .modes button')].find(b => b.textContent === mode);
+  if (m) { clearInterval(essai); m.click(); }
   const li = lot && document.querySelector('#lots li');
   if (li) { clearInterval(essai); li.click(); }
   const n = cible && document.querySelector(`.noeud[data-id="${cible}"]`);
@@ -53,6 +56,11 @@ const essai = setInterval(() => {
     $vues['depot-ticket-c-focus-jaraaf'] = 'web/index.html?src=fixture&f=depot-ticket-c&clic=j'
     $vues['depot-alpha-zoom-equipe'] = 'web/index.html?src=fixture&f=depot-alpha&clic=a'
     $vues['depot-equipe-zoom-inspecteur'] = 'web/index.html?src=fixture&f=depot-equipe&clic=a&carte=1'
+    # Modes du plan (B12), large puis sous 900 px.
+    foreach ($m in 'Paquets', 'Carte') {
+      $vues["depot-plan-$($m.ToLower())"] = "web/index.html?src=fixture&f=depot-plan&mode=$m"
+      $vues["depot-plan-$($m.ToLower())-etroit"] = "web/index.html?src=fixture&f=depot-plan&mode=$m"
+    }
     # Tiroir du lot (B6), large puis sous 900 px (suffixe -etroit).
     $vues['depot-beta-tiroir-lot'] = 'web/index.html?src=fixture&f=depot-beta&lot=1'
     $vues['depot-beta-tiroir-lot-etroit'] = 'web/index.html?src=fixture&f=depot-beta&lot=1'

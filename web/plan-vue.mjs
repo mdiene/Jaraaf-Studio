@@ -1,5 +1,6 @@
-// Plan du projet (B12) : bandeau, filtres, « À traiter en premier » et damier. Texte lu par textContent.
+// Plan du projet (B12) : bandeau, filtres, « À traiter en premier » et damier ; autres modes dans plan-modes.mjs. Texte lu par textContent.
 import { ETATS, ETATS_PAQUET, FILTRES, grouper, filtrer, aTraiter } from './plan.mjs';
+import { MODES, colonnes, carte } from './plan-modes.mjs';
 
 // La section est posée après `ancre` ; la fonction rendue la redessine quand le plan change.
 export function installerPlan(doc, ancre) {
@@ -18,7 +19,7 @@ export function installerPlan(doc, ancre) {
   vue.id = 'plan';
   vue.hidden = true;
   ancre.after(vue);
-  let filtre = 'tout', modele = null, vu = null;
+  let filtre = 'tout', mode = 'damier', modele = null, vu = null;
 
   const barre = m => avec(el('div', '', 'barre', ...Object.keys(ETATS).map(e => {
     const s = avec(el('span'), { 'data-etat': e });
@@ -33,12 +34,10 @@ export function installerPlan(doc, ancre) {
       avec(el('li', `${nom} : ${m.lots[e][1]} % (${m.lots[e][0]})`), { 'data-etat': e }))),
     el('p', `Paquets : ${ETATS_PAQUET.map(e => `${ETATS[e]} ${m.parEtat[e]}`).join(' · ')} · urgences ${m.urgences}`));
 
-  const bouton = ([cle, nom]) => {
-    const b = avec(el('button', `${nom} (${filtrer(modele.paquets, cle).length})`), { 'aria-pressed': String(cle === filtre), type: 'button' });
-    b.onclick = () => {
-      filtre = cle;
-      dessiner()[Object.keys(FILTRES).indexOf(cle)]?.focus?.();
-    };
+  // `rang` : place du bouton dans la liste rendue par dessiner(), pour lui rendre le focus.
+  const bouton = (nom, presse, rang, choisir) => {
+    const b = avec(el('button', nom), { 'aria-pressed': String(presse), type: 'button' });
+    b.onclick = () => dessiner(choisir())[rang]?.focus?.();
     return b;
   };
 
@@ -53,9 +52,18 @@ export function installerPlan(doc, ancre) {
     el('div', '', 'cases', ...p.lots.map(caseDe)),
     el('span', `${p.pct} %`, 'pct')), { 'data-etat': p.etat });
 
-  // Rend les boutons de filtre, pour rendre le focus à celui qu'on vient d'activer.
-  function dessiner() {
-    const boutons = Object.entries(FILTRES).map(bouton);
+  const damier = choisis => el('ul', '', 'damier', ...choisis.map(ligne));
+  const VUES = { damier, paquets: p => colonnes({ el, avec }, p), carte: p => carte({ el, caseDe }, p, modele.paquets) };
+
+  // `entre` : on vient de changer de mode, la scène s'anime. Rend les boutons de mode puis de filtre.
+  function dessiner(entre) {
+    const modes = Object.entries(MODES).map(([cle, nom], i) => bouton(nom, cle === mode, i, () => {
+      const change = cle !== mode;
+      mode = cle;
+      return change;
+    }));
+    const filtres = Object.entries(FILTRES).map(([cle, nom], i) => bouton(`${nom} (${filtrer(modele.paquets, cle).length})`,
+      cle === filtre, modes.length + i, () => { filtre = cle; }));
     const choisis = filtrer(modele.paquets, filtre);
     const premiers = aTraiter(modele.paquets);
     vue.replaceChildren(...[
@@ -66,11 +74,13 @@ export function installerPlan(doc, ancre) {
         bandeau(modele),
         premiers.length ? el('div', '', 'premiers', el('h3', 'À traiter en premier'), el('ul', '', '', ...premiers.map(p =>
           el('li', `${p.titre} : ${ETATS[p.etat]}${p.urgent ? ', urgent' : ''}`)))) : null,
-        avec(el('div', '', 'filtres', ...boutons), { role: 'group', 'aria-label': 'Filtre' }),
-        choisis.length ? el('ul', '', 'damier', ...choisis.map(ligne)) : el('p', 'Aucun paquet pour ce filtre', 'vide'),
+        avec(el('div', '', 'filtres modes', ...modes), { role: 'group', 'aria-label': 'Vue' }),
+        avec(el('div', '', 'filtres', ...filtres), { role: 'group', 'aria-label': 'Filtre' }),
+        el('div', '', entre ? 'scene entre' : 'scene',
+          choisis.length ? VUES[mode](choisis) : el('p', 'Aucun paquet pour ce filtre', 'vide')),
       ] : []),
     ].filter(Boolean));
-    return boutons;
+    return [...modes, ...filtres];
   }
 
   return etat => {

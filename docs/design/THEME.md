@@ -66,7 +66,7 @@ Références : `scratch-kit\_essais\studio\html\`, capturées à chaque série (
 | depot-perime | circuit | mêmes écarts ; la maquette n'a pas de cas périmé |
 | focus (porte, jaraaf) | circuit | menu sans titre ni raccourcis, inspecteur sans étiquette de statut ni boutons, console sans barre de titre |
 | amont | circuit, onglet « Tous les projets » | onglets à pastilles et cartes faits (B7, `web/projets.mjs`) ; reste le détail d'un projet |
-| depot-plan | plan | bandeau, filtres et damier faits (B12, `web/plan-vue.mjs`) ; reste paquets, carte (b12b), panneau (B12-2), sessions (B13) |
+| depot-plan | plan | bandeau, filtres, damier, paquets et carte faits (B12, `web/plan-vue.mjs`, `web/plan-modes.mjs`) ; reste panneau (B12-2), sessions (B13) |
 | aucune | lot | écran à construire : étapes, tickets, onglets HANDOFF, Journal, Porte (B5, B6) |
 
 ## Limite connue
