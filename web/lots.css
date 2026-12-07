@@ -1,0 +1,16 @@
+/* Vue lots (B5). Jetons seulement ; aucune animation. */
+#lots { grid-column: 1 / -1; box-sizing: border-box; width: calc(100% - 2 * var(--esp-5)); max-width: 1200px; margin: var(--esp-3) auto 0; }
+#lots h2 { margin: 0 0 var(--esp-2); }
+#lots .colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--esp-3); align-items: start; }
+#lots .colonne { padding: var(--esp-2); background: var(--panneau); border: 1px solid var(--bordure); border-radius: var(--rayon-panneau); }
+#lots h3 { margin: 0 0 var(--esp-2); font-size: var(--t-menu); color: var(--texte-3); }
+#lots ul { display: grid; gap: var(--esp-2); margin: 0; padding: 0; list-style: none; }
+#lots li { padding: var(--esp-2) var(--esp-3); background: var(--carte); border: 1px solid var(--bordure-forte); border-radius: var(--rayon-bloc); overflow-wrap: anywhere; }
+#lots li[data-etat="en_cours"] { border-color: var(--actif); }
+#lots li[data-etat="pause"] { border-color: var(--attente); }
+#lots li[data-etat="question"], #lots li[data-etat="echec"] { border-color: var(--blocage); }
+#lots h4 { margin: 0 0 var(--esp-1); font: 600 var(--t-menu) var(--police-mono); }
+#lots dl { grid-template-columns: auto 1fr; font-size: var(--t-petit); }
+#lots dt { color: var(--texte-3); }
+#lots dd { text-align: left; }
+#lots .perimee { display: inline-block; margin: 0 0 var(--esp-1); padding: 0 var(--esp-2); font-size: var(--t-mini); color: var(--attente-texte); background: var(--attente-fond); border: 1px solid var(--attente); border-radius: var(--rayon-pilule); }

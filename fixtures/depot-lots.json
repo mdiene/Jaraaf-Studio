@@ -1,0 +1,50 @@
+{
+ "schema": "etat-circuit/1",
+ "genere": "2026-12-07T12:54:39Z",
+ "portee": "depot",
+ "trousse": {
+  "kit": "0.23",
+  "methode": "3.1"
+ },
+ "projet": {
+  "nom": "projet-delta",
+  "registre_compile": "2026-12-07T12:54:00Z",
+  "perime": false,
+  "kpi": {
+   "branches_ouvertes": 6,
+   "decisions_c": 0,
+   "tickets_s": 0,
+   "tickets_j": 0,
+   "a_faire": 0,
+   "lots_fusionnes": 1
+  }
+ },
+ "acteurs": [
+  {
+   "id": "s",
+   "etat": "actif",
+   "compte": "6 en cours",
+   "nom": "Session"
+  }
+ ],
+ "tickets": [],
+ "xamxam": {
+  "index_lignes": 10,
+  "index_plafond": 80,
+  "lecons": 0,
+  "lecons_plafond": 30,
+  "a_revoir": 0,
+  "usage": []
+ },
+ "flux": [],
+ "alertes": [],
+ "branches": [
+  {"lot":"delta-etape-0","classe":"courant","statut_lot":"active","session":"","agent":"developpeur","etapes":[{"n":0,"etat":"en_cours","cases":[{"texte":"case 0","fait":false,"preuve":""}]},{"n":1,"etat":"a_venir","cases":[{"texte":"case 1","fait":false,"preuve":""}]},{"n":2,"etat":"a_venir","cases":[{"texte":"case 2","fait":false,"preuve":""}]},{"n":3,"etat":"a_venir","cases":[{"texte":"porte PASS sur HEAD","fait":false,"preuve":""}]},{"n":4,"etat":"a_venir","cases":[{"texte":"case 4","fait":false,"preuve":""}]},{"n":5,"etat":"a_venir","cases":[{"texte":"case 5","fait":false,"preuve":""}]},{"n":6,"etat":"a_venir","cases":[{"texte":"case 6","fait":false,"preuve":""}]}]},
+  {"lot":"delta-etape-1","classe":"courant","statut_lot":"paused","session":"","agent":"","etapes":[{"n":0,"etat":"fait","cases":[{"texte":"case 0","fait":true,"preuve":""}]},{"n":1,"etat":"pause","cases":[{"texte":"case 1","fait":false,"preuve":""}]},{"n":2,"etat":"a_venir","cases":[{"texte":"case 2","fait":false,"preuve":""}]},{"n":3,"etat":"a_venir","cases":[{"texte":"porte PASS sur HEAD","fait":false,"preuve":""}]},{"n":4,"etat":"a_venir","cases":[{"texte":"case 4","fait":false,"preuve":""}]},{"n":5,"etat":"a_venir","cases":[{"texte":"case 5","fait":false,"preuve":""}]},{"n":6,"etat":"a_venir","cases":[{"texte":"case 6","fait":false,"preuve":""}]}]},
+  {"lot":"delta-etape-2","classe":"courant","statut_lot":"active","session":"","agent":"developpeur","etapes":[{"n":0,"etat":"fait","cases":[{"texte":"case 0","fait":true,"preuve":""}]},{"n":1,"etat":"fait","cases":[{"texte":"case 1","fait":true,"preuve":""}]},{"n":2,"etat":"en_cours","cases":[{"texte":"case 2","fait":false,"preuve":""}]},{"n":3,"etat":"a_venir","cases":[{"texte":"porte PASS sur HEAD","fait":false,"preuve":""}]},{"n":4,"etat":"a_venir","cases":[{"texte":"case 4","fait":false,"preuve":""}]},{"n":5,"etat":"a_venir","cases":[{"texte":"case 5","fait":false,"preuve":""}]},{"n":6,"etat":"a_venir","cases":[{"texte":"case 6","fait":false,"preuve":""}]}]},
+  {"lot":"delta-etape-3","classe":"courant","statut_lot":"active","session":"","agent":"developpeur","etapes":[{"n":0,"etat":"fait","cases":[{"texte":"case 0","fait":true,"preuve":""}]},{"n":1,"etat":"fait","cases":[{"texte":"case 1","fait":true,"preuve":""}]},{"n":2,"etat":"fait","cases":[{"texte":"case 2","fait":true,"preuve":""}]},{"n":3,"etat":"echec","cases":[{"texte":"porte PASS sur HEAD","fait":false,"preuve":".scratch/reports/gate-delta-etape-3.json"}]},{"n":4,"etat":"a_venir","cases":[{"texte":"case 4","fait":false,"preuve":""}]},{"n":5,"etat":"a_venir","cases":[{"texte":"case 5","fait":false,"preuve":""}]},{"n":6,"etat":"a_venir","cases":[{"texte":"case 6","fait":false,"preuve":""}]}],"relecture_perimee":false},
+  {"lot":"delta-etape-4","classe":"C","statut_lot":"active","session":"","agent":"controleur","etapes":[{"n":0,"etat":"fait","cases":[{"texte":"case 0","fait":true,"preuve":""}]},{"n":1,"etat":"fait","cases":[{"texte":"case 1","fait":true,"preuve":""}]},{"n":2,"etat":"fait","cases":[{"texte":"case 2","fait":true,"preuve":""}]},{"n":3,"etat":"fait","cases":[{"texte":"porte PASS sur HEAD","fait":true,"preuve":".scratch/reports/gate-delta-etape-4.json"}]},{"n":4,"etat":"en_cours","cases":[{"texte":"case 4","fait":true,"preuve":""}]},{"n":5,"etat":"a_venir","cases":[{"texte":"case 5","fait":false,"preuve":""}]},{"n":6,"etat":"a_venir","cases":[{"texte":"case 6","fait":false,"preuve":""}]}],"relecture_perimee":true},
+  {"lot":"delta-etape-5","classe":"courant","statut_lot":"active","session":"","agent":"developpeur","etapes":[{"n":0,"etat":"fait","cases":[{"texte":"case 0","fait":true,"preuve":""}]},{"n":1,"etat":"fait","cases":[{"texte":"case 1","fait":true,"preuve":""}]},{"n":2,"etat":"fait","cases":[{"texte":"case 2","fait":true,"preuve":""}]},{"n":3,"etat":"fait","cases":[{"texte":"porte PASS sur HEAD","fait":true,"preuve":".scratch/reports/gate-delta-etape-5.json"}]},{"n":4,"etat":"fait","cases":[{"texte":"case 4","fait":true,"preuve":""}]},{"n":5,"etat":"en_cours","cases":[{"texte":"case 5","fait":false,"preuve":""}]},{"n":6,"etat":"a_venir","cases":[{"texte":"case 6","fait":false,"preuve":""}]}]},
+  {"lot":"delta-etape-6","classe":"courant","statut_lot":"merged","session":"","agent":"developpeur","etapes":[{"n":0,"etat":"fait","cases":[{"texte":"case 0","fait":true,"preuve":""}]},{"n":1,"etat":"fait","cases":[{"texte":"case 1","fait":true,"preuve":""}]},{"n":2,"etat":"fait","cases":[{"texte":"case 2","fait":true,"preuve":""}]},{"n":3,"etat":"fait","cases":[{"texte":"porte PASS sur HEAD","fait":true,"preuve":".scratch/reports/gate-delta-etape-6.json"}]},{"n":4,"etat":"fait","cases":[{"texte":"case 4","fait":true,"preuve":""}]},{"n":5,"etat":"fait","cases":[{"texte":"case 5","fait":true,"preuve":""}]},{"n":6,"etat":"en_cours","cases":[{"texte":"case 6","fait":false,"preuve":""}]}]}
+ ]
+}

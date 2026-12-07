@@ -1,5 +1,6 @@
 /* Le thème est hors couche : il l'emporte sur tout ce qui est dans « socle ». */
 @import url("theme/theme.css");
+@import url("lots.css");
 @layer socle {
 body { margin: 0; padding: 24px; background: #0b0d11; color: #e6e8eb; font: 14px/1.5 Inter, system-ui, sans-serif; }
 h1 { font-size: 18px; color: #5fd4e6; }

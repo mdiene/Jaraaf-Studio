@@ -3,6 +3,7 @@ import { rendre } from './vue.mjs';
 import { animateur, poser } from './paquets.mjs';
 import { brancher } from './panneaux.mjs';
 import { installer } from './zoom.mjs';
+import { installerLots } from './lots.mjs';
 
 const zoom = installer(document);
 const interaction = brancher(document, {
@@ -12,6 +13,7 @@ const interaction = brancher(document, {
 }, zoom.ouvrir);
 const url = urlSource(location.search);
 const racine = document.getElementById('racine');
+const lots = installerLots(document, racine);
 let lecture = { etat: null, erreur: null };
 
 const reglage = document.getElementById('mouvement');
@@ -39,11 +41,13 @@ async function tour() {
     tick = graphe ? poser(document, graphe, lecture.etat.flux) : null;
     interaction.rafraichir(lecture.etat, graphe);
     zoom.rafraichir(graphe, lecture.etat);
+    lots(lecture.etat);
     animer();
   } catch (e) {
     racine.textContent = `Affichage en échec : ${e.message}`;
     interaction.rafraichir(null, null);
     zoom.rafraichir(null);
+    lots(null);
     tick = null;
     animer();
   } finally {
