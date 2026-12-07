@@ -14,7 +14,7 @@ Charger `etat-circuit.json` (dépôt et amont), le contrôler, l'afficher avec s
 - [ ] `?src=fixture&f=<nom>` lit `fixtures/<nom>.json`, `?src=samm` (défaut) lit `/etat` ; aucune URL hors même origine (nom filtré, redirection refusée, CSP `default-src 'self'`).
 
 ## Chemins prévus
-- web/** (hors web/actions/**), tests/etat.test.mjs, .claude/launch.json, .xamxam/**, .claude/HANDOFF-b1-socle.md
+- web/** (hors web/actions/**), tests/etat*.test.mjs, .claude/launch.json, .xamxam/**, .claude/HANDOFF-b1-socle.md
 
 ## Hors périmètre
 - Graphe, paquets, actions, kanban (B2 et suivants). Google Fonts : repli système seul (défaut ADR-001).
