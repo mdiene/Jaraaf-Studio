@@ -1,0 +1,19 @@
+{
+  "schema": "autorisations/1",
+  "note": "Table unique : qui a le droit d'exécuter chaque étape de « Nouveau projet ». Alignée sur le noyau de la trousse (jaraaf/noyau.json) et la liste fermée de Sàmm ; contrôlée par tests/autorisations.test.mjs. Aucun niveau n'a de bouton d'exécution tant que Sàmm n'exécute rien.",
+  "niveaux": {
+    "aucun": { "libelle": "Rien à exécuter" },
+    "moussa": { "libelle": "Moussa seul, au terminal : copier seulement" },
+    "samm": { "libelle": "Sàmm, liste fermée : copier tant que Sàmm n'exécute pas" },
+    "coller": { "libelle": "À coller" }
+  },
+  "etapes": {
+    "identite": { "niveau": "aucun" },
+    "creer": { "niveau": "moussa" },
+    "github": { "niveau": "moussa" },
+    "superviser": { "niveau": "samm" },
+    "bekneeg": { "niveau": "coller" },
+    "cadrage": { "niveau": "coller" },
+    "premier-push": { "niveau": "moussa" }
+  }
+}
