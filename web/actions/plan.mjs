@@ -48,7 +48,8 @@ const ACTIONS = {
     }
     return ['idee', idee(a, `${a.enAvant ? 'Retirer la priorité de' : 'Prioriser'} ${id} : ${neutre(a.titre)}`)];
   },
-  remarque: a => ['remarque', idee(a, `Remarque sur ${sur(a.id, ITEM, 'identifiant')} : ${plein(a.texte)}`, ' -Nature remarque')],
+  // Plan non relevé : le « paquet » est un domaine (« Général », « paie et conformité »), du texte libre.
+  remarque: a => ['remarque', idee(a, `Remarque sur ${a.releve === false ? plein(a.id) : sur(a.id, ITEM, 'identifiant')} : ${plein(a.texte)}`, ' -Nature remarque')],
   chercher: a => ['chercher', `jaraaf.ps1 chercher -Projet ${sur(a.projet, PROJET, 'projet')} -Mots "${plein(a.titre)}"`],
 };
 

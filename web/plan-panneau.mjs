@@ -7,7 +7,7 @@ import { ligne } from './actions/plan.mjs';
 const net = v => texte(v).replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ');
 const coupe = t => /coupe-circuit/i.test(texte(t.question));
 
-export const cleDe = p => `${p.id}\n${p.titre}`;
+export const cleDe = p => `${p.id}\n${p.titre}\n${p.package}`;
 
 export function detail(etat, paquet) {
   const noms = new Set(paquet.lots.map(l => l.nom));
@@ -52,7 +52,7 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
   panneau.setAttribute('role', 'dialog');
   const titre = el('h2'), place = el('div'), sortie = el('div');
   sortie.setAttribute('aria-live', 'polite');
-  let etat = null, modele = null, cle = null, vu = '', table = null, saisie = '';
+  let etat = null, modele = null, cle = null, vu = '', table = null, charge = false, saisie = '';
 
   const cacher = () => {
     cle = null;
@@ -76,10 +76,10 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
 
   const refus = message => sortie.replaceChildren(el('p', `Refusé : ${message}`, 'refus'));
   function preparer(action, p) {
-    if (!table) return refus('table des autorisations illisible');
+    if (!table) return refus(charge ? 'table des autorisations en cours de lecture, recommencer' : 'table des autorisations illisible');
     let r;
     try {
-      r = ligne(action, { projet: etat.projet?.nom, id: p.id, titre: p.titre, enAvant: p.enAvant, kit: etat.trousse?.kit, texte: saisie }, table);
+      r = ligne(action, { projet: etat.projet?.nom, id: p.id, titre: p.titre, enAvant: p.enAvant, releve: modele.releve, kit: etat.trousse?.kit, texte: saisie }, table);
     } catch (e) {
       return refus(e.message);
     }
@@ -103,6 +103,7 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
     n.scrollIntoView({ block: 'center' });
     // Un clic sur un nœud déjà choisi le relâcherait.
     if (n.getAttribute('aria-pressed') !== 'true') n.dispatchEvent(new doc.defaultView.MouseEvent('click', { bubbles: true }));
+    n.focus?.({ preventScroll: true });
   }
 
   const section = (nom, lignes, balise = 'li') => lignes.length ? [el('h3', nom), el('ul', '', '', ...lignes.map(t => el(balise, t)))] : [];
@@ -114,6 +115,8 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
     const signature = JSON.stringify([d, p.enAvant, modele.releve, etat.trousse?.kit, etat.projet?.nom]);
     if (signature === vu) return; // la saisie et la ligne préparée survivent à la relecture
     vu = signature;
+    const actif = doc.activeElement; // refaire le contenu détruit l'élément focalisé : on rend le focus
+    const perdu = place.contains?.(actif) || sortie.contains?.(actif);
     sortie.replaceChildren();
     titre.textContent = d.titre;
     panneau.setAttribute('aria-label', `Paquet ${d.titre}`);
@@ -135,6 +138,7 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
         bouton('Voir les tickets', () => preparer('chercher', p)),
         el('label', 'Remarque ', '', champ),
         bouton('Remarque à Bëkk-néeg', () => preparer('remarque', p))));
+    if (perdu) (actif.tagName === 'INPUT' ? champ : x).focus({ preventScroll: true });
   }
 
   return {
@@ -149,7 +153,10 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
       peindre();
       x.focus?.({ preventScroll: true });
       // Table lue à la première ouverture ; un échec se redit à l'action et se retente à l'ouverture suivante.
-      if (!table) charger().then(t => { table = t; }, () => {});
+      if (!table && !charge) {
+        charge = true;
+        charger().then(t => { table = t; }, () => {}).finally(() => { charge = false; });
+      }
     },
     rafraichir(nouvelEtat, nouveauModele) {
       etat = nouvelEtat;

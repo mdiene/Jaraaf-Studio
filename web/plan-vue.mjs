@@ -23,6 +23,7 @@ export function installerPlan(doc, ancre, chargerTable) {
   let filtre = 'tout', mode = 'damier', modele = null, vu = null;
   const titres = new Map(); // paquet -> bouton de son titre, refait à chaque dessin
   const panneau = installerPanneau(doc, el, cle => titres.get(cle)?.focus?.(), chargerTable);
+  const corps = el('div');
 
   // Clic n'importe où sur la ligne, la carte ou la tuile ; au clavier, le titre est un bouton.
   const ouvrable = (p, classe, ...reste) => {
@@ -79,7 +80,7 @@ export function installerPlan(doc, ancre, chargerTable) {
       cle === filtre, modes.length + i, () => { filtre = cle; }));
     const choisis = filtrer(modele.paquets, filtre);
     const premiers = aTraiter(modele.paquets);
-    vue.replaceChildren(...[
+    corps.replaceChildren(...[
       el('h2', 'Plan du projet'),
       modele.releve ? null : el('p', 'plan non relevé', 'non-releve'),
       modele.paquets.length ? null : el('p', 'Aucun paquet', 'vide'),
@@ -92,7 +93,6 @@ export function installerPlan(doc, ancre, chargerTable) {
         el('div', '', entre ? 'scene entre' : 'scene',
           choisis.length || (mode === 'carte' && modele.parEtat.bloque) ? VUES[mode](choisis) : el('p', 'Aucun paquet pour ce filtre', 'vide')),
       ] : []),
-      panneau.noeud,
     ].filter(Boolean));
     return [...modes, ...filtres];
   }
@@ -110,6 +110,8 @@ export function installerPlan(doc, ancre, chargerTable) {
     panneau.rafraichir(etat, m);
     if (cle === vu) return; // rien n'a changé : le focus, le défilement et la pulsation restent
     const focalise = [...vue.querySelectorAll?.('.filtres button') ?? []].indexOf(doc.activeElement);
+    // Posés une fois : redessiner `corps` ne détache jamais le panneau, qui garde focus et défilement.
+    if (vu === null) vue.replaceChildren(corps, panneau.noeud);
     vu = cle;
     modele = m;
     dessiner()[focalise]?.focus({ preventScroll: true });

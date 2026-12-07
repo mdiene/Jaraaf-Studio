@@ -18,7 +18,7 @@ Clic sur une case, une carte ou une tuile : panneau du paquet et ses actions. Ri
 
 ## Critères d'acceptation (binaires, `node --test tests/*.test.mjs` et rendu réel)
 - [ ] Table d'attendus : `prioriser` (-EnAvant, -Retirer) et repli `idee`, remarque et recherche identiques caractère pour caractère ; guillemets et variables neutralisés ; identifiant piégé refusé.
-- [ ] Le niveau et son libellé viennent de la table ; les lignes `terminal` ne tombent sous aucune règle de `noyau.json`.
+- [ ] Le niveau et son libellé viennent de la table ; les gabarits des lignes `terminal` ne tombent sous aucune règle de `noyau.json` (précisé après relecture, comme b11a : un titre ou une remarque qui nomme un hébergeur ou Git peut tomber sous une règle ; faux positif sans effet, rien n'est exécuté).
 - [ ] Panneau : état, %, lots avec statut et agent, note de blocage, preuves, tickets liés ; ouvert depuis le damier, les paquets et la carte ; Échap ferme et rend le focus ; il suit la relecture.
 - [ ] « Arbitrer » (ticket C seulement) mène à sa fiche d'arbitrage ; « Localiser » choisit le nœud du graphe (Moussa si ticket C, Porte si bloqué, Session sinon).
 - [ ] Texte lu par `textContent` ; aucune requête hors même origine ; rendu sans erreur de console, y compris sous 900 px.
@@ -27,7 +27,7 @@ Clic sur une case, une carte ou une tuile : panneau du paquet et ses actions. Ri
 Navigateur sur le worktree, `fixtures/depot-plan.json` : ligne `prioriser` et son libellé ; panneau et ligne gardés après une relecture ; « Arbitrer » rend le focus à la fiche du ticket C ; « Localiser » choisit le nœud `g` ; Échap rend le focus au titre ; 0 requête externe ; console vide. Captures 1440 et 800 px : `.scratch/reports/captures/*-depot-plan-panneau*.png`.
 
 ## Chemins prévus
-- web/actions/plan.mjs, web/actions/autorisations.json, web/plan-panneau.mjs, web/plan-vue.mjs, web/plan-modes.mjs, web/plan.css, scripts/captures.ps1, tests/plan-actions.test.mjs, tests/plan-panneau.test.mjs, docs/design/THEME.md, docs/specs/b12c-actions.md, .xamxam/sujets/plan.md, .claude/HANDOFF-b12c-actions.md
+- web/actions/plan.mjs, web/actions/autorisations.json, web/plan-panneau.mjs, web/plan-vue.mjs, web/plan-modes.mjs, web/plan.css, scripts/captures.ps1, tests/plan-actions.test.mjs, tests/plan-panneau.test.mjs, tests/plan-panneau-relecture.test.mjs, docs/design/THEME.md, docs/specs/b12c-actions.md, .xamxam/sujets/plan.md, .claude/HANDOFF-b12c-actions.md
 
 ## Hors périmètre
 - `web/actions/actions.mjs`, `vue.mjs`, `index.html` (réservés par b8c) ; sessions (B13) ; « Envoyer à Sàmm ».
