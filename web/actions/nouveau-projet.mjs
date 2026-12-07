@@ -9,14 +9,15 @@ const CHAMPS = {
   alias: { motif: /^[a-z0-9][a-z0-9 -]{0,39}$/, message: 'Minuscules, chiffres, espaces et tirets.' },
   criticite: { requis: true, motif: /^[123]$/, message: 'Choisir 1, 2 ou 3.' },
   cheminsC: { motif: /^(?=.{1,200}$)[a-z0-9_.*][a-z0-9_.*/-]*(,[a-z0-9_.*][a-z0-9_.*/-]*)*$/i, message: 'Motifs de chemins séparés par des virgules, par exemple web/actions/**.' },
-  depot: { requis: true, motif: /^[a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_.][a-z0-9._-]{0,99}$/i, message: 'Dépôt GitHub au format compte/nom.' },
+  depot: { requis: true, motif: /^[a-z0-9][a-z0-9-]{0,38}\/(?!\.(git)?$)[a-z0-9_.][a-z0-9._-]{0,99}$/i, message: 'Dépôt GitHub au format compte/nom.' },
   finalite: { motif: /^[\p{Script=Latin}\p{N}][\p{Script=Latin}\p{M}\p{N} .,:()/+-]{0,159}$/u, message: 'Texte court, sans apostrophe, guillemet ni point-virgule.' },
 };
 
 function valeur(champ, v) {
   if (champ === 'criticite' && typeof v === 'number') return String(v);
   if (v === undefined || v === null) return '';
-  if (typeof v !== 'string') return null;
+  // Contrôlé avant le découpage : trim() effacerait un retour à la ligne en bord de motif.
+  if (typeof v !== 'string' || /[\p{Cc}\p{Zl}\p{Zp}]/u.test(v)) return null;
   return champ === 'cheminsC' ? v.split(',').map(m => m.trim()).filter(Boolean).join(',') : v;
 }
 
