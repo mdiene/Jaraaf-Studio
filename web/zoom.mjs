@@ -1,8 +1,9 @@
 // Zoom dans un nœud (B10) : le graphe grossit vers la carte, sa fenêtre grandit depuis le même point. Rien n'est écrit.
-import { AGENTS, NOEUDS, LARGEUR, HAUTEUR } from './graphe.mjs';
+import { NOEUDS, LARGEUR, HAUTEUR } from './graphe.mjs';
+import { equipe } from './equipe.mjs';
 
-// Un nœud zoomable de plus (Porte, Xamxam) : une entrée ici.
-export const FENETRES = { a: { titre: 'Équipe', lignes: () => AGENTS } };
+// Un nœud zoomable de plus (Porte, Xamxam) : une entrée ici. cartes(etat) -> [{ nom, etat, champs, gestes }].
+export const FENETRES = { a: { titre: 'Équipe', cartes: equipe } };
 
 export function origine(id, largeur, hauteur) {
   const n = NOEUDS.find(n => n.id === id);
@@ -16,16 +17,73 @@ export function installer(doc) {
     if (enfants.length) n.append(...enfants);
     return n;
   };
-  const retour = el('button', 'Circuit'), ici = el('span'), liste = el('ul');
-  retour.type = 'button';
+  const bouton = (texte, geste) => {
+    const b = el('button', texte);
+    b.type = 'button';
+    if (geste) b.addEventListener('click', () => geste(b));
+    return b;
+  };
+  const retour = bouton('Circuit', () => fermer()), ici = el('span'), liste = el('ul'), inspecteur = el('aside');
   ici.setAttribute('aria-current', 'page');
+  inspecteur.setAttribute('aria-label', 'Inspecteur de la carte');
+  inspecteur.hidden = true;
   const fil = el('nav', '', retour, ici);
   fil.setAttribute('aria-label', 'Fil d’Ariane');
-  const fenetre = el('section', '', fil, liste);
+  const fenetre = el('section', '', fil, liste, inspecteur);
   fenetre.id = 'zoom';
   fenetre.setAttribute('aria-hidden', 'true');
   doc.body.append(fenetre);
-  let graphe = null, id = null;
+  let graphe = null, id = null, etat = null, choisi = null, cartes = [], vu = '';
+  const boutons = new Map();
+
+  const champs = c => el('dl', '', ...c.champs.flatMap(([k, v]) => [el('dt', k), el('dd', v)]));
+
+  function geste({ libelle, motif, resultat }) {
+    if (motif) {
+      const b = bouton(libelle);
+      b.disabled = true;
+      return el('div', '', b, el('p', motif));
+    }
+    if (resultat.erreur) return el('div', '', el('p', `${libelle} : refusé, ${resultat.erreur}`));
+    const copier = b => doc.defaultView.navigator.clipboard.writeText(resultat.ligne)
+      .then(() => { b.textContent = 'Copié'; }, () => { b.textContent = 'Copie refusée : sélectionner la ligne'; });
+    return el('div', '', el('p', libelle), el('code', resultat.ligne), el('p', resultat.ou), bouton('Copier', copier));
+  }
+
+  function inspecter() {
+    const c = cartes.find(c => c.nom === choisi);
+    inspecteur.hidden = !c;
+    for (const [nom, b] of boutons) b.setAttribute('aria-pressed', String(nom === choisi));
+    if (c) inspecteur.replaceChildren(bouton('Fermer', () => choisir(choisi)), el('h2', c.nom), el('p', c.etat), champs(c), ...c.gestes.map(geste));
+  }
+
+  // Même carte : referme, et rend le focus à son bouton.
+  function choisir(nom) {
+    const ferme = choisi === nom;
+    choisi = ferme ? null : nom;
+    inspecter();
+    if (ferme) boutons.get(nom)?.focus({ preventScroll: true });
+  }
+
+  // Rien n'est refait sans changement : le focus et « Copié » survivent à la relecture.
+  function peindre() {
+    cartes = FENETRES[id].cartes(etat);
+    const signature = JSON.stringify(cartes);
+    if (signature === vu) return;
+    vu = signature;
+    boutons.clear();
+    liste.replaceChildren(...cartes.map((c, i) => {
+      const b = bouton('Détails'), mention = el('span', c.etat);
+      boutons.set(c.nom, b);
+      mention.className = 'etat';
+      mention.setAttribute('data-etat', c.etat);
+      const li = el('li', c.nom, mention, champs(c), b);
+      li.style.setProperty('--i', i);
+      li.addEventListener('click', () => choisir(c.nom)); // le clic du bouton remonte ici
+      return li;
+    }));
+    inspecter();
+  }
 
   function montrer(ouvert) {
     fenetre.classList.toggle('ouvert', ouvert);
@@ -51,9 +109,13 @@ export function installer(doc) {
     graphe.querySelector(`.noeud[data-id="${quitte}"]`)?.focus({ preventScroll: true });
   }
 
-  retour.addEventListener('click', fermer);
-  doc.addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); });
-  doc.defaultView.addEventListener?.('resize',() => { if (id) { placer(); montrer(true); } });
+  // Échap : l'inspecteur d'abord, la fenêtre ensuite.
+  doc.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (id && choisi) choisir(choisi);
+    else fermer();
+  });
+  doc.defaultView.addEventListener?.('resize', () => { if (id) { placer(); montrer(true); } });
 
   return {
     // false : ce nœud n'a pas de fenêtre.
@@ -61,11 +123,9 @@ export function installer(doc) {
       if (!graphe || !Object.hasOwn(FENETRES, noeud)) return false;
       id = noeud;
       ici.textContent = FENETRES[id].titre;
-      liste.replaceChildren(...FENETRES[id].lignes().map((texte, i) => {
-        const li = el('li', texte);
-        li.style.setProperty('--i', i);
-        return li;
-      }));
+      choisi = null;
+      vu = ''; // cartes neuves : la cascade rejoue
+      peindre();
       placer();
       graphe.classList.add('anime');
       montrer(true);
@@ -73,10 +133,11 @@ export function installer(doc) {
       return true;
     },
     // Le SVG est neuf à chaque relecture : la fenêtre ouverte est reposée sans rejouer la transition.
-    rafraichir(nouveau) {
+    rafraichir(nouveau, lu = null) {
       graphe = nouveau;
+      etat = lu;
       if (!graphe) id = null;
-      else if (id) placer();
+      else if (id) { peindre(); placer(); }
       if (!graphe || id) montrer(!!id);
     },
   };

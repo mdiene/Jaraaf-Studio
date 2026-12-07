@@ -1,0 +1,20 @@
+{
+  "schema": "etat-circuit/1",
+  "genere": "2026-12-07T12:54:39Z",
+  "portee": "depot",
+  "trousse": { "kit": "0.23", "methode": "3.1" },
+  "projet": { "nom": "projet-gamma", "registre_compile": "2026-12-07T12:54:00Z", "perime": false, "kpi": { "branches_ouvertes": 2 } },
+  "equipe": [
+    { "id": "developpeur", "fonction": "code l'interface", "skills": ["tdd-workflow", "frontend-patterns"], "perimetre": "web/**" },
+    { "id": "conformite", "etat": "absent" }
+  ],
+  "acteurs": [{ "id": "s", "etat": "actif" }],
+  "branches": [
+    { "lot": "gamma-lot-1", "classe": "courant", "statut_lot": "active", "session": "gamma-lot-1", "agent": "developpeur", "etapes": [{ "n": 0, "etat": "fait", "cases": [] }, { "n": 1, "etat": "fait", "cases": [] }, { "n": 2, "etat": "en_cours", "cases": [] }, { "n": 3, "etat": "a_venir", "cases": [] }, { "n": 4, "etat": "a_venir", "cases": [] }, { "n": 5, "etat": "a_venir", "cases": [] }, { "n": 6, "etat": "a_venir", "cases": [] }] },
+    { "lot": "gamma-lot-2", "classe": "courant", "statut_lot": "paused", "session": "", "agent": "testeur", "etapes": [{ "n": 0, "etat": "fait", "cases": [] }, { "n": 1, "etat": "pause", "cases": [] }, { "n": 2, "etat": "a_venir", "cases": [] }, { "n": 3, "etat": "a_venir", "cases": [] }, { "n": 4, "etat": "a_venir", "cases": [] }, { "n": 5, "etat": "a_venir", "cases": [] }, { "n": 6, "etat": "a_venir", "cases": [] }] }
+  ],
+  "tickets": [],
+  "xamxam": { "index_lignes": 10, "index_plafond": 80, "lecons": 1, "lecons_plafond": 30, "a_revoir": 0, "usage": {} },
+  "flux": [],
+  "alertes": []
+}

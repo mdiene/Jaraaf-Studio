@@ -38,7 +38,7 @@ async function tour() {
     const graphe = racine.querySelector('svg.graphe');
     tick = graphe ? poser(document, graphe, lecture.etat.flux) : null;
     interaction.rafraichir(lecture.etat, graphe);
-    zoom.rafraichir(graphe);
+    zoom.rafraichir(graphe, lecture.etat);
     animer();
   } catch (e) {
     racine.textContent = `Affichage en échec : ${e.message}`;

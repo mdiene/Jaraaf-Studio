@@ -110,4 +110,21 @@ summary:hover { background: var(--survol); }
 #zoom nav { display: flex; align-items: center; gap: var(--esp-3); }
 #zoom nav span::before { content: "/"; margin-right: var(--esp-3); color: var(--texte-discret); }
 #zoom ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--esp-3); padding: 0; list-style: none; }
-#zoom li { padding: var(--esp-3) var(--esp-4); background: var(--carte); border: 1px solid var(--bordure-forte); border-radius: var(--rayon-bloc); color: var(--agent-texte); font-weight: 600; }
+#zoom li { padding: var(--esp-3) var(--esp-4); background: var(--carte); border: 1px solid var(--bordure-forte); border-radius: var(--rayon-bloc); color: var(--agent-texte); font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
+#zoom li:hover { border-color: var(--bordure-survol); }
+#zoom { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; align-content: start; column-gap: var(--esp-4); }
+#zoom nav { grid-column: 1 / -1; }
+#zoom ul { align-content: start; }
+#zoom dl { grid-template-columns: minmax(0, 1fr); gap: 0; margin: var(--esp-2) 0; font-size: var(--t-petit); font-weight: 400; }
+#zoom dt { color: var(--texte-discret); }
+#zoom dd { margin-bottom: var(--esp-1); color: var(--texte-2); text-align: left; }
+#zoom .etat, #zoom aside > p { display: block; color: var(--texte-3); font: 500 var(--t-petit) var(--police-mono); }
+#zoom .etat[data-etat="actif"] { color: var(--actif-texte); }
+#zoom .etat[data-etat="en attente"] { color: var(--attente-texte); }
+#zoom .etat[data-etat="absent"] { color: var(--blocage-texte); }
+#zoom aside { width: 260px; padding-left: var(--esp-4); border-left: 1px solid var(--bordure); font-size: var(--t-petit); overflow-wrap: anywhere; }
+#zoom aside div { margin-top: var(--esp-3); }
+#zoom aside div p { margin: var(--esp-1) 0; color: var(--texte-discret); }
+#zoom aside code { display: block; color: var(--commande); user-select: all; }
+#zoom button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 779px) { #zoom aside { grid-column: 1 / -1; width: auto; padding: var(--esp-3) 0 0; border-left: 0; border-top: 1px solid var(--bordure); } }
