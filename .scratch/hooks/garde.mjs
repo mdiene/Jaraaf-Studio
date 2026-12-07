@@ -1,0 +1,215 @@
+#!/usr/bin/env node
+// Garde unique de Tabax (K29b, trousse 0.22) : crochet PreToolUse (Write, Edit, MultiEdit, NotebookEdit, Bash, PowerShell).
+// Remplace guard-protected.ps1, docs/agents/hooks/perimetre.mjs et .claude/hooks/garde-perimetre.mjs, avec leurs refus.
+// Code 0 = passe ; code 2 + message sur stderr = refus. Fermé en cas de panne. À déclarer avec "onFailure": "block".
+// Lit à côté de lui (posés par refresh) : noyau.json, agents.json, perimetres.json (facultatif) ;
+// dans le dépôt : .scratch/protected-paths.txt, .scratch/scratch.config.json, .claude/hooks/proprietes.json (facultatif).
+// Dérogation SCRATCH_ALLOW_PROTECTED=1 (posée par Moussa) : chemins protégés seulement, jamais le noyau ni les périmètres.
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ICI = path.dirname(fileURLToPath(import.meta.url))
+const ECRITURE = ['Write', 'Edit', 'MultiEdit', 'NotebookEdit']
+const COMMANDE = ['Bash', 'PowerShell']
+
+class Refus extends Error {}
+const refuser = m => { throw new Refus(m) }
+
+const lireJson = f => JSON.parse(readFileSync(f, 'utf8').replace(/^﻿/, ''))
+const lireSi = f => (existsSync(f) ? lireJson(f) : null)
+const slash = p => p.replace(/\\/g, '/').replace(/\/+$/, '')
+// chemin absolu tel que Windows l'écrira : points et espaces de fin de segment retirés
+const absolu = (cwd, p) => slash(path.resolve(cwd, p)).split('/').map(s => s.replace(/(?<=[^. ])[. ]+$/, '')).join('/')
+// règle écrite pour .NET : le préfixe (?i) ou (?is) devient un drapeau JavaScript ; insensible à la casse comme -match
+const regle = r => {
+  const m = /^\(\?([is]+)\)/.exec(r)
+  return new RegExp(m ? r.slice(m[0].length) : r, 'i' + (m && m[1].includes('s') ? 's' : ''))
+}
+const glob = g => new RegExp('^' + slash(g.trim()).replace(/[.+^${}()|[\]\\?]/g, '\\$&')
+  .replace(/\*\*\//g, '\0').replace(/\*\*/g, '\x01').replace(/\*/g, '[^/]*')
+  .replace(/\0/g, '(.*/)?').replace(/\x01/g, '.*') + '$', 'i')
+
+function git(dir, ...args) {
+  try { return execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() } catch { return '' }
+}
+
+function depot(dir, projet, cache) {
+  let d = dir
+  while (!existsSync(d) && path.dirname(d) !== d) d = path.dirname(d)
+  if (!existsSync(d) || !statSync(d).isDirectory()) d = projet
+  if (cache.has(d)) return cache.get(d)
+  let top = git(d, 'rev-parse', '--show-toplevel')
+  const commun = top ? git(d, 'rev-parse', '--path-format=absolute', '--git-common-dir') : ''
+  top = slash(path.resolve(top || projet))
+  const principal = commun ? slash(path.resolve(commun)).replace(/\/\.git$/, '') : top
+  const liste = [`${principal}/.scratch/protected-paths.txt`, `${top}/.scratch/protected-paths.txt`].find(existsSync)
+  const motifs = liste ? readFileSync(liste, 'utf8').replace(/^﻿/, '').split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith('#')) : []
+  const fcfg = [`${top}/.scratch/scratch.config.json`, `${principal}/.scratch/scratch.config.json`].find(existsSync)
+  let cfg = null
+  if (fcfg) { try { cfg = lireJson(fcfg) } catch { } }
+  const info = { top, principal, motifs, cfg }
+  cache.set(d, info)
+  return info
+}
+
+const sous = (abs, racine) => abs.toLowerCase().startsWith(racine.toLowerCase() + '/')
+
+function estTest(rel, cfg) {
+  if (/^\.(scratch|claude)\//i.test(rel)) return false
+  const globs = cfg?.lot?.tests_globs?.length ? cfg.lot.tests_globs
+    : ['**/test/**', '**/tests/**', '**/__tests__/**', '**/e2e/**', '**/*.test.*', '**/*.spec.*', '**/*_test.*', '**/test_*.py', '**/scripts/test-*']
+  return [globs].flat().some(g => glob(String(g)).test(rel))
+}
+
+// « ## Tests modifiés » de la spécification du lot courant (branche lot/<lot>)
+function testsListes(info) {
+  const m = /^lot\/(.+)$/.exec(git(info.top, 'branch', '--show-current'))
+  if (!m) return []
+  const spec = `${info.top}/${info.cfg?.lot?.spec_dir || 'docs/specs'}/${m[1]}.md`
+  if (!existsSync(spec)) return []
+  const items = []
+  let dedans = false
+  for (const l of readFileSync(spec, 'utf8').split(/\r?\n/)) {
+    if (/^##\s+/.test(l)) { dedans = /tests\s+modifi/i.test(l); continue }
+    const x = dedans && /^\s*[-*]\s+(.+)$/.exec(l)
+    if (x) {
+      const v = x[1].trim().split(/\s+[:(—-]\s|\s+\(/)[0].trim().replace(/^`+|`+$/g, '').trim()
+      if (v) items.push(v.replace(/\\/g, '/').toLowerCase())
+    }
+  }
+  return items
+}
+
+function protege(p, ctx) {
+  const n = String(p).replace(/\\/g, '/').replace(/^["']+|["']+$/g, '')
+  if (!n) return false
+  const abs = absolu(ctx.cwd, n)
+  const info = depot(path.dirname(abs), ctx.projet, ctx.cache)
+  if (!sous(abs, info.top)) return false
+  const rel = abs.slice(info.top.length + 1)
+  if (/(^|\/)\.scratch\/quarantine\//i.test(rel)) return false
+  if (!info.motifs.some(m => regle(m).test(rel))) return false
+  if (estTest(rel, info.cfg)) {
+    if (!existsSync(abs)) return false                                   // nouveau fichier de test : permis
+    if (testsListes(info).includes(rel.toLowerCase())) return false      // listé sous « Tests modifiés »
+  }
+  return true
+}
+
+// ---------- noyau : jamais assoupli, même avec la dérogation
+function noyau(outil, fichier, commande) {
+  if (COMMANDE.includes(outil) && /(scratch|tabax)\.ps1["']?\s+accord\b/i.test(commande))
+    refuser('Tabax : scratch.ps1 accord (ou tabax.ps1 accord) est réservé à Moussa. Demande-lui de le lancer dans son terminal ; ne reformule pas la commande.')
+  const cat = /jaraaf[\\/]+(commandes|jaraaf\.config|noyau)\.json/i
+  if ((ECRITURE.includes(outil) && cat.test(fichier)) ||
+    (COMMANDE.includes(outil) && cat.test(commande) && /(>|\btee\b|sed\s+-i|perl\s+-pi|Set-Content|Add-Content|Out-File|Copy-Item|Move-Item|Remove-Item|New-Item|\bcp\b|\bmv\b|\brm\b|WriteAll)/i.test(commande)))
+    refuser('scratch : jaraaf\\commandes.json (liste fermée des commandes, rescellée par jaraaf.ps1 sceller-commandes) et jaraaf.config.json (chemins C, réglages des projets) sont réservés à Moussa. Ne reformule pas la commande.')
+  if (ECRITURE.includes(outil) && /(^|[\\/])\.git[\\/]+(config$|hooks([\\/]|$))|(^|[\\/])\.(gitconfig|git-credentials)$|[\\/]AppData[\\/]+Local[\\/]+scratch[\\/]|\.gatekey$/i.test(fichier))
+    refuser(`scratch : écriture refusée (${fichier}) : fichiers internes de Git et clés de scratch réservés à Moussa. Ne reformule pas la commande.`)
+  if (!COMMANDE.includes(outil) || !commande) return
+  if (/jaraaf\.ps1["']?\s+autoriser\b/i.test(commande))
+    refuser("scratch : jaraaf.ps1 autoriser se lance seulement dans la fenêtre Jaraaf, avec l'accord de Moussa. Ne reformule pas la commande.")
+  const f = path.join(ICI, 'noyau.json')
+  if (!existsSync(f)) return
+  for (const r of lireJson(f).commandes) {
+    if (regle(r.re).test(commande))
+      refuser(`scratch : commande refusée, elle touche le noyau inviolable (règle ${r.id}). Le push reste à Moussa (scratch.ps1 pousser). Ne reformule pas la commande.`)
+  }
+}
+
+// ---------- équipe : périmètre d'écriture de l'agent, règles de base de données
+function equipe(entree, outil, fichier, commande, ctx, env) {
+  const agents = lireSi(path.join(ICI, 'agents.json'))?.agents || []
+  const duProjet = depot(ctx.projet, ctx.projet, ctx.cache)
+  const racine = duProjet.top
+  const proprietes = lireSi(`${racine}/.claude/hooks/proprietes.json`)
+  const perimetres = lireSi(path.join(ICI, 'perimetres.json'))
+  // ancien nom (soma-base…) -> identifiant de métier
+  const canon = n => agents.find(a => a.id === n || (a.vient_de || []).includes(n))?.id ?? n
+
+  if ((proprietes || perimetres) && COMMANDE.includes(outil)) {
+    // exception du propriétaire (20/11) : -Save permis sur la seule copie jetable soma_rh_pme25
+    if (/verify-payroll/i.test(commande) && /(^|\s)-save\b/i.test(commande) && !/-Database\s+['"]?soma_rh_pme25['"]?(\s|$)/i.test(commande))
+      refuser('verify-payroll -Save interdit sans accord écrit du propriétaire.')
+    if (/(^|[\s;&|"'(])psql(\.exe)?(\s|$|["'])/i.test(commande) && !/ON_ERROR_STOP=(1|on|true)\b/i.test(commande))
+      refuser('psql sans ON_ERROR_STOP=1 : ajouter « -v ON_ERROR_STOP=1 » (une erreur SQL ne doit pas passer inaperçue).')
+  }
+  if (!ECRITURE.includes(outil) || !fichier) return
+
+  const abs = absolu(ctx.cwd, fichier)
+  const info = depot(path.dirname(abs), ctx.projet, ctx.cache)
+  // un autre dépôt que le projet (ses worktrees compris) est « hors du projet »
+  const rel = sous(abs, info.top) && info.principal.toLowerCase() === duProjet.principal.toLowerCase() ? abs.slice(info.top.length + 1) : null
+
+  if ((proprietes || perimetres) && rel && /^db\/migrations\/[^/]+\.sql$/i.test(rel)) {
+    const liste = env.SOMA_MIGRATIONS_APPLIQUEES
+    const appliquee = liste ? readFileSync(liste, 'utf8').split(/\r?\n/).map(s => s.trim()).includes(rel.split('/').pop())
+      : git(info.top, 'ls-files', rel) !== ''
+    if (appliquee) refuser(`${rel} est déjà appliquée : ne jamais la modifier, écrire une nouvelle migration horodatée.`)
+  }
+
+  const membre = n => agents.some(a => a.id === canon(n)) || (proprietes?.agents || []).includes(n)
+  const type = String(entree.agent_type || '')
+  const role = type && (membre(type) || (perimetres && type.startsWith('soma-'))) ? type : env.AGENT_ROLE
+  if (!role) return
+  const id = canon(role)
+  if ((proprietes || perimetres) && !membre(role)) refuser(`Rôle inconnu « ${role} » : AGENT_ROLE doit être un agent de agents.json.`)
+  const memoire = rel && new RegExp(`^\\.claude/agent-memory/(${id}|${role.replace(/[^\w-]/g, '')})/`, 'i').test(rel)
+
+  const agent = agents.find(a => a.id === id)
+  if (agent?.ecriture && !memoire && !(rel && agent.ecriture.some(g => glob(g).test(rel))))
+    refuser(`${id} n'écrit que dans ${agent.ecriture.join(', ') || 'rien (lecture seule)'} : ${rel ?? abs} refusé (agents.json).`)
+
+  if (perimetres && rel && !memoire) {
+    const permis = Object.entries(perimetres).filter(([k]) => canon(k) === id).flatMap(([, v]) => v)
+    if (!permis.some(r => new RegExp(r, 'i').test(rel)))
+      refuser(`${role} n'écrit pas dans ${rel} (perimetres.json). Passer par une fiche de relais pour l'agent propriétaire.`)
+  }
+  if (proprietes && (proprietes.agents || []).some(a => canon(a) === id)) {
+    const prop = rel && (proprietes.regles || []).find(([g]) => glob(g).test(rel))?.[1]
+    const lecture = Object.entries(proprietes.lecture_seule || {}).filter(([a]) => canon(a) === id).flatMap(([, v]) => v)
+    const raison = rel && lecture.some(g => glob(g).test(rel)) ? 'lecture seule pour cet agent'
+      : prop && canon(prop) === id ? null
+        : prop ? (prop === 'personne' ? 'réservé à Moussa ou à une demande de changement' : `propriétaire : ${prop}`)
+          : 'aucun propriétaire (ou hors du projet)'
+    if (raison) refuser(`Refusé : ${rel ?? abs} (${raison}). ${role} n'écrit que dans son périmètre ; pour le reste, passer par une demande de changement.`)
+  }
+}
+
+function decider(entree, env) {
+  const outil = String(entree.tool_name || '')
+  if (!ECRITURE.includes(outil) && !COMMANDE.includes(outil)) return
+  const ti = entree.tool_input || {}
+  const fichier = String(ti.file_path ?? ti.notebook_path ?? ti.path ?? '')
+  const commande = String(ti.command ?? '')
+  noyau(outil, fichier, commande)
+
+  const projet = env.CLAUDE_PROJECT_DIR || process.cwd()
+  const ctx = { projet, cwd: String(entree.cwd || projet), cache: new Map() }
+  equipe(entree, outil, fichier, commande, ctx, env)
+  if (env.SCRATCH_ALLOW_PROTECTED === '1') return
+
+  if (ECRITURE.includes(outil)) {
+    if (fichier && protege(fichier, ctx))
+      refuser(`scratch : écriture bloquée sur un chemin protégé (${fichier}). Un nouveau fichier de test est permis ; pour un test existant ou une vérification, proposer dans .scratch/quarantine/ ou demander à Moussa.`)
+    return
+  }
+  if (!commande.trim()) return
+  // cibles d'écriture probables : après une redirection, ou argument d'une commande d'écriture
+  const cibles = [...commande.matchAll(/(?:>>?|\|\s*tee(?:\s+-a)?)\s*("[^"]+"|'[^']+'|\S+)/gi)].map(m => m[1])
+  if (/\b(sed\s+-i|perl\s+-pi|rm|del|mv|cp|move|copy|Set-Content|Add-Content|Out-File|Remove-Item|Move-Item|Copy-Item|New-Item|git\s+(checkout|restore|rm|mv))\b/i.test(commande))
+    cibles.push(...commande.split(/\s+/).filter(t => /[/\\.]/.test(t)))
+  for (const c of cibles) {
+    if (protege(c, ctx))
+      refuser(`scratch : commande bloquée, elle semble modifier un chemin protégé (${c}). Proposer dans .scratch/quarantine/ ou demander à Moussa.`)
+  }
+}
+
+try {
+  decider(JSON.parse(readFileSync(0, 'utf8').replace(/^﻿/, '')), process.env)
+} catch (e) {
+  process.stderr.write(e instanceof Refus ? `${e.message}\n` : `scratch : crochet du noyau en erreur (${e.message}), action bloquée par prudence.\n`)
+  process.exitCode = 2
+}
