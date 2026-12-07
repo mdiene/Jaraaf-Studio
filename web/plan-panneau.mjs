@@ -23,12 +23,12 @@ export function detail(etat, paquet) {
   });
   const critiques = tickets.filter(t => t.classe === 'C').map(t => net(t.id));
   return {
-    titre: paquet.titre,
+    titre: net(paquet.titre),
     resume: `${ETATS[paquet.etat]} · ${paquet.pct} %`,
-    lots: paquet.lots.map(l => `${l.nom} : ${ETATS[l.etat]}${l.agent === 'n/d' ? '' : ` · agent ${l.agent}`}`),
-    blocages,
+    lots: paquet.lots.map(l => `${net(l.nom)} : ${ETATS[l.etat]}${l.agent === 'n/d' ? '' : ` · agent ${net(l.agent)}`}`),
+    blocages: blocages.map(net),
     preuves: [...new Set(branches.flatMap(b => liste(b.etapes)).flatMap(e => liste(e.cases)).map(c => c.preuve)
-      .filter(p => typeof p === 'string' && p))],
+      .filter(p => typeof p === 'string' && p).map(net))],
     tickets: tickets.map(t => `${net(t.id)} (classe ${net(t.classe)}) : ${net(t.question)}`),
     critiques,
     noeud: critiques.length ? 'm' : paquet.etat === 'bloque' ? 'g' : 's',
@@ -50,6 +50,7 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
   panneau.id = 'plan-panneau';
   panneau.hidden = true;
   panneau.setAttribute('role', 'dialog');
+  panneau.setAttribute('tabindex', '-1'); // un clic sur son texte garde le focus dedans, donc Échap
   const titre = el('h2'), place = el('div'), sortie = el('div');
   sortie.setAttribute('aria-live', 'polite');
   let etat = null, modele = null, cle = null, vu = '', table = null, charge = false, saisie = '';
@@ -84,7 +85,8 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
       return refus(e.message);
     }
     sortie.replaceChildren(el('code', r.ligne), el('p', r.ou, 'ou'), el('p', r.libelle, 'ou'),
-      bouton('Copier', b => doc.defaultView.navigator.clipboard.writeText(r.ligne)
+      // Sans presse-papiers (HTTP hors localhost), l'erreur est synchrone : la promesse l'attrape.
+      bouton('Copier', b => new Promise(ok => ok(doc.defaultView.navigator.clipboard.writeText(r.ligne)))
         .then(() => { b.textContent = 'Copié'; }, () => { b.textContent = 'Copie refusée : sélectionner la ligne'; })));
   }
 

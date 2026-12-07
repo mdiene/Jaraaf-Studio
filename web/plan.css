@@ -42,7 +42,8 @@
 #plan .paquet, #plan .fiche, #plan .tuile { cursor: pointer; }
 #plan button.titre { all: unset; font-size: var(--t-menu); font-weight: 600; cursor: pointer; }
 #plan button.titre:focus-visible { outline: 2px solid var(--actif); outline-offset: 2px; }
-#plan-panneau { position: fixed; z-index: 4; top: 0; right: 0; bottom: 0; box-sizing: border-box; width: min(440px, 100%); overflow: auto; padding: var(--esp-3); background: var(--panneau); border-left: 1px solid var(--bordure-forte); overflow-wrap: anywhere; }
+/* Au-dessus du tiroir de lot (z-index 4), posé après lui dans la page. */
+#plan-panneau { position: fixed; z-index: 5; top: 0; right: 0; bottom: 0; box-sizing: border-box; width: min(440px, 100%); overflow: auto; padding: var(--esp-3); background: var(--panneau); border-left: 1px solid var(--bordure-forte); overflow-wrap: anywhere; }
 #plan-panneau[hidden] { display: none; }
 #plan-panneau header { display: flex; justify-content: space-between; align-items: start; gap: var(--esp-2); }
 #plan-panneau h2 { margin: 0; font-size: var(--t-titre); }

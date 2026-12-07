@@ -25,9 +25,10 @@ Clic sur une case, une carte ou une tuile : panneau du paquet et ses actions. Ri
 
 ## Preuve du rendu (07/12)
 Navigateur sur le worktree, `fixtures/depot-plan.json` : ligne `prioriser` et son libellé ; panneau et ligne gardés après une relecture ; « Arbitrer » rend le focus à la fiche du ticket C ; « Localiser » choisit le nœud `g` ; Échap rend le focus au titre ; 0 requête externe ; console vide. Captures 1440 et 800 px : `.scratch/reports/captures/*-depot-plan-panneau*.png`.
+Rejoué après les corrections de relecture et l'intégration de b8c, onglet neuf : mêmes résultats, console vide (tous messages).
 
 ## Chemins prévus
-- web/actions/plan.mjs, web/actions/autorisations.json, web/plan-panneau.mjs, web/plan-vue.mjs, web/plan-modes.mjs, web/plan.css, scripts/captures.ps1, tests/plan-actions.test.mjs, tests/plan-panneau.test.mjs, tests/plan-panneau-relecture.test.mjs, docs/design/THEME.md, docs/specs/b12c-actions.md, .xamxam/sujets/plan.md, .claude/HANDOFF-b12c-actions.md
+- web/actions/plan.mjs, web/actions/autorisations.json, web/plan-panneau.mjs, web/plan-vue.mjs, web/plan-modes.mjs, web/plan.css, scripts/captures.ps1, tests/plan-actions.test.mjs, tests/plan-panneau.test.mjs, tests/plan-panneau-relecture.test.mjs, tests/plan-panneau-detail.test.mjs, docs/design/THEME.md, docs/specs/b12c-actions.md, .xamxam/sujets/plan.md, .claude/HANDOFF-b12c-actions.md
 
 ## Hors périmètre
 - `web/actions/actions.mjs`, `vue.mjs`, `index.html` (réservés par b8c) ; sessions (B13) ; « Envoyer à Sàmm ».
