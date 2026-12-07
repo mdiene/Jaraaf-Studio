@@ -117,7 +117,7 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }, zo
     placerMenu();
   }
 
-  function choisir(nouvelle) { brouillons.clear(); sortie = null; sel =nouvelle && basculer(sel, nouvelle); peindre(); }
+  function choisir(nouvelle) { brouillons.clear(); sortie = null; sel = nouvelle && basculer(sel, nouvelle); peindre(); }
 
   // Un nœud à fenêtre zoome au lieu d'être choisi ; les panneaux se ferment avant, la mise en page est mesurée après.
   function agir(c) {
