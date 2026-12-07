@@ -24,6 +24,38 @@ function fichierAdmis(c) {
 
 const serveur = verbe => a => `samm action ${verbe} ${sur(a.serveur, NOM, 'serveur')}`;
 
+// Choix proposés : les options telles qu'écrites (OUI et NON pour un ticket sans options), puis DÉFAUT.
+export function choixDe(ticket) {
+  const o = Array.isArray(ticket?.options) ? ticket.options : null;
+  const ecrites = o?.length === 0 ? [{ code: 'OUI', texte: 'oui' }, { code: 'NON', texte: 'non' }] : (o ?? []).filter(Boolean);
+  return [...ecrites, { code: DEFAUT, texte: ticket?.defaut }];
+}
+
+// Classe inconnue : traitée comme C.
+export const exigeOui = ticket => !['R', 'S', 'J'].includes(ticket?.classe);
+
+// « <id> : <réponse> », tel que jaraaf.ps1 repondre le découpe.
+function paire({ ticket, choix, valeur, oui }) {
+  const id = sur(ticket?.id, TICKET, 'ticket');
+  if (!choixDe(ticket).some(o => o.code === choix)) throw new Error('option absente du ticket');
+  if (exigeOui(ticket) && oui !== 'OUI') throw new Error('ticket C : taper OUI');
+  if (choix === DEFAUT) return `${id} : ${DEFAUT}`;
+  const code = sur(choix, CODE, 'option');
+  return `${id} : ${ticket.valeur_a_donner ? `${code} ${sur(valeur, VALEUR, 'valeur à donner')}` : code}`;
+}
+
+const reponse = (projet, paires) => `jaraaf.ps1 repondre -Projet ${sur(projet, NOM, 'projet')} -Source samm -Reponse "${paires.join(' ; ')}"`;
+
+// [{ projet, ticket, choix, valeur, oui }] -> une ligne par projet ; une entrée refusée refuse tout le panier.
+export function panier(entrees) {
+  const projets = new Map();
+  for (const e of entrees) {
+    const paires = projets.get(e.projet) ?? new Map();
+    projets.set(e.projet, paires.set(e.ticket?.id, paire(e)));
+  }
+  return [...projets].map(([projet, paires]) => ({ projet, ligne: reponse(projet, [...paires.values()]) }));
+}
+
 const ACTIONS = {
   passe: a => `jaraaf.ps1 passe -Projet ${sur(a.projet, NOM, 'projet')}`,
   gate: a => `scratch.ps1 gate -Name ${sur(a.lot, NOM, 'lot')}`,
@@ -31,17 +63,7 @@ const ACTIONS = {
   demarrer: serveur('demarrer'),
   arreter: serveur('arreter'),
   relancer: serveur('relancer'),
-  repondre({ projet, ticket, choix, valeur, oui }) {
-    const id = sur(ticket?.id, TICKET, 'ticket');
-    if (choix !== DEFAUT && !(Array.isArray(ticket.options) && ticket.options.some(o => o?.code === choix))) {
-      throw new Error('option absente du ticket');
-    }
-    // Classe inconnue : traitée comme C.
-    if (!['R', 'S', 'J'].includes(ticket.classe) && oui !== 'OUI') throw new Error('ticket C : taper OUI');
-    let reponse = choix === DEFAUT ? DEFAUT : sur(choix, CODE, 'option');
-    if (ticket.valeur_a_donner && choix !== DEFAUT) reponse += ` ${sur(valeur, VALEUR, 'valeur à donner')}`;
-    return `jaraaf.ps1 repondre -Projet ${sur(projet, NOM, 'projet')} -Source samm -Reponse "${id} : ${reponse}"`;
-  },
+  repondre: a => reponse(a.projet, [paire(a)]),
   preuve({ chemin }) {
     const admis = typeof chemin === 'string' && !suspect(chemin);
     if (admis && BRANCHE.test(chemin)) return `git log --oneline -n 5 ${chemin}`;

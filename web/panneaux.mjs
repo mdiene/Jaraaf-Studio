@@ -1,7 +1,7 @@
 // DOM des panneaux (menu, inspecteur, console) et des zones cliquables. Tout texte lu passe par textContent.
 import { arete } from './graphe.mjs';
-import { DEFAUT } from './actions/actions.mjs';
-import { basculer, lies, fiche, preparer, lu, phrase, surArete } from './interaction.mjs';
+import { champs } from './arbitrages.mjs';
+import { basculer, lies, fiche, preparer, phrase, surArete } from './interaction.mjs';
 import { FENETRES } from './zoom.mjs';
 
 export function brancher(doc, { menu: boite, inspecteur, console: terminal }, zoomer) {
@@ -46,25 +46,8 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }, zo
     const signature = JSON.stringify(ticket);
     const saisie = brouillons.get(signature) ?? {};
     brouillons.set(signature, saisie);
-    const champ = (cle, libelle) => {
-      const i = el('input');
-      i.value = saisie[cle] ?? '';
-      i.addEventListener('input', () => { saisie[cle] = i.value; });
-      return el('label', libelle, '', i);
-    };
-    const choix = [...(Array.isArray(ticket.options) ? ticket.options : []), { code: DEFAUT, texte: lu(ticket.defaut) }];
-    const boutons = choix.map(o => bouton(`${lu(o?.code)} : ${lu(o?.texte)}`, b => {
-      saisie.choix = o?.code;
-      for (const autre of boutons) autre.setAttribute('aria-pressed', String(autre === b));
-      b.classList.remove('flash');
-      void b.offsetWidth; // relance l'animation
-      b.classList.add('flash');
-    }, 'choix'));
-    choix.forEach((o, i) => boutons[i].setAttribute('aria-pressed', String(saisie.choix !== undefined && saisie.choix === o?.code)));
     const tiroir = el('details', '', '', el('summary', e.libelle), el('div', '', 'formulaire',
-      el('p', lu(ticket.question)), ...boutons,
-      ...(ticket.valeur_a_donner ? [champ('valeur', 'Valeur à donner ')] : []),
-      ...(['R', 'S', 'J'].includes(ticket.classe) ? [] : [champ('oui', 'Ticket C : taper OUI ')]),
+      ...champs(doc, ticket, saisie),
       bouton('Préparer la ligne', () => poserSortie(preparer(e, saisie)))));
     tiroir.open = !!saisie.ouvert;
     tiroir.addEventListener('toggle', () => { saisie.ouvert = tiroir.open; });

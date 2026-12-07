@@ -1,0 +1,16 @@
+/* Arbitrages : jetons de theme/jetons.css ; .choix et son flash viennent de style.css et theme.css. */
+#arbitrages { grid-column: 1 / -1; box-sizing: border-box; width: calc(100% - 2 * var(--esp-5)); max-width: 1200px; margin: var(--esp-3) auto 0; }
+#arbitrages .tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--esp-3); }
+#arbitrages .ticket, #arbitrages .panier { padding: var(--esp-3) var(--esp-4); background: var(--panneau); border: 1px solid var(--bordure); border-radius: var(--rayon-panneau); overflow-wrap: anywhere; }
+#arbitrages .ticket { display: flex; flex-direction: column; gap: var(--esp-1); }
+#arbitrages .critique { border-color: var(--blocage); }
+#arbitrages h3 { margin: 0; font: 600 var(--t-petit)/1.6 var(--police-mono); }
+#arbitrages p { margin: var(--esp-1) 0; }
+#arbitrages .a-donner { color: var(--attente-texte); font-size: var(--t-petit); }
+#arbitrages .refus { color: var(--blocage-texte); }
+#arbitrages .panier { margin-top: var(--esp-3); }
+#arbitrages code { display: block; font: var(--t-petit)/1.6 var(--police-mono); color: var(--commande); }
+#arbitrages .ou { color: var(--texte-discret); font-size: var(--t-petit); }
+#arbitrages .impulsion { animation: panier-impulsion var(--d-etat) var(--courbe-impulsion); }
+@keyframes panier-impulsion { from { color: var(--actif-texte); transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { #arbitrages .impulsion, #arbitrages .choix.flash { animation: none; } }
