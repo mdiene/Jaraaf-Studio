@@ -37,3 +37,22 @@ cree_le: "2026-12-07"
 revue_le: "2027-03-07"
 utilisations: 0
 ```
+
+```yaml
+id: "L-apercu-003"
+declencheur: ""
+regle: "Voir un état sans modifier le dépôt : copier web/ et fixtures/ en dossier temporaire, y injecter, servir et capturer Edge sans tête."
+preuve: "scripts/captures.ps1"
+verification: ""
+type: "regle"
+tags: []
+chemins: []
+symptome: ""
+valable_pour: ""
+statut: "candidate"
+couche: "guidee"
+spec: ""
+cree_le: "2026-12-07"
+revue_le: "2027-03-07"
+utilisations: 0
+```

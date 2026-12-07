@@ -1,0 +1,105 @@
+/* Habillage : à charger après style.css. Aucune règle métier, aucun texte, aucune donnée. */
+@import url("jetons.css");
+
+body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; padding: 0 0 var(--esp-5); background: var(--fond); color: var(--texte); font: var(--t-corps)/1.5 var(--police); -webkit-font-smoothing: antialiased; }
+h1, .reglage { margin: 0; background: var(--fond-barre); border-bottom: 1px solid var(--bordure); }
+h1 { display: flex; align-items: center; gap: var(--esp-3); padding: var(--esp-3) var(--esp-5); color: var(--texte); font-size: var(--t-titre); font-weight: 600; }
+h1::before { content: ""; width: 10px; height: 10px; margin-inline: var(--esp-1); border-radius: var(--rayon-pilule); background: var(--actif); box-shadow: 0 0 0 4px var(--actif-fond), 0 0 14px var(--halo-actif); }
+.reglage { padding: 0 var(--esp-5); color: var(--texte-3); font-size: var(--t-menu); }
+input[type="checkbox"] { width: 16px; height: 16px; min-height: 0; accent-color: var(--actif); }
+h2 { font-size: var(--t-titre); font-weight: 600; text-wrap: balance; }
+h3 { margin: var(--esp-3) 0 var(--esp-1); font-size: var(--t-menu); font-weight: 600; }
+
+#racine { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--esp-3); align-content: start; box-sizing: border-box; width: 100%; max-width: 1240px; margin-inline: auto; padding: var(--esp-4) var(--esp-5) 0; }
+#racine > :not(.carte) { grid-column: 1 / -1; margin: 0; }
+.vide { color: var(--texte-3); }
+.age { justify-self: start; padding: 5px var(--esp-3); border: 1px solid var(--bordure); border-radius: var(--rayon-pilule); color: var(--texte-3); font: var(--t-petit)/1.5 var(--police-mono); font-variant-numeric: tabular-nums; }
+
+.bandeau { padding: var(--esp-3) var(--esp-4); border: 1px solid; border-radius: var(--rayon-bloc); font-weight: 600; }
+.bandeau.rouge { background: var(--blocage-fond); border-color: var(--blocage); color: var(--blocage-texte); box-shadow: 0 0 18px rgb(228 0 43 / .25); }
+.bandeau.ambre { background: var(--attente-fond); border-color: var(--attente-bordure); color: var(--attente-texte); }
+
+.carte { display: block; min-width: 0; margin: 0; padding: var(--esp-3) var(--esp-4); background: var(--panneau); border-color: var(--bordure); border-radius: var(--rayon-panneau); }
+.carte dl { row-gap: var(--esp-1); font-size: var(--t-menu); }
+.carte dt { color: var(--texte-3); }
+.carte dd { font-family: var(--police-mono); font-variant-numeric: tabular-nums; }
+
+#racine > ul { padding: 0; list-style: none; }
+#racine > ul:not(:empty) { background: var(--panneau); border: 1px solid var(--bordure); border-radius: var(--rayon-panneau); }
+.alerte { display: flex; align-items: baseline; gap: var(--esp-2); padding: var(--esp-2) var(--esp-4); font-size: var(--t-menu); }
+.alerte + .alerte { border-top: 1px solid var(--bordure); }
+.alerte::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: var(--rayon-pilule); background: currentcolor; }
+.alerte.rouge { color: var(--blocage-texte); }
+.alerte.rouge::before { border-radius: 2px; }
+.alerte.ambre { color: var(--attente-texte); }
+/* vue d'un dépôt : les alertes se rangent à droite de la carte du projet */
+@media (min-width: 600px) { #racine > .graphe ~ .carte + ul { grid-column: 2 / -1; align-self: start; } }
+
+/* Graphe */
+.graphe { max-width: none; margin: 0; background-color: var(--panneau); background-image: radial-gradient(var(--grille) 1px, transparent 1px); background-size: 20px 20px; border-color: var(--bordure); border-radius: var(--rayon-panneau); }
+.arete { stroke: var(--liaison); stroke-width: 1.6; stroke-linecap: round; }
+.noeud, .arete { transition: opacity var(--d-etat) ease, stroke-width var(--d-appui) ease; }
+.pilule { fill: var(--carte); stroke: var(--bordure-forte); stroke-width: 1; transition: stroke var(--d-appui) ease; }
+.noeud:hover .pilule { stroke: var(--bordure-survol); }
+.noeud[data-id="a"] .pilule { rx: 16px; }
+.pastille { fill: var(--bordure); }
+.initiales { fill: var(--texte-2); font: 500 var(--t-mini) var(--police-mono); }
+.nom { fill: var(--texte); }
+.role { fill: var(--texte-discret); }
+.agent { fill: var(--agent-texte); font-size: var(--t-mini); }
+.mention { fill: var(--texte-discret); font-family: var(--police-mono); }
+
+/* teinte d'identité de la pastille, puis l'état qui l'emporte */
+.noeud:is([data-id="bk"], [data-id="s"], [data-id="a"]) .pastille { fill: var(--agent-fond); }
+.noeud:is([data-id="bk"], [data-id="s"], [data-id="a"]) .initiales { fill: var(--agent-texte); }
+.noeud:is([data-id="acc"], [data-id="j"], [data-id="o"]) .pastille { fill: var(--actif-fond); }
+.noeud:is([data-id="acc"], [data-id="j"], [data-id="o"]) .initiales { fill: var(--actif-texte); }
+.noeud:is([data-id="sk"], [data-id="x"]) .pastille { fill: var(--pass-fond); }
+.noeud:is([data-id="sk"], [data-id="x"]) .initiales { fill: var(--pass-texte); }
+
+.noeud.inconnu .nom { fill: var(--texte-3); }
+.noeud.actif .pilule { fill: var(--carte-active); stroke: var(--actif); stroke-width: 1.5; filter: drop-shadow(0 0 10px var(--halo-actif)); }
+.noeud.actif .pastille { fill: var(--actif); }
+.noeud.actif .initiales { fill: var(--sur-actif); }
+.noeud.actif .mention { fill: var(--actif); }
+.noeud.blocage .pilule { fill: var(--blocage-fond); stroke: var(--blocage); stroke-width: 2; filter: drop-shadow(0 0 12px var(--halo-blocage)); }
+.noeud.blocage .pastille { fill: var(--blocage-pastille); }
+.noeud.blocage .initiales, .noeud.blocage .mention { fill: var(--blocage-texte); }
+.noeud.prevu .pilule { fill: var(--panneau); }
+
+/* texte des badges : blanc sur le rouge, sombre sur les aplats clairs (couleurs posées par paquets.mjs) */
+rect[fill="#0f9f6e"] + .badge, rect[fill="#e08a00"] + .badge, rect[fill="#8a8d93"] + .badge { fill: var(--fond); }
+
+.noeud:focus-visible { outline: none; }
+.noeud:focus-visible .pilule, .noeud[aria-pressed="true"] .pilule { stroke: var(--texte); stroke-width: 2.5; }
+
+/* Contrôles */
+button, input, summary { font: inherit; font-size: var(--t-menu); }
+button, input { box-sizing: border-box; min-height: 34px; padding: var(--esp-1) var(--esp-3); background: var(--controle); border: 1px solid var(--bordure-forte); border-radius: var(--rayon-controle); color: var(--texte); }
+button { transition: background-color var(--d-appui) ease, border-color var(--d-appui) ease, transform var(--d-appui) ease; }
+button:hover { background: var(--survol); border-color: var(--bordure-survol); }
+button:active { transform: scale(.96); }
+summary { min-height: 28px; padding: var(--esp-1) var(--esp-3); border-radius: var(--rayon-ligne); cursor: pointer; }
+summary:hover { background: var(--survol); }
+:is(button, input, summary):focus-visible { outline: 2px solid var(--actif); outline-offset: 2px; }
+.choix[aria-pressed="true"] { background: var(--actif-fond); border-color: var(--actif); }
+
+/* Panneaux de l'interaction (B3b) */
+#menu, #inspecteur, #console { border-color: var(--bordure-forte); border-radius: var(--rayon-panneau); }
+#menu { background: var(--controle); border-radius: var(--rayon-bloc); box-shadow: var(--ombre-flottante); padding: var(--esp-2); }
+#menu > button { background: transparent; border-color: transparent; border-radius: var(--rayon-ligne); }
+#menu > button:hover { background: var(--survol); }
+#inspecteur { background: var(--panneau); border-color: var(--bordure); padding: var(--esp-4); }
+#inspecteur h2 { margin: var(--esp-3) 0 var(--esp-2); font-size: var(--t-grand); }
+#inspecteur dl { grid-template-columns: auto minmax(0, 1fr); gap: var(--esp-2) var(--esp-3); font-size: var(--t-petit); }
+#inspecteur dt { color: var(--texte-discret); }
+#inspecteur dd { text-align: left; font-family: var(--police-mono); }
+#inspecteur ul { padding-left: var(--esp-4); color: var(--texte-2); font-size: var(--t-petit); }
+#console { background: var(--fond-barre); border-color: var(--bordure); padding: var(--esp-3) var(--esp-4); font: var(--t-petit)/1.6 var(--police-mono); color: var(--texte-2); }
+#console code { color: var(--commande); }
+#console .ou { color: var(--texte-discret); }
+#console .refus { color: var(--blocage-texte); }
+#console pre { white-space: pre-wrap; }
+
+@media (max-width: 900px) { #inspecteur, #console { grid-column: 1 / -1; margin-inline: var(--esp-5); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
