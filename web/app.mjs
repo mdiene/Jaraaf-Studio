@@ -5,6 +5,7 @@ import { brancher } from './panneaux.mjs';
 import { installer } from './zoom.mjs';
 import { installerLots } from './lots.mjs';
 import { installerProjets } from './projets.mjs';
+import { installerPlan } from './plan-vue.mjs';
 
 const zoom = installer(document);
 const interaction = brancher(document, {
@@ -16,6 +17,7 @@ const url = urlSource(location.search);
 const racine = document.getElementById('racine');
 const lots = installerLots(document, racine);
 const projets = installerProjets(document, racine);
+const plan = installerPlan(document, racine);
 let lecture = { etat: null, erreur: null };
 
 const reglage = document.getElementById('mouvement');
@@ -45,6 +47,7 @@ async function tour() {
     zoom.rafraichir(graphe, lecture.etat);
     lots(lecture.etat);
     projets(lecture.etat);
+    plan(lecture.etat);
     animer();
   } catch (e) {
     racine.textContent = `Affichage en échec : ${e.message}`;
@@ -52,6 +55,7 @@ async function tour() {
     zoom.rafraichir(null);
     lots(null);
     projets(null);
+    plan(null);
     tick = null;
     animer();
   } finally {

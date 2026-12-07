@@ -1,0 +1,46 @@
+/* Plan du projet (B12). Jetons de Studio ; « à venir » (THEME.md) n'a pas encore le sien. */
+#plan { --a-venir: #161b22; grid-column: 1 / -1; box-sizing: border-box; width: calc(100% - 2 * var(--esp-5)); max-width: 1200px; margin: var(--esp-3) auto 0; overflow-wrap: anywhere; }
+#plan[hidden] { display: none; }
+#plan h2 { margin: 0 0 var(--esp-2); }
+#plan h3 { margin: 0 0 var(--esp-1); font-size: var(--t-menu); color: var(--blocage-texte); }
+#plan ul { margin: 0; padding: 0; list-style: none; }
+#plan p { margin: var(--esp-1) 0; }
+#plan .non-releve { color: var(--attente-texte); }
+#plan .bandeau-plan, #plan .premiers, #plan .damier { margin-bottom: var(--esp-3); padding: var(--esp-3); background: var(--panneau); border: 1px solid var(--bordure); border-radius: var(--rayon-panneau); }
+#plan .premiers { background: var(--blocage-fond); border-color: var(--blocage-pastille); font-size: var(--t-petit); }
+#plan .global { font-size: var(--t-grand); font-weight: 600; }
+#plan .barre { display: flex; height: 12px; overflow: hidden; background: var(--a-venir); border-radius: var(--rayon-pilule); }
+#plan .barre span { flex-basis: 0; }
+#plan .legende { display: flex; flex-wrap: wrap; gap: var(--esp-1) var(--esp-4); margin: var(--esp-2) 0; font-size: var(--t-petit); color: var(--texte-3); }
+#plan .legende li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: var(--esp-1); border-radius: 3px; background: var(--couleur); }
+
+/* La couleur d'un état, une seule fois : barre, légende et cases la lisent. */
+#plan [data-etat="fait"] { --couleur: var(--pass); }
+#plan [data-etat="en_cours"] { --couleur: var(--actif); }
+#plan [data-etat="relecture_perimee"] { --couleur: var(--attente); }
+#plan [data-etat="bloque"] { --couleur: var(--blocage); }
+#plan [data-etat="a_venir"] { --couleur: var(--a-venir); }
+#plan .barre span, #plan .case { background: var(--couleur); }
+
+#plan .filtres { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin-bottom: var(--esp-3); }
+#plan .filtres button { padding: var(--esp-1) var(--esp-3); font: inherit; font-size: var(--t-petit); color: var(--texte-2); background: var(--controle); border: 1px solid var(--bordure-forte); border-radius: var(--rayon-pilule); cursor: pointer; }
+#plan .filtres button[aria-pressed="true"] { color: var(--sur-actif); background: var(--actif); border-color: var(--actif); }
+#plan .damier { display: grid; gap: var(--esp-1); }
+#plan .paquet { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr) 4em; gap: var(--esp-3); align-items: center; padding: var(--esp-1) var(--esp-2); border-radius: var(--rayon-ligne); }
+#plan .paquet.urgent { background: var(--blocage-fond); }
+#plan .nom { display: grid; }
+#plan .nom strong { font-size: var(--t-menu); }
+#plan .nom small { font-size: var(--t-mini); color: var(--texte-3); }
+#plan .cases { display: flex; flex-wrap: wrap; gap: 6px; }
+#plan .case { box-sizing: border-box; width: 32px; height: 24px; border-radius: var(--rayon-ligne); }
+#plan .case[data-etat="a_venir"] { border: 1px dashed var(--bordure-survol); }
+#plan .case.urgent { outline: 2px solid var(--blocage-texte); outline-offset: 1px; }
+#plan .case[data-etat="en_cours"] { animation: plan-pulse var(--d-pulsation) ease-in-out infinite; }
+#plan .pct { font: var(--t-petit) var(--police-mono); text-align: right; color: var(--texte-2); }
+@keyframes plan-pulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { #plan .case { animation: none; } }
+@media (max-width: 900px) {
+  #plan { order: 1; }
+  #plan .paquet { grid-template-columns: minmax(0, 1fr) 4em; }
+  #plan .cases { grid-column: 1 / -1; grid-row: 2; }
+}

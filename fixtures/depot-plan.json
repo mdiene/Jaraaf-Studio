@@ -1,0 +1,524 @@
+{
+ "schema": "etat-circuit/1",
+ "genere": "2026-12-07T18:30:00Z",
+ "portee": "depot",
+ "trousse": {
+  "kit": "0.24",
+  "methode": "3.1"
+ },
+ "projet": {
+  "nom": "projet-zeta",
+  "registre_compile": "2026-12-07T18:29:00Z",
+  "perime": false,
+  "kpi": {
+   "branches_ouvertes": 3,
+   "decisions_c": 1,
+   "tickets_s": 0,
+   "tickets_j": 1,
+   "a_faire": 11,
+   "lots_fusionnes": 14
+  }
+ },
+ "acteurs": [],
+ "branches": [
+  {
+   "lot": "zeta-declarations-2",
+   "classe": "C",
+   "statut_lot": "active",
+   "session": "zeta-declarations-2",
+   "agent": "developpeur",
+   "package": "déclarations",
+   "etapes": [
+    {
+     "n": 0,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 1,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 2,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 3,
+     "etat": "echec",
+     "cases": []
+    },
+    {
+     "n": 4,
+     "etat": "a_venir",
+     "cases": []
+    },
+    {
+     "n": 5,
+     "etat": "a_venir",
+     "cases": []
+    },
+    {
+     "n": 6,
+     "etat": "a_venir",
+     "cases": []
+    }
+   ]
+  },
+  {
+   "lot": "zeta-badge-3",
+   "classe": "courant",
+   "statut_lot": "active",
+   "session": "zeta-badge-3",
+   "agent": "developpeur",
+   "package": "interface",
+   "etapes": [
+    {
+     "n": 0,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 1,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 2,
+     "etat": "en_cours",
+     "cases": []
+    },
+    {
+     "n": 3,
+     "etat": "a_venir",
+     "cases": []
+    },
+    {
+     "n": 4,
+     "etat": "a_venir",
+     "cases": []
+    },
+    {
+     "n": 5,
+     "etat": "a_venir",
+     "cases": []
+    },
+    {
+     "n": 6,
+     "etat": "a_venir",
+     "cases": []
+    }
+   ]
+  },
+  {
+   "lot": "zeta-securite-2",
+   "classe": "courant",
+   "statut_lot": "active",
+   "session": "zeta-securite-2",
+   "agent": "developpeur",
+   "package": "sécurité et base",
+   "relecture_perimee": true,
+   "etapes": [
+    {
+     "n": 0,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 1,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 2,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 3,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 4,
+     "etat": "en_cours",
+     "cases": []
+    },
+    {
+     "n": 5,
+     "etat": "a_venir",
+     "cases": []
+    },
+    {
+     "n": 6,
+     "etat": "a_venir",
+     "cases": []
+    }
+   ]
+  },
+  {
+   "lot": "zeta-aide-1",
+   "classe": "courant",
+   "statut_lot": "merged",
+   "session": "zeta-aide-1",
+   "agent": "developpeur",
+   "etapes": [
+    {
+     "n": 0,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 1,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 2,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 3,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 4,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 5,
+     "etat": "fait",
+     "cases": []
+    },
+    {
+     "n": 6,
+     "etat": "fait",
+     "cases": []
+    }
+   ]
+  }
+ ],
+ "tickets": [
+  {
+   "id": "T-20261207-1100-projet-zeta",
+   "classe": "C",
+   "pour": "moussa",
+   "lot": "zeta-calcul-1",
+   "question": "Quel arrondi retenir ?",
+   "options": [
+    {
+     "code": "A",
+     "texte": "oui"
+    },
+    {
+     "code": "B",
+     "texte": "non"
+    }
+   ],
+   "defaut": "B",
+   "valeur_a_donner": false,
+   "depuis": "2026-12-07T11:00:00Z",
+   "package": "paie et conformité"
+  },
+  {
+   "id": "T-20261207-1000-projet-zeta",
+   "classe": "J",
+   "pour": "jaraaf",
+   "lot": "zeta-aide-1",
+   "question": "Question d'exemple ?",
+   "options": [
+    {
+     "code": "A",
+     "texte": "oui"
+    },
+    {
+     "code": "B",
+     "texte": "non"
+    }
+   ],
+   "defaut": "B",
+   "valeur_a_donner": false,
+   "depuis": "2026-12-07T11:00:00Z"
+  }
+ ],
+ "xamxam": {
+  "index_lignes": 12,
+  "index_plafond": 200,
+  "lecons": 2,
+  "lecons_plafond": 30,
+  "a_revoir": 0,
+  "usage": 0
+ },
+ "flux": [],
+ "alertes": [],
+ "plan": {
+  "paquets": [
+   {
+    "id": "P01",
+    "titre": "Badge QR",
+    "package": "interface",
+    "priorite": "1",
+    "lots": [
+     {
+      "nom": "zeta-badge-1",
+      "etat": "fait"
+     },
+     {
+      "nom": "zeta-badge-2",
+      "etat": "fait"
+     },
+     {
+      "nom": "zeta-badge-3",
+      "etat": "en_cours"
+     }
+    ]
+   },
+   {
+    "id": "P02",
+    "titre": "Déclarations",
+    "package": "déclarations",
+    "priorite": "2",
+    "lots": [
+     {
+      "nom": "zeta-declarations-1",
+      "etat": "fait"
+     },
+     {
+      "nom": "zeta-declarations-2",
+      "etat": "bloque"
+     },
+     {
+      "nom": "zeta-declarations-3",
+      "etat": "a_venir"
+     },
+     {
+      "nom": "zeta-declarations-4",
+      "etat": "a_venir"
+     }
+    ]
+   },
+   {
+    "id": "P03",
+    "titre": "Trois écarts de calcul",
+    "package": "paie et conformité",
+    "priorite": "3",
+    "urgent": true,
+    "lots": [
+     {
+      "nom": "zeta-calcul-1",
+      "etat": "bloque"
+     },
+     {
+      "nom": "zeta-calcul-2",
+      "etat": "a_venir"
+     },
+     {
+      "nom": "zeta-calcul-3",
+      "etat": "a_venir"
+     }
+    ]
+   },
+   {
+    "id": "P04",
+    "titre": "Dossier salarié",
+    "package": "salarié et dossier",
+    "priorite": "4",
+    "urgent": true,
+    "lots": [
+     {
+      "nom": "zeta-dossier-1",
+      "etat": "fait"
+     },
+     {
+      "nom": "zeta-dossier-2",
+      "etat": "fait"
+     }
+    ]
+   },
+   {
+    "id": "P05",
+    "titre": "Saisie guidée",
+    "package": "interface",
+    "priorite": "5",
+    "lots": [
+     {
+      "nom": "zeta-saisie-1",
+      "etat": "a_venir"
+     },
+     {
+      "nom": "zeta-saisie-2",
+      "etat": "a_venir"
+     },
+     {
+      "nom": "zeta-saisie-3",
+      "etat": "a_venir"
+     },
+     {
+      "nom": "zeta-saisie-4",
+      "etat": "a_venir"
+     },
+     {
+      "nom": "zeta-saisie-5",
+      "etat": "a_venir"
+     }
+    ]
+   },
+   {
+    "id": "P06",
+    "titre": "Durcissement des accès",
+    "package": "sécurité et base",
+    "priorite": "6",
+    "lots": [
+     {
+      "nom": "zeta-securite-1",
+      "etat": "fait"
+     },
+     {
+      "nom": "zeta-securite-2",
+      "etat": "relecture_perimee"
+     },
+     {
+      "nom": "zeta-securite-3",
+      "etat": "a_venir"
+     }
+    ]
+   },
+   {
+    "id": "P07",
+    "titre": "Socle technique",
+    "package": "plateforme",
+    "priorite": "7",
+    "lots": [
+     {
+      "nom": "zeta-socle-1",
+      "etat": "fait"
+     },
+     {
+      "nom": "zeta-socle-2",
+      "etat": "fait"
+     }
+    ]
+   },
+   {
+    "id": "P08",
+    "titre": "Journal des actions",
+    "priorite": "8",
+    "lots": [
+     {
+      "nom": "zeta-journal-1",
+      "etat": "a_venir"
+     }
+    ]
+   },
+   {
+    "id": "P09",
+    "titre": "File des travaux",
+    "package": "plateforme",
+    "priorite": "9",
+    "en_avant": true,
+    "lots": [
+     {
+      "nom": "zeta-file-1",
+      "etat": "fait"
+     },
+     {
+      "nom": "zeta-file-2",
+      "etat": "fait"
+     },
+     {
+      "nom": "zeta-file-3",
+      "etat": "fait"
+     },
+     {
+      "nom": "zeta-file-4",
+      "etat": "en_cours"
+     }
+    ]
+   },
+   {
+    "id": "P10",
+    "titre": "Soldes de congés",
+    "package": "paie et conformité",
+    "priorite": "10",
+    "urgent": true,
+    "lots": [
+     {
+      "nom": "zeta-conge-1",
+      "etat": "en_cours"
+     },
+     {
+      "nom": "zeta-conge-2",
+      "etat": "a_venir"
+     }
+    ]
+   },
+   {
+    "id": "P11",
+    "titre": "Aide en ligne",
+    "priorite": "11",
+    "lots": [
+     {
+      "nom": "zeta-aide-1",
+      "etat": "fait"
+     }
+    ]
+   },
+   {
+    "id": "P12",
+    "titre": "Thème imprimable",
+    "package": "interface",
+    "priorite": "12",
+    "lots": [
+     {
+      "nom": "zeta-theme-1",
+      "etat": "a_venir"
+     },
+     {
+      "nom": "zeta-theme-2",
+      "etat": "a_venir"
+     }
+    ]
+   },
+   {
+    "id": "P13",
+    "titre": "Export annuel",
+    "package": "déclarations",
+    "priorite": "13",
+    "lots": [
+     {
+      "nom": "zeta-export-1",
+      "etat": "fait"
+     },
+     {
+      "nom": "zeta-export-2",
+      "etat": "fait"
+     },
+     {
+      "nom": "zeta-export-3",
+      "etat": "a_venir"
+     }
+    ]
+   },
+   {
+    "id": "P14",
+    "titre": "Sauvegarde de la base",
+    "package": "sécurité et base",
+    "priorite": "14",
+    "lots": [
+     {
+      "nom": "zeta-base-1",
+      "etat": "relecture_perimee"
+     },
+     {
+      "nom": "zeta-base-2",
+      "etat": "a_venir"
+     }
+    ]
+   }
+  ]
+ }
+}
