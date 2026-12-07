@@ -54,7 +54,7 @@ function installer(doc, boite) {
   bas.setAttribute('aria-live', 'polite');
   boite.append(liste, bas);
   const ajoutes = new Map(); // clé projet + ticket -> entrée du panier, sa signature et de quoi la défaire
-  const saisies = new Map(); // signature -> saisie en cours
+  const fiches = new Map(); // signature -> fiche : un ticket inchangé garde la sienne, donc sa saisie
   let vu = '', compte = 0;
 
   function peindrePanier() {
@@ -73,30 +73,25 @@ function installer(doc, boite) {
     ]));
   }
 
-  function fiche(projet, ticket) {
-    const signature = JSON.stringify([projet, ticket]);
+  function fiche(projet, ticket, signature) {
     const cle = JSON.stringify([projet, ticket.id]);
-    const saisie = saisies.get(signature) ?? {};
-    saisies.set(signature, saisie);
+    const saisie = {};
     const refus = el('p', '', 'refus');
     const defaire = () => {
       ajouter.textContent = 'Ajouter au panier';
-      if (ajoutes.delete(cle)) peindrePanier();
+      // Seulement sa propre entrée : deux tickets de même identifiant partagent la clé.
+      if (ajoutes.get(cle)?.signature === signature && ajoutes.delete(cle)) peindrePanier();
     };
     const ajouter = bouton('Ajouter au panier', () => {
       const entree = { projet, ticket, ...saisie };
       try { panier([entree]); } catch (e) { refus.textContent = `Refusé : ${e.message}`; return; }
       refus.textContent = '';
       avis.textContent = '';
+      ajoutes.get(cle)?.defaire();
       ajoutes.set(cle, { ...entree, signature, defaire });
       ajouter.textContent = 'Dans le panier';
       peindrePanier();
     });
-    // Liste refaite : l'entrée déjà au panier suit la nouvelle fiche.
-    if (ajoutes.has(cle)) {
-      ajouter.textContent = 'Dans le panier';
-      ajoutes.get(cle).defaire = defaire;
-    }
     return el('article', '', exigeOui(ticket) ? 'ticket critique' : 'ticket',
       el('h3', `${lu(ticket.id)} (${lu(ticket.classe)})`),
       ...champs(doc, ticket, saisie, () => { refus.textContent = ''; defaire(); }), ajouter, refus);
@@ -106,12 +101,16 @@ function installer(doc, boite) {
     const signature = JSON.stringify([projet, tickets]);
     if (signature !== vu) { // rien n'est refait sans changement : saisie et focus survivent à la relecture
       vu = signature;
-      const presents = new Set(tickets.map(t => JSON.stringify([projet, t])));
+      const presents = new Map(tickets.map(t => [JSON.stringify([projet, t]), t]));
       const retires = [...ajoutes].filter(([, e]) => !presents.has(e.signature));
       for (const [cle] of retires) ajoutes.delete(cle);
-      for (const s of saisies.keys()) if (!presents.has(s)) saisies.delete(s);
-      avis.textContent = retires.length ? `${retires.map(([, e]) => lu(e.ticket.id)).join(', ')} : retiré du panier, ticket modifié ou clos` : '';
-      liste.replaceChildren(...tickets.map(t => fiche(projet, t)));
+      // L'avis reste jusqu'au prochain ajout ou au prochain retrait.
+      if (retires.length) avis.textContent = `${retires.map(([, e]) => lu(e.ticket.id)).join(', ')} : retiré du panier, ticket modifié ou clos`;
+      for (const s of fiches.keys()) if (!presents.has(s)) fiches.delete(s);
+      for (const [s, t] of presents) if (!fiches.has(s)) fiches.set(s, fiche(projet, t, s));
+      const actif = doc.activeElement; // replacer une fiche lui retire le focus
+      liste.replaceChildren(...[...presents.keys()].map(s => fiches.get(s)));
+      if (actif?.isConnected) actif.focus({ preventScroll: true });
       peindrePanier();
     }
     boite.hidden = !tickets.length && !avis.textContent;

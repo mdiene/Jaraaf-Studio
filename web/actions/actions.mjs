@@ -27,7 +27,7 @@ const serveur = verbe => a => `samm action ${verbe} ${sur(a.serveur, NOM, 'serve
 // Choix proposés : les options telles qu'écrites (OUI et NON pour un ticket sans options), puis DÉFAUT.
 export function choixDe(ticket) {
   const o = Array.isArray(ticket?.options) ? ticket.options : null;
-  const ecrites = o?.length === 0 ? [{ code: 'OUI', texte: 'oui' }, { code: 'NON', texte: 'non' }] : (o ?? []).filter(Boolean);
+  const ecrites = o?.length === 0 ? [{ code: 'OUI', texte: 'oui' }, { code: 'NON', texte: 'non' }] : (o ?? []).filter(x => typeof x?.code === 'string');
   return [...ecrites, { code: DEFAUT, texte: ticket?.defaut }];
 }
 

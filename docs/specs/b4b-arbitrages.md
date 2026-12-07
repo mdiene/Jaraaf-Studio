@@ -24,7 +24,7 @@ Liste des tickets de l'état et panier qui produit une ligne `jaraaf.ps1 repondr
 - [ ] Choix : flash de bordure ; panier : compteur à impulsion ; coupés en mouvement réduit.
 
 ## Chemins prévus
-- web/actions/actions.mjs, web/arbitrages.mjs, web/arbitrages.css, web/panneaux.mjs, web/vue.mjs, web/index.html, tests/arbitrages.test.mjs, docs/specs/b4b-arbitrages.md, .xamxam/sujets/arbitrages.md, .claude/HANDOFF-b4b-arbitrages.md
+- web/actions/actions.mjs, web/arbitrages.mjs, web/arbitrages.css, web/panneaux.mjs, web/vue.mjs, web/index.html, tests/arbitrages.test.mjs, tests/arbitrages-relecture.test.mjs, docs/specs/b4b-arbitrages.md, .xamxam/sujets/arbitrages.md, .claude/HANDOFF-b4b-arbitrages.md
 
 ## Hors périmètre
 - `POST /action` (Sàmm non livré) ; « Envoyer au contexte » (B8) ; tickets de plusieurs projets dans une même page (B7) ; `-Source samm` côté trousse (K28c).
