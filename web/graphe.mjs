@@ -66,8 +66,9 @@ export function dessiner(doc, acteurs) {
   const dessinNoeud = n => {
     const etat = etatNoeud(acteurs, n.id);
     const compte = acteurs.find(a => a.id === n.id)?.compte;
+    const mention = `${etat === 'inconnu' ? 'état inconnu' : etat}${compte != null ? ` · ${compte}` : ''}`;
     const titre = svg('title');
-    titre.textContent = `${n.nom}, ${n.role}${etat === 'inconnu' ? '' : `, ${etat}`}${compte ? ` (${compte})` : ''}`;
+    titre.textContent = `${n.nom}, ${n.role}, ${mention}`;
     const x = n.x - n.l / 2, y = n.y - n.h / 2;
     return svg('g', { class: `noeud ${etat}${n.prevu ? ' prevu' : ''}`, 'data-id': n.id }, titre,
       svg('rect', { class: 'pilule', x, y, width: n.l, height: n.h, rx: 28 }),
@@ -75,6 +76,7 @@ export function dessiner(doc, acteurs) {
       texte(n.ini, x + 28, y + 32, 'initiales'),
       texte(n.nom, x + 52, y + 25, 'nom'),
       texte(n.role, x + 52, y + 41, 'role'),
+      texte(mention, n.x, y - 5, 'mention'),
       ...(n.id === 'a' ? AGENTS.map((a, i) => texte(a, x + 28, y + 68 + i * 13, 'agent')) : []));
   };
   return svg('svg', { class: 'graphe', viewBox: `0 0 ${LARGEUR} ${HAUTEUR}`, role: 'group', 'aria-label': 'Circuit Jaraaf' },

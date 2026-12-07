@@ -52,3 +52,17 @@ test('dessin : états, Gewel prévu, texte lu jamais interprété', () => {
   assert.ok(tout.some(n => n.tag === 'title' && n.textContent.includes('<script>x</script>')));
   assert.doesNotMatch(readFileSync(new URL('../web/graphe.mjs', import.meta.url), 'utf8'), /innerHTML|insertAdjacentHTML|outerHTML/);
 });
+
+test('mention visible : état, compte (même 0), état inconnu', () => {
+  const tout = tous(dessiner(doc, [{ id: 'j', etat: 'actif', compte: 0 }]));
+  const mentions = tout.filter(n => n.attrs.class === 'mention').map(n => n.textContent);
+  assert.equal(mentions.length, NOEUDS.length);
+  assert.ok(mentions.includes('actif · 0'));
+  assert.equal(mentions.filter(m => m === 'état inconnu').length, NOEUDS.length - 1);
+});
+
+test('les quatre fixtures de dépôt se dessinent', () => {
+  for (const n of DEPOTS) {
+    assert.equal(tous(dessiner(doc, fixture(n).acteurs)).filter(x => x.attrs['data-id']).length, NOEUDS.length, n);
+  }
+});
