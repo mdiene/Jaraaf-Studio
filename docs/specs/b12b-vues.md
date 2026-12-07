@@ -17,7 +17,7 @@ Voir le même plan en trois modes : damier, paquets, carte, avec une transition 
 Navigateur sur le worktree, fixtures/depot-plan.json : changement de mode avec focus gardé après une relecture, 7 zones, pas de défilement horizontal, aucune erreur de console au chargement. Captures 1440 et 800 px : .scratch/reports/captures/*-depot-plan-{paquets,carte}*.png.
 
 ## Chemins prévus
-- web/plan-vue.mjs, web/plan-modes.mjs, web/plan.css, scripts/captures.ps1, tests/plan-modes.test.mjs, docs/design/THEME.md, docs/specs/b12b-vues.md, .xamxam/sujets/plan.md, .claude/HANDOFF-b12b-vues.md
+- web/plan-vue.mjs, web/plan-modes.mjs, web/plan.css, scripts/captures.ps1, tests/plan-modes.test.mjs, tests/plan-modes-relecture.test.mjs, docs/design/THEME.md, docs/specs/b12b-vues.md, .xamxam/sujets/plan.md, .claude/HANDOFF-b12b-vues.md
 
 ## Hors périmètre
 - Clic sur une carte ou une tuile, panneau, actions (B12-2) ; sessions (B13) ; web/plan.mjs, web/actions/.

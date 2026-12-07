@@ -77,7 +77,7 @@ export function installerPlan(doc, ancre) {
         avec(el('div', '', 'filtres modes', ...modes), { role: 'group', 'aria-label': 'Vue' }),
         avec(el('div', '', 'filtres', ...filtres), { role: 'group', 'aria-label': 'Filtre' }),
         el('div', '', entre ? 'scene entre' : 'scene',
-          choisis.length ? VUES[mode](choisis) : el('p', 'Aucun paquet pour ce filtre', 'vide')),
+          choisis.length || (mode === 'carte' && modele.parEtat.bloque) ? VUES[mode](choisis) : el('p', 'Aucun paquet pour ce filtre', 'vide')),
       ] : []),
     ].filter(Boolean));
     return [...modes, ...filtres];

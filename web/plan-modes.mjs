@@ -21,13 +21,14 @@ export function colonnes({ el, avec }, choisis) {
   }));
 }
 
-// `tous` : la teinte d'une zone ne dépend pas du filtre.
+// `tous` : la teinte d'une zone ne dépend pas du filtre, et une zone bloquée ne disparaît jamais.
 export function carte({ el, caseDe }, choisis, tous) {
+  const bloquees = new Set(tous.filter(p => p.etat === 'bloque').map(p => p.package));
   const tuile = p => el('li', '', p.urgent ? 'tuile urgent' : 'tuile',
     el('strong', p.titre), el('small', detail(p, `${ETATS[p.etat]} · ${p.pct} %`)), el('div', '', 'cases', ...p.lots.map(caseDe)));
-  return el('div', '', 'carte-plan', ...[...new Set(choisis.map(p => p.package))].map(zone => {
+  return el('div', '', 'carte-plan', ...[...new Set([...choisis.map(p => p.package), ...bloquees])].map(zone => {
     const ici = choisis.filter(p => p.package === zone);
-    const bloquee = tous.some(p => p.package === zone && p.etat === 'bloque');
+    const bloquee = bloquees.has(zone);
     return el('section', '', bloquee ? 'zone blocage' : 'zone',
       el('h3', `${zone} (${ici.length})${bloquee ? ' · blocage' : ''}`), el('ul', '', '', ...ici.map(tuile)));
   }));
