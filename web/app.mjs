@@ -1,7 +1,7 @@
 import { lire, urlSource } from './etat.mjs';
 import { rendre } from './vue.mjs';
 import { animateur, poser } from './paquets.mjs';
-import { brancher } from './interaction.mjs';
+import { brancher } from './panneaux.mjs';
 
 const interaction = brancher(document, {
   menu: document.getElementById('menu'),
