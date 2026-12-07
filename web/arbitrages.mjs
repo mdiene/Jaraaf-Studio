@@ -2,7 +2,8 @@
 import { panier, choixDe, exigeOui } from './actions/actions.mjs';
 
 const OU = 'terminal PowerShell ; -Source samm attend la livraison K28c de la trousse';
-const lu = v => v !== null && typeof v === 'object' ? JSON.stringify(v) : String(v ?? 'n/d');
+// Sans caractère de contrôle ni de direction : ce qui est lu avant un OUI ne doit pas être réordonné.
+const lu = v => (v !== null && typeof v === 'object' ? JSON.stringify(v) : String(v ?? 'n/d')).replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ');
 
 const outils = doc => {
   const el = (tag, texte = '', classe = '', ...enfants) => {
@@ -32,12 +33,13 @@ export function champs(doc, ticket, saisie, modifie = () => {}) {
   };
   const choix = choixDe(ticket);
   const boutons = choix.map(o => bouton(`${lu(o.code)} : ${lu(o.texte)}`, b => {
+    const change = saisie.choix !== o.code;
     saisie.choix = o.code;
     for (const autre of boutons) autre.setAttribute('aria-pressed', String(autre === b));
     b.classList.remove('flash');
     void b.offsetWidth; // relance l'animation
     b.classList.add('flash');
-    modifie();
+    if (change) modifie();
   }, 'choix'));
   choix.forEach((o, i) => boutons[i].setAttribute('aria-pressed', String(saisie.choix !== undefined && saisie.choix === o.code)));
   return [el('p', lu(ticket.question)), ...boutons,
