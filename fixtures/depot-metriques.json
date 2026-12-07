@@ -1,0 +1,26 @@
+{
+ "schema": "etat-circuit/1",
+ "genere": "2026-12-07T18:00:00Z",
+ "portee": "depot",
+ "trousse": { "kit": "0.23", "methode": "3.1" },
+ "metriques": {
+  "tickets_ouverts": 4,
+  "tickets_sans_reponse": 1,
+  "lots_orphelins": 0,
+  "constats_majeurs_ouverts": 2,
+  "delai_moyen_fusion_h": 3.5,
+  "fusions_14j": 9
+ },
+ "projet": {
+  "nom": "projet-epsilon",
+  "registre_compile": "2026-12-07T17:59:00Z",
+  "perime": false,
+  "kpi": { "branches_ouvertes": 2, "decisions_c": 0, "tickets_s": 3, "tickets_j": 1, "a_faire": 0, "lots_fusionnes": 9 }
+ },
+ "acteurs": [],
+ "branches": [],
+ "tickets": [],
+ "xamxam": { "index_lignes": 12, "index_plafond": 200, "lecons": 2, "lecons_plafond": 30, "a_revoir": 0, "usage": 0 },
+ "flux": [],
+ "alertes": []
+}

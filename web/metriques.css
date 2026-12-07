@@ -1,0 +1,6 @@
+/* Bandeau de métriques (B8). Jetons seulement ; aucune animation. */
+#metriques { grid-column: 1 / -1; box-sizing: border-box; width: calc(100% - 2 * var(--esp-5)); max-width: 1200px; margin: var(--esp-3) auto 0; padding: var(--esp-2) var(--esp-4); background: var(--panneau); border: 1px solid var(--bordure); border-radius: var(--rayon-panneau); }
+#metriques h2 { margin: 0; font-size: var(--t-menu); color: var(--texte-3); }
+#metriques dl { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-5); margin: var(--esp-1) 0; }
+#metriques dt { font-size: var(--t-petit); color: var(--texte-3); }
+#metriques dd { margin: 0; text-align: left; font-family: var(--police-mono); overflow-wrap: anywhere; }
