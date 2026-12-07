@@ -1,6 +1,6 @@
 # Proposition : vérifications de la porte (.scratch/scratch.config.json, protégé)
 
-Aujourd'hui les quatre vérifications valent `{{...}}` : la porte rend FAIL sur tout lot.
+Appliquée sur main le 07/12 (7d954bb, 3f23c20). Avant : les quatre vérifications valaient `{{...}}`.
 
 - `evaluator.fast_checks[fast].command` et `harness.fast_check_command` : `node --test tests/*.test.mjs`
 - `evaluator.checks[unit_and_integration_tests].command` : `node --test tests/*.test.mjs`

@@ -16,5 +16,5 @@ Polices Inter et JetBrains Mono (Google Fonts) avec repli système. Tests : `nod
 
 ## Conséquences
 - Les modules purs (lecture, contrôle de forme, commandes) restent séparés du DOM pour être testés par Node.
-- Toute dépendance nouvelle est un ticket J.
+- Toute dépendance nouvelle relève de Moussa (CLAUDE.md du projet).
 - À préciser au lot B1 : « aucune requête hors même origine » (B6) contre les Google Fonts ; défaut proposé : repli système seul, sans appel externe.
