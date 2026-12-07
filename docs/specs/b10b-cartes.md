@@ -15,5 +15,8 @@ Dans la fenêtre Équipe, une carte par agent avec son état et son travail ; un
 ## Chemins prévus
 - web/equipe.mjs, web/zoom.mjs, web/app.mjs, web/style.css, web/theme/theme.css, fixtures/depot-equipe.json, tests/equipe.test.mjs, scripts/captures.ps1, docs/specs/b10b-cartes.md, .xamxam/**, .claude/HANDOFF-b10b-cartes.md
 
+## Tests modifiés
+- tests/equipe.test.mjs : test créé par ce lot ; il attendait la passation d'un lot ouvert dans `.xamxam/passations/`, où elle n'arrive qu'à la fusion (relecture de dc45838).
+
 ## Hors périmètre
 - Écriture de `equipe[]` par la trousse (hors dépôt) ; « Envoyer au contexte » (B8) ; exécution d'une pause ; fenêtres Porte et Xamxam.

@@ -6,7 +6,9 @@ import { preparer, lu } from './interaction.mjs';
 const IDS = ['developpeur', 'testeur', 'controleur', 'base-donnees', 'redacteur', 'conformite', 'designer'];
 const ETATS = ['actif', 'en attente', 'repos', 'absent'];
 const objets = v => Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : [];
-const texte = v => Array.isArray(v) ? v.map(lu).join(', ') : lu(v);
+const texte = v => Array.isArray(v) ? v.map(lu).join(', ') || 'n/d' : lu(v);
+// Lot ouvert : sa passation est dans son worktree ; à la fusion elle passe dans Xamxam.
+const passation = b => b.statut_lot === 'merged' ? `.xamxam/passations/HANDOFF-${b.lot}.md` : `.scratch/worktrees/${b.lot}/.claude/HANDOFF-${b.lot}.md`;
 
 export function equipe(etat) {
   const branches = objets(etat?.branches);
@@ -29,7 +31,7 @@ export function equipe(etat) {
         { libelle: 'Pause', motif: 'hors liste fermée : sans exécution' },
         ...siens.map(b => ({
           libelle: `Voir son HANDOFF : ${lu(b.lot)}`,
-          resultat: preparer({ action: 'preuve', args: { chemin: `.xamxam/passations/HANDOFF-${b.lot}.md` }, ou: `dans le dépôt ${lu(etat.projet?.nom)}` }),
+          resultat: preparer({ action: 'preuve', args: { chemin: passation(b) }, ou: `dans le dépôt ${lu(etat.projet?.nom)}` }),
         })),
         ...(siens.length ? [] : [{ libelle: 'Voir son HANDOFF', motif: 'aucun lot relevé' }]),
         { libelle: 'Envoyer au contexte', motif: 'pas encore disponible (B8)' },

@@ -36,7 +36,10 @@ test('gestes : HANDOFF par la liste fermée ; pause et contexte sans exécution'
   const [dev, , libre] = equipe(etat);
   const geste = (a, debut) => a.gestes.find(g => g.libelle.startsWith(debut));
   assert.equal(geste(dev, 'Voir son HANDOFF').resultat.ligne,
-    "Get-ChildItem -LiteralPath '.xamxam/passations/HANDOFF-gamma-lot-1.md' -File | Get-Content");
+    "Get-ChildItem -LiteralPath '.scratch/worktrees/gamma-lot-1/.claude/HANDOFF-gamma-lot-1.md' -File | Get-Content");
+  const fusionne = equipe({ projet: { nom: 'p' }, branches: [{ lot: 'l-1', statut_lot: 'merged', agent: 'developpeur' }] });
+  assert.match(geste(fusionne[0], 'Voir son HANDOFF').resultat.ligne, /'\.xamxam\/passations\/HANDOFF-l-1\.md'/);
+  assert.equal(champ(equipe({ equipe: [{ id: 'developpeur', skills: [] }] })[0], 'skills'), 'n/d');
   assert.equal(geste(libre, 'Voir son HANDOFF').motif, 'aucun lot relevé');
   for (const nom of ['Pause', 'Envoyer au contexte']) assert.ok(geste(dev, nom).motif && !geste(dev, nom).resultat);
   const piege = equipe({ projet: { nom: 'p' }, branches: [{ lot: "x'; rm", agent: 'developpeur' }] });

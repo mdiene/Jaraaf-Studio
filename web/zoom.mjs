@@ -45,7 +45,8 @@ export function installer(doc) {
       return el('div', '', b, el('p', motif));
     }
     if (resultat.erreur) return el('div', '', el('p', `${libelle} : refusé, ${resultat.erreur}`));
-    const copier = b => doc.defaultView.navigator.clipboard.writeText(resultat.ligne)
+    // Dans la promesse : presse-papiers absent (HTTP hors localhost) donne aussi « Copie refusée ».
+    const copier = b => new Promise(ok => ok(doc.defaultView.navigator.clipboard.writeText(resultat.ligne)))
       .then(() => { b.textContent = 'Copié'; }, () => { b.textContent = 'Copie refusée : sélectionner la ligne'; });
     return el('div', '', el('p', libelle), el('code', resultat.ligne), el('p', resultat.ou), bouton('Copier', copier));
   }
