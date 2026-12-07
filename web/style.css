@@ -48,8 +48,8 @@ body.inspecte { padding-right: 324px; padding-bottom: 260px; }
 #menu[hidden], #inspecteur[hidden], #console[hidden] { display: none; }
 #menu { position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 4px; width: 300px; max-height: 320px; }
 #inspecteur { position: fixed; top: 12px; right: 12px; bottom: 12px; width: 280px; }
+#console { position: fixed; z-index: 3; left: 12px; bottom: 12px; width: min(560px, calc(100% - 340px)); max-height: 230px; }
 @layer socle {
-#console { position: fixed; z-index: 3; left: 12px; bottom: 12px; width: min(560px, calc(100% - 340px)); max-height: 230px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; }
 #console code { display: block; color: #5fd4e6; user-select: all; }
 #console .ou { color: #a0a4ab; }
 #console .refus { color: #ff5c75; }
