@@ -2,6 +2,8 @@
 import { ETATS, ETATS_PAQUET, FILTRES, grouper, filtrer, aTraiter } from './plan.mjs';
 import { MODES, colonnes, carte } from './plan-modes.mjs';
 import { installerPanneau, cleDe } from './plan-panneau.mjs';
+import { sessions } from './sessions.mjs';
+import { duPaquet, marque, donnees, colonne } from './plan-sessions.mjs';
 
 // La section est posée après `ancre` ; la fonction rendue la redessine quand le plan change.
 export function installerPlan(doc, ancre, chargerTable) {
@@ -24,6 +26,8 @@ export function installerPlan(doc, ancre, chargerTable) {
   const titres = new Map(); // paquet -> bouton de son titre, refait à chaque dessin
   const panneau = installerPanneau(doc, el, cle => titres.get(cle)?.focus?.(), chargerTable);
   const corps = el('div');
+  const droite = avec(el('aside', '', 'colonne-sessions'), { 'aria-label': 'Sessions et décisions' });
+  let lues = sessions(null), vueDroite = '';
 
   // Clic n'importe où sur la ligne, la carte ou la tuile ; au clavier, le titre est un bouton.
   const ouvrable = (p, classe, ...reste) => {
@@ -31,6 +35,11 @@ export function installerPlan(doc, ancre, chargerTable) {
     titres.set(cleDe(p), titre);
     const li = el('li', '', p.urgent ? `${classe} urgent` : classe, ...reste.length > 1 ? [reste[0](titre), ...reste.slice(1)] : [reste[0](titre)]);
     li.onclick = () => panneau.ouvrir(p);
+    const m = marque(duPaquet(lues.sessions, p));
+    if (m) {
+      li.setAttribute('data-session', m.cle);
+      li.append(el('small', `session : ${m.etat}`, 'pastille'));
+    }
     return li;
   };
 
@@ -105,13 +114,21 @@ export function installerPlan(doc, ancre, chargerTable) {
       return vue.replaceChildren();
     }
     const m = grouper(etat);
-    const cle = JSON.stringify(m);
+    lues = sessions(etat);
+    const cle = JSON.stringify([m, lues]);
     // Les preuves et les tickets ne sont pas dans le modèle : le panneau compare lui-même.
     panneau.rafraichir(etat, m);
+    // La colonne lit aussi les tickets et le conseil : elle compare ses propres données.
+    const d = donnees(etat, lues, m.paquets);
+    const cleDroite = JSON.stringify(d);
+    if (cleDroite !== vueDroite || vu === null) {
+      vueDroite = cleDroite;
+      droite.replaceChildren(...colonne(el, d, panneau.ouvrir));
+    }
     if (cle === vu) return; // rien n'a changé : le focus, le défilement et la pulsation restent
     const focalise = [...vue.querySelectorAll?.('.filtres button') ?? []].indexOf(doc.activeElement);
     // Posés une fois : redessiner `corps` ne détache jamais le panneau, qui garde focus et défilement.
-    if (vu === null) vue.replaceChildren(corps, panneau.noeud);
+    if (vu === null) vue.replaceChildren(corps, panneau.noeud, droite);
     vu = cle;
     modele = m;
     dessiner()[focalise]?.focus({ preventScroll: true });

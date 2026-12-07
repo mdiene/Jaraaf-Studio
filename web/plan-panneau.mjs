@@ -2,6 +2,8 @@
 import { ETATS } from './plan.mjs';
 import { liste, texte } from './lots.mjs';
 import { ligne } from './actions/plan.mjs';
+import { sessions } from './sessions.mjs';
+import { section as session, duPaquet } from './plan-sessions.mjs';
 
 // Même règle que web/arbitrages.mjs : un texte de ticket ne se lit pas réordonné.
 const net = v => texte(v).replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ');
@@ -114,7 +116,8 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
     const p = modele?.paquets.find(q => cleDe(q) === cle);
     if (!p) return cacher();
     const d = detail(etat, p);
-    const signature = JSON.stringify([d, p.enAvant, modele.releve, etat.trousse?.kit, etat.projet?.nom]);
+    const lues = sessions(etat);
+    const signature = JSON.stringify([d, p.enAvant, modele.releve, etat.trousse?.kit, etat.projet?.nom, lues.releve, duPaquet(lues.sessions, p)]);
     if (signature === vu) return; // la saisie et la ligne préparée survivent à la relecture
     vu = signature;
     const actif = doc.activeElement; // refaire le contenu détruit l'élément focalisé : on rend le focus
@@ -127,6 +130,7 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
     champ.oninput = () => { saisie = champ.value; sortie.replaceChildren(); };
     place.replaceChildren(
       el('p', d.resume),
+      ...session(el, lues, p),
       ...section('Lots', d.lots),
       ...section('Blocage', d.blocages),
       ...section('Preuves', d.preuves),

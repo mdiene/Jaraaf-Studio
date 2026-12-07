@@ -14,7 +14,7 @@ const ETATS = {
 const HANDOFFS = { a_jour: 'à jour', a_relire: 'à relire', perime: 'périmé', absent: 'absent' };
 
 // Ni caractère de contrôle ni caractère de direction : le texte ne se lit pas réordonné.
-const net = v => typeof v === 'string' ? v.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ').trim() : '';
+export const net = v => typeof v === 'string' ? v.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ').trim() : '';
 
 const lignes = v => (Array.isArray(v) ? v : [v])
   .flatMap(x => typeof x === 'string' ? x.split(/[\r\n\u2028\u2029]+/) : [])

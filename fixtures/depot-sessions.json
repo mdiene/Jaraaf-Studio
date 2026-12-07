@@ -22,7 +22,33 @@
   },
   "acteurs": [],
   "branches": [],
-  "tickets": [],
+  "tickets": [
+    {
+      "id": "T-20261207-0900-projet-delta",
+      "classe": "C",
+      "pour": "moussa",
+      "lot": "delta-decision",
+      "question": "Quelle option retenir ?",
+      "options": [{ "code": "A", "texte": "oui" }, { "code": "B", "texte": "non" }],
+      "defaut": "B",
+      "valeur_a_donner": false,
+      "depuis": "2026-12-07T09:00:00Z"
+    }
+  ],
+  "plan": {
+    "paquets": [
+      { "id": "I-0001", "titre": "Paquet actif", "lots": [{ "nom": "delta-active", "etat": "en_cours" }] },
+      { "id": "I-0002", "titre": "Paquet à trancher", "lots": [{ "nom": "delta-decision", "etat": "bloque" }] },
+      { "id": "I-0003", "titre": "Paquet en pause", "lots": [{ "nom": "delta-pause", "etat": "en_cours" }] },
+      { "id": "I-0004", "titre": "Paquet orphelin", "lots": [{ "nom": "delta-sans-handoff", "etat": "en_cours" }] },
+      { "id": "I-0005", "titre": "Paquet fermé", "lots": [{ "nom": "delta-fermee", "etat": "fait" }] }
+    ]
+  },
+  "conseil": {
+    "reste": ["finir la relecture"],
+    "ordre": ["trancher puis fusionner"],
+    "a_verifier": ["la session sans état"]
+  },
   "flux": [],
   "alertes": [],
   "xamxam": {
