@@ -1,7 +1,13 @@
 import { lire, urlSource } from './etat.mjs';
 import { rendre } from './vue.mjs';
 import { animateur, poser } from './paquets.mjs';
+import { brancher } from './interaction.mjs';
 
+const interaction = brancher(document, {
+  menu: document.getElementById('menu'),
+  inspecteur: document.getElementById('inspecteur'),
+  console: document.getElementById('console'),
+});
 const url = urlSource(location.search);
 const racine = document.getElementById('racine');
 let lecture = { etat: null, erreur: null };
@@ -11,6 +17,7 @@ const reduit = matchMedia('(prefers-reduced-motion: reduce)');
 let tick = null; // null : pas de graphe affiché
 const boucle = animateur(cb => requestAnimationFrame(cb), id => cancelAnimationFrame(id), t => tick?.(t));
 function animer() {
+  document.body.classList.toggle('sans-mouvement', !reglage.checked);
   reglage.disabled = reduit.matches;
   reglage.parentElement.title = reduit.matches ? 'Coupé par le réglage du système (mouvement réduit)' : '';
   const bouge = tick !== null && reglage.checked && !reduit.matches;
@@ -24,12 +31,15 @@ reduit.addEventListener('change', animer);
 async function tour() {
   try {
     lecture = await lire(lecture, url);
+    interaction.avantRendu();
     rendre(document, racine, lecture);
     const graphe = racine.querySelector('svg.graphe');
     tick = graphe ? poser(document, graphe, lecture.etat.flux) : null;
+    interaction.rafraichir(lecture.etat, graphe);
     animer();
   } catch (e) {
     racine.textContent = `Affichage en échec : ${e.message}`;
+    interaction.rafraichir(null, null);
     tick = null;
     animer();
   } finally {

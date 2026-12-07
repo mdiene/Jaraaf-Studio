@@ -48,7 +48,7 @@ export function poser(doc, graphe, flux) {
     trace.style.stroke = p.couleur;
 
     const n = NOEUDS.find(n => n.id === p.vers);
-    const onde = svg('rect', { class: 'onde', x: n.x - n.l / 2 - 3, y: n.y - n.h / 2 - 3, width: n.l + 6, height: n.h + 6, rx: 31, fill: 'none', stroke: p.couleur, 'stroke-width': 2, opacity: 0 });
+    const onde = svg('rect', { class: 'onde', x: n.x - n.l / 2 - 3, y: n.y - n.h / 2 - 3, width: n.l + 6, height: n.h + 6, rx: 31, fill: 'none', stroke: p.couleur, 'stroke-width': 2, opacity: 0, 'data-flux': p.cle });
     ondes.push({ onde, c });
     couche.append(onde);
 
@@ -62,9 +62,9 @@ export function poser(doc, graphe, flux) {
       const rang = badges[p.cle] = (badges[p.cle] ?? -1) + 1;
       const milieu = point(.5), y = milieu.y - 14 - rang * 18;
       const l = p.etiquette.length * 6 + 14;
-      const texte = svg('text', { class: 'badge', x: milieu.x, y: y + 4 });
+      const texte = svg('text', { class: 'badge', x: milieu.x, y: y + 4, 'data-flux': p.cle });
       texte.textContent = p.etiquette;
-      couche.append(svg('rect', { x: milieu.x - l / 2, y: y - 8, width: l, height: 16, rx: 8, fill: p.couleur }), texte);
+      couche.append(svg('rect', { x: milieu.x - l / 2, y: y - 8, width: l, height: 16, rx: 8, fill: p.couleur, 'data-flux': p.cle }), texte);
     }
   }
   graphe.append(couche);
