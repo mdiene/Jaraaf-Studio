@@ -1,0 +1,88 @@
+{
+  "schema": "etat-circuit/1",
+  "genere": "2026-12-07T18:00:00Z",
+  "portee": "depot",
+  "trousse": {
+    "kit": "0.23",
+    "methode": "3.1"
+  },
+  "projet": {
+    "nom": "projet-delta",
+    "registre_compile": "2026-12-07T17:59:00Z",
+    "perime": false,
+    "kpi": {
+      "branches_ouvertes": 0,
+      "decisions_c": 0,
+      "tickets_s": 0,
+      "tickets_j": 0,
+      "a_faire": 5,
+      "a_faire_en_cours": 4,
+      "lots_fusionnes": 1
+    }
+  },
+  "acteurs": [],
+  "branches": [],
+  "tickets": [],
+  "flux": [],
+  "alertes": [],
+  "xamxam": {
+    "index_lignes": 13,
+    "index_plafond": 60,
+    "lecons": 0,
+    "lecons_plafond": 30,
+    "a_revoir": 0,
+    "derniere_passe": "2026-12-07T12:24:32",
+    "usage": []
+  },
+  "sessions": [
+    {
+      "lot": "delta-active",
+      "paquet": "I-0001",
+      "etat": "active",
+      "handoff": "a_jour",
+      "resume": [
+        "Fait : calcul écrit",
+        "Reste : <b>relecture</b>",
+        "Prochaine action : passer la porte"
+      ],
+      "fermable": false,
+      "raison": "travail non fusionné"
+    },
+    {
+      "lot": "delta-decision",
+      "paquet": "I-0002",
+      "etat": "attente_decision",
+      "handoff": "a_jour",
+      "resume": "Fait : spécification\nProchaine action : attendre la réponse",
+      "fermable": false,
+      "raison": "décision attendue"
+    },
+    {
+      "lot": "delta-pause",
+      "paquet": "I-0003",
+      "etat": "pause",
+      "handoff": "perime",
+      "resume": "Fait : essai\nProchaine action : reprendre",
+      "fermable": false,
+      "raison": "HANDOFF périmé"
+    },
+    {
+      "lot": "delta-sans-handoff",
+      "paquet": "I-0004",
+      "etat": "inconnue",
+      "handoff": "absent",
+      "resume": "",
+      "fermable": false,
+      "raison": "HANDOFF absent"
+    },
+    {
+      "lot": "delta-fermee",
+      "paquet": "I-0005",
+      "etat": "fermee",
+      "handoff": "a_jour",
+      "resume": "Fait : lot fusionné",
+      "fermable": true,
+      "raison": ""
+    }
+  ]
+}
