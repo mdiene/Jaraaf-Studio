@@ -1,5 +1,6 @@
 // Rendu : tout texte lu passe par textContent, jamais par du balisage.
 import { SANS_ETAT, age, perimes, projets } from './etat.mjs';
+import { dessiner } from './graphe.mjs';
 
 const KPI = { branches_ouvertes: 'lots ouverts', decisions_c: 'décisions C', tickets_j: 'tickets J',
   tickets_s: 'tickets S', a_faire: 'à faire', lots_fusionnes: 'lots fusionnés' };
@@ -23,6 +24,8 @@ export function rendre(doc, racine, { etat, erreur }, maintenant = Date.now()) {
     el('p', `Données : il y a ${age(etat.genere, maintenant)} (${etat.genere}) · portée ${etat.portee}`, 'age'),
     vieux.length ? el('p', `État périmé : ${vieux.join(', ')}`, 'bandeau rouge') : null,
     echec,
+    // Portée dépôt seulement : l'amont n'a pas d'acteurs. Le faux DOM des tests B1 n'a pas de SVG.
+    etat.portee === 'depot' && doc.createElementNS ? dessiner(doc, etat.acteurs) : null,
     ...cartes,
     el('ul', '', '', ...(etat.alertes ?? []).map(a =>
       el('li', String(a.texte), a.niveau === 'rouge' ? 'alerte rouge' : 'alerte ambre'))),
