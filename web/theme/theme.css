@@ -72,6 +72,7 @@ rect[fill="#0f9f6e"] + .badge, rect[fill="#e08a00"] + .badge, rect[fill="#8a8d93
 
 .noeud:focus-visible { outline: none; }
 .noeud:focus-visible .pilule, .noeud[aria-pressed="true"] .pilule { stroke: var(--texte); stroke-width: 2.5; }
+.noeud:focus-visible .pilule { stroke-width: 4; } /* reste visible sur un nœud déjà choisi */
 
 /* Contrôles */
 button, input, summary { font: inherit; font-size: var(--t-menu); }
