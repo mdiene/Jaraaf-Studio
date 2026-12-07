@@ -69,6 +69,7 @@ button { cursor: pointer; text-align: left; }
 /* Zoom (B10) : la vue masquée est invisible ; le mouvement est coupé par les deux règles du bas. */
 @media (min-width: 780px) { body:not(.inspecte) #racine { overflow: clip; } } /* le graphe agrandi n'ajoute pas de défilement */
 #zoom { position: absolute; z-index: 1; box-sizing: border-box; visibility: hidden; opacity: 0; transform: scale(.32); transition: transform var(--d-zoom) var(--courbe-impulsion), opacity var(--d-fondu), visibility 0s var(--d-zoom); }
+#zoom:not(.ouvert) { pointer-events: none; } /* en train de se fermer : le graphe reçoit déjà les clics */
 #zoom.ouvert { visibility: visible; opacity: 1; transform: none; transition: transform var(--d-zoom) var(--courbe-impulsion), opacity var(--d-fondu); }
 .graphe.anime { transition: transform var(--d-fondu) var(--courbe-impulsion), opacity var(--d-fondu); }
 .graphe.zoome { transform: scale(2.6); opacity: 0; visibility: hidden; }
