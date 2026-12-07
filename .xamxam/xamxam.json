@@ -1,5 +1,5 @@
 {
-  "version": "0.20",
+  "version": "0.23",
   "compteurs": {
     "sujets": 0,
     "lecons_actives": 0,
@@ -7,7 +7,7 @@
     "lots": 0,
     "passations": 0
   },
-  "derniere_passe": "2026-12-06T19:50:45",
+  "derniere_passe": "2026-12-07T15:02:26",
   "a_revoir": 0,
   "alertes": []
 }

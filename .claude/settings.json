@@ -64,7 +64,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PROJECT_DIR}/.scratch/hooks/guard-protected.ps1\"",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.scratch/hooks/garde.mjs\"",
             "onFailure": "block"
           }
         ]
