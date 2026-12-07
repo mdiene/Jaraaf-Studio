@@ -13,7 +13,7 @@ Ticket lié : `tickets[].lot` égal au nom du lot, ou `id` cité par une étape 
 - [ ] Texte par `textContent` ; aucune requête ni lien ajouté (preuves non cliquables) ; la page n'écrit rien.
 
 ## Chemins prévus
-- web/tiroir.mjs, web/lots.mjs, web/lots.css, scripts/captures.ps1, tests/tiroir.test.mjs, docs/specs/b6-tiroir.md, .xamxam/sujets/lots.md, .claude/HANDOFF-b6-tiroir.md
+- web/tiroir.mjs, web/lots.mjs, web/lots.css, scripts/captures.ps1, tests/tiroir.test.mjs, tests/tiroir-relecture.test.mjs, docs/specs/b6-tiroir.md, .xamxam/sujets/lots.md, .claude/HANDOFF-b6-tiroir.md
 
 ## Hors périmètre
 - HANDOFF et fichiers modifiés (`GET /lot`, côté Sàmm) ; fichiers des lots b4b-arbitrages et b7-projets.

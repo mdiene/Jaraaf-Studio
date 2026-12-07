@@ -83,6 +83,7 @@ export function installerTiroir(el, ancre, retour) {
       titre.textContent = nom;
       tiroir.setAttribute('aria-label', `Lot ${nom}`);
       tiroir.hidden = false;
+      tiroir.scrollTop = 0; // lot suivant : titre et Fermer en vue
       peindre(true);
       x.focus?.({ preventScroll: true });
     },
