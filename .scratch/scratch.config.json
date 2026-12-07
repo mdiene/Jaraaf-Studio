@@ -69,7 +69,7 @@
     "protected_paths_file": ".scratch/protected-paths.txt",
     "checkpoint_before_lot": true,
     "stop_hook_enabled": false,
-    "fast_check_command": "{{FAST_CHECK_COMMAND}}",
+    "fast_check_command": "node --test tests/*.test.mjs",
     "gate_token": "hmac-sha256",
     "gate_key_location": "local_app_data"
   },
@@ -133,33 +133,21 @@
     "fast_checks": [
       {
         "id": "fast",
-        "command": "{{FAST_CHECK_COMMAND}}",
+        "command": "node --test tests/*.test.mjs",
         "timeout_seconds": 120
       }
     ],
     "checks": [
       {
         "id": "unit_and_integration_tests",
-        "command": "{{TEST_COMMAND}}",
+        "command": "node --test tests/*.test.mjs",
         "required": true,
         "tests": true,
         "timeout_seconds": 600
       },
       {
-        "id": "linter_and_typecheck",
-        "command": "{{LINT_COMMAND}}",
-        "required": true,
-        "timeout_seconds": 300
-      },
-      {
-        "id": "domain_verification",
-        "command": "{{DOMAIN_VERIFY_COMMAND}}",
-        "required": true,
-        "timeout_seconds": 600
-      },
-      {
         "id": "secret_scan",
-        "command": "{{SECRET_SCAN_COMMAND}}",
+        "command": "pwsh -NoProfile -Command \"git grep -qIE 'sk-[A-Za-z0-9]{20}|eyJ[A-Za-z0-9_-]{30}|BEGIN [A-Z ]*PRIVATE KEY' -- . ':!.scratch'; if ($LASTEXITCODE -eq 1) { exit 0 } else { exit 1 }\"",
         "required": true,
         "timeout_seconds": 120
       }
