@@ -6,6 +6,7 @@ import { basculer, lies, fiche, preparer, lu, phrase, surArete } from './interac
 export function brancher(doc, { menu: boite, inspecteur, console: terminal }) {
   let etat = null, graphe = null, sel = null, sortie = null, aFocaliser = null;
   let vuMenu = '', vuFiche = '', vuSortie = '';
+  const brouillons = new Map(); // saisie par ticket inchangé : elle survit à un menu refait
 
   const el = (tag, texte = '', classe = '', ...enfants) => {
     const n = doc.createElement(tag);
@@ -41,9 +42,12 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }) {
 
   function formulaire(e) {
     const { ticket } = e.args;
-    const saisie = {};
+    const signature = JSON.stringify(ticket);
+    const saisie = brouillons.get(signature) ?? {};
+    brouillons.set(signature, saisie);
     const champ = (cle, libelle) => {
       const i = el('input');
+      i.value = saisie[cle] ?? '';
       i.addEventListener('input', () => { saisie[cle] = i.value; });
       return el('label', libelle, '', i);
     };
@@ -55,11 +59,15 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }) {
       void b.offsetWidth; // relance l'animation
       b.classList.add('flash');
     }, 'choix'));
-    return el('details', '', '', el('summary', e.libelle), el('div', '', 'formulaire',
+    choix.forEach((o, i) => boutons[i].setAttribute('aria-pressed', String(saisie.choix !== undefined && saisie.choix === o?.code)));
+    const tiroir = el('details', '', '', el('summary', e.libelle), el('div', '', 'formulaire',
       el('p', lu(ticket.question)), ...boutons,
       ...(ticket.valeur_a_donner ? [champ('valeur', 'Valeur à donner ')] : []),
       ...(['R', 'S', 'J'].includes(ticket.classe) ? [] : [champ('oui', 'Ticket C : taper OUI ')]),
       bouton('Préparer la ligne', () => poserSortie(preparer(e, saisie)))));
+    tiroir.open = !!saisie.ouvert;
+    tiroir.addEventListener('toggle', () => { saisie.ouvert = tiroir.open; });
+    return tiroir;
   }
 
   function peindreMenu(entrees) {
@@ -77,9 +85,9 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }) {
 
   function placerMenu() {
     const ancre = graphe.querySelector(sel.flux ? `[data-touche="${sel.flux}"]` : `.noeud[data-id="${sel.noeud}"]`);
-    if (!ancre) return;
     const r = ancre.getBoundingClientRect(), vue = doc.defaultView;
-    boite.style.left = `${Math.max(8, r.left + vue.scrollX)}px`;
+    const bord = doc.body.clientWidth - parseFloat(vue.getComputedStyle(doc.body).paddingRight);
+    boite.style.left = `${Math.max(8, Math.min(r.left + vue.scrollX, bord - boite.offsetWidth))}px`;
     boite.style.top = `${r.bottom + vue.scrollY + 6}px`;
   }
 
@@ -119,10 +127,7 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }) {
     placerMenu();
   }
 
-  function choisir(nouvelle) {
-    sel = nouvelle && basculer(sel, nouvelle);
-    peindre();
-  }
+  function choisir(nouvelle) { brouillons.clear(); sel = nouvelle && basculer(sel, nouvelle); peindre(); }
 
   // Nœud, flux (tracé, badge ou paquet) ou fond (null).
   function cible(depuis) {
@@ -133,10 +138,7 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }) {
     return cle && surArete(etat, cle).length ? { flux: cle } : null;
   }
 
-  const surligner = (e, actif) => {
-    const cle = cible(e.target)?.flux;
-    if (cle) graphe.querySelector(`.arete[data-arete="${cle}"]`).classList.toggle('survol', actif);
-  };
+  const surligner = (e, actif) => graphe.querySelector(`.arete[data-arete="${cible(e.target)?.flux}"]`)?.classList.toggle('survol', actif);
 
   // Le SVG est neuf à chaque relecture : zones cliquables, clavier et écouteurs sont reposés.
   function decorer() {
@@ -150,9 +152,8 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }) {
       const detail = surArete(etat, cle).map(phrase).join(' ; ');
       const zone = doc.createElementNS('http://www.w3.org/2000/svg', 'path');
       const d = graphe.querySelector(`.arete[data-arete="${cle}"]`).getAttribute('d');
-      for (const [k, v] of Object.entries({ class: 'touche', d, 'data-touche': cle, tabindex: '0', role: 'button', 'aria-label': detail })) {
-        zone.setAttribute(k, v);
-      }
+      const attributs = { class: 'touche', d, 'data-touche': cle, tabindex: '0', role: 'button', 'aria-label': detail };
+      for (const [k, v] of Object.entries(attributs)) zone.setAttribute(k, v);
       const titre = doc.createElementNS('http://www.w3.org/2000/svg', 'title');
       titre.textContent = detail;
       zone.append(titre);
@@ -184,7 +185,7 @@ export function brancher(doc, { menu: boite, inspecteur, console: terminal }) {
       graphe = nouveauGraphe;
       if (graphe) decorer();
       peindre();
-      if (graphe && aFocaliser) graphe.querySelector(aFocaliser)?.focus();
+      if (graphe && aFocaliser) graphe.querySelector(aFocaliser)?.focus({ preventScroll: true });
     },
   };
 }
