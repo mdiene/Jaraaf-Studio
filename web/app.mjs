@@ -6,6 +6,7 @@ import { installer } from './zoom.mjs';
 import { installerLots } from './lots.mjs';
 import { installerProjets } from './projets.mjs';
 import { installerPlan } from './plan-vue.mjs';
+import { installerAssistant } from './assistant.mjs';
 
 const zoom = installer(document);
 const interaction = brancher(document, {
@@ -21,6 +22,7 @@ const plan = installerPlan(document, racine);
 let lecture = { etat: null, erreur: null };
 
 const reglage = document.getElementById('mouvement');
+installerAssistant(document, reglage.parentElement);
 const reduit = matchMedia('(prefers-reduced-motion: reduce)');
 let tick = null; // null : pas de graphe affiché
 const boucle = animateur(cb => requestAnimationFrame(cb), id => cancelAnimationFrame(id), t => tick?.(t));

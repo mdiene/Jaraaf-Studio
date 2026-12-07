@@ -1,0 +1,16 @@
+/* Assistant « Nouveau projet » (B11b). Jetons seulement ; aucune animation. */
+.ouvrir-assistant { justify-self: start; cursor: pointer; }
+#assistant { box-sizing: border-box; width: min(720px, calc(100% - 2 * var(--esp-3))); max-height: 90vh; padding: var(--esp-5); overflow: auto; color: var(--texte); background: var(--panneau); border: 1px solid var(--bordure-forte); border-radius: 12px; }
+#assistant::backdrop { background: rgb(0 0 0 / .6); }
+#assistant h2 { margin: 0 0 var(--esp-3); font-size: var(--t-titre); }
+#assistant .champ { display: grid; gap: var(--esp-1); margin-bottom: var(--esp-2); }
+#assistant input, #assistant select { box-sizing: border-box; width: 100%; min-height: 36px; padding: 0 var(--esp-2); font: inherit; color: var(--texte); background: var(--controle); border: 1px solid var(--bordure-forte); border-radius: 6px; }
+#assistant [aria-invalid="true"] { border-color: var(--blocage); }
+#assistant .erreur { margin: 0; color: var(--blocage-texte); }
+#assistant .erreur:empty { display: none; }
+#assistant .niveau { display: inline-block; margin: 0 0 var(--esp-3); padding: var(--esp-1) var(--esp-2); color: var(--attente-texte); background: var(--attente-fond); border: 1px solid var(--attente-bordure); border-radius: var(--rayon-pilule); }
+#assistant .ou { margin: 0 0 var(--esp-1); color: var(--texte-3); }
+#assistant pre { margin: 0; padding: var(--esp-2); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--commande); background: var(--fond); border: 1px solid var(--bordure); border-radius: 6px; }
+#assistant .actions { display: flex; align-items: center; gap: var(--esp-2); margin: var(--esp-1) 0 var(--esp-3); }
+#assistant .pied { display: flex; justify-content: flex-end; gap: var(--esp-2); margin-top: var(--esp-3); }
+#assistant button { cursor: pointer; }
