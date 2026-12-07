@@ -10,7 +10,10 @@ const projet = p => objet(p) && typeof p.nom === 'string' && typeof p.perime ===
 export function controler(e) {
   if (!objet(e) || e.schema !== 'etat-circuit/1') return 'schema différent de etat-circuit/1';
   if (typeof e.genere !== 'string' || !objet(e.trousse)) return 'clé absente : genere ou trousse';
-  if (e.portee === 'amont') return Array.isArray(e.projets) && e.projets.every(projet) ? null : 'projets invalides';
+  if (e.portee === 'amont') {
+    if (e.alertes !== undefined && !liste(e.alertes)) return 'liste invalide : alertes';
+    return Array.isArray(e.projets) && e.projets.every(projet) ? null : 'projets invalides';
+  }
   if (e.portee !== 'depot') return 'portee inconnue';
   if (!projet(e.projet) || !objet(e.xamxam)) return 'clé absente : projet ou xamxam';
   const k = LISTES.find(k => !liste(e[k]));

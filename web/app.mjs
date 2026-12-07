@@ -7,8 +7,13 @@ let lecture = { etat: null, erreur: null };
 
 // Chaînage plutôt que setInterval : jamais deux lectures en même temps.
 async function tour() {
-  lecture = await lire(lecture, url);
-  rendre(document, racine, lecture);
-  setTimeout(tour, 5000);
+  try {
+    lecture = await lire(lecture, url);
+    rendre(document, racine, lecture);
+  } catch (e) {
+    racine.textContent = `Affichage en échec : ${e.message}`;
+  } finally {
+    setTimeout(tour, 5000);
+  }
 }
 tour();

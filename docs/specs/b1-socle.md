@@ -7,7 +7,7 @@
 Charger `etat-circuit.json` (dépôt et amont), le contrôler, l'afficher avec son âge, sans rien écrire.
 
 ## Critères d'acceptation (binaires, `node --test tests/*.test.mjs`)
-- [ ] Les fixtures passent le contrôle de forme et valident contre le schéma de la trousse ; autre `schema` ou clé attendue absente : refusé.
+- [ ] Les fixtures passent le contrôle de forme et valident contre le schéma de la trousse (test de S0, `tests/fixtures.test.mjs`) ; autre `schema` ou clé attendue absente : refusé.
 - [ ] Âge des données toujours calculé et affiché ; `perime` (dépôt ou un projet de l'amont) donne le bandeau rouge.
 - [ ] Lecture ou contrôle en échec : dernier état gardé ; sans état : « Aucun état : lance jaraaf.ps1 passe ».
 - [ ] Un `<script>` dans un texte lu est rendu comme texte (aucun `innerHTML`).
