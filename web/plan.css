@@ -38,7 +38,7 @@
 #plan .case[data-etat="en_cours"] { animation: plan-pulse var(--d-pulsation) ease-in-out infinite; }
 #plan .pct { font: var(--t-petit) var(--police-mono); text-align: right; color: var(--texte-2); }
 @keyframes plan-pulse { 50% { opacity: .55; } }
-@media (prefers-reduced-motion: reduce) { #plan .case { animation: none; } }
+/* Mouvement réduit et case « Mouvement » : règle globale de style.css. */
 @media (max-width: 900px) {
   #plan { order: 1; }
   #plan .paquet { grid-template-columns: minmax(0, 1fr) 4em; }

@@ -25,7 +25,7 @@ function paquet(p, lots) {
     : lots.length && faits === lots.length ? 'fait'
     : lots.some(l => l.etat !== 'a_venir') ? 'en_cours' : 'a_venir';
   return {
-    id: texte(p.id), titre: texte(p.titre), package: chaine(p.package) || 'Général', priorite: chaine(p.priorite),
+    id: texte(p.id), titre: texte(p.titre), package: chaine(p.package) || 'Général', priorite: Number.isFinite(p.priorite) ? String(p.priorite) : chaine(p.priorite),
     enAvant: p.en_avant === true, lots, etat, pct: pourcent(faits, lots.length),
     urgent: etat !== 'fait' && (p.urgent === true || lots.some(l => l.urgent)),
   };
