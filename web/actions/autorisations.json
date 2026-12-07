@@ -1,11 +1,12 @@
 {
   "schema": "autorisations/1",
-  "note": "Table unique : qui a le droit d'exécuter chaque étape de « Nouveau projet ». Alignée sur le noyau de la trousse (jaraaf/noyau.json) et la liste fermée de Sàmm ; contrôlée par tests/autorisations.test.mjs. Aucun niveau n'a de bouton d'exécution tant que Sàmm n'exécute rien.",
+  "note": "Table unique : qui a le droit d'exécuter chaque étape de « Nouveau projet » et chaque action du plan (section plan ; depuis_kit : première trousse qui a la commande). Alignée sur le noyau de la trousse (jaraaf/noyau.json) et la liste fermée de Sàmm ; contrôlée par tests/autorisations.test.mjs. Aucun niveau n'a de bouton d'exécution tant que Sàmm n'exécute rien.",
   "niveaux": {
     "aucun": { "libelle": "Rien à exécuter" },
     "moussa": { "libelle": "Moussa seul, au terminal : copier seulement" },
     "samm": { "libelle": "Sàmm, liste fermée : copier tant que Sàmm n'exécute pas" },
-    "coller": { "libelle": "À coller" }
+    "coller": { "libelle": "À coller" },
+    "terminal": { "libelle": "Terminal PowerShell : copier" }
   },
   "etapes": {
     "identite": { "niveau": "aucun" },
@@ -15,5 +16,11 @@
     "bekneeg": { "niveau": "coller" },
     "cadrage": { "niveau": "coller" },
     "premier-push": { "niveau": "moussa" }
+  },
+  "plan": {
+    "prioriser": { "niveau": "samm", "depuis_kit": "0.24" },
+    "idee": { "niveau": "terminal" },
+    "remarque": { "niveau": "terminal" },
+    "chercher": { "niveau": "terminal" }
   }
 }

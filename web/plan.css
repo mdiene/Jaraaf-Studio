@@ -29,7 +29,6 @@
 #plan .paquet { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr) 4em; gap: var(--esp-3); align-items: center; padding: var(--esp-1) var(--esp-2); border-radius: var(--rayon-ligne); }
 #plan .paquet.urgent { background: var(--blocage-fond); }
 #plan .nom { display: grid; }
-#plan .nom strong { font-size: var(--t-menu); }
 #plan .nom small { font-size: var(--t-mini); color: var(--texte-3); }
 #plan .cases { display: flex; flex-wrap: wrap; gap: 6px; }
 #plan .case { box-sizing: border-box; width: 32px; height: 24px; border-radius: var(--rayon-ligne); }
@@ -38,6 +37,21 @@
 #plan .case[data-etat="en_cours"] { animation: plan-pulse var(--d-pulsation) ease-in-out infinite; }
 #plan .pct { font: var(--t-petit) var(--police-mono); text-align: right; color: var(--texte-2); }
 @keyframes plan-pulse { 50% { opacity: .55; } }
+
+/* Paquet ouvrable et son panneau (B12-2). */
+#plan .paquet, #plan .fiche, #plan .tuile { cursor: pointer; }
+#plan button.titre { all: unset; font-size: var(--t-menu); font-weight: 600; cursor: pointer; }
+#plan button.titre:focus-visible { outline: 2px solid var(--actif); outline-offset: 2px; }
+#plan-panneau { position: fixed; z-index: 4; top: 0; right: 0; bottom: 0; box-sizing: border-box; width: min(440px, 100%); overflow: auto; padding: var(--esp-3); background: var(--panneau); border-left: 1px solid var(--bordure-forte); overflow-wrap: anywhere; }
+#plan-panneau[hidden] { display: none; }
+#plan-panneau header { display: flex; justify-content: space-between; align-items: start; gap: var(--esp-2); }
+#plan-panneau h2 { margin: 0; font-size: var(--t-titre); }
+#plan-panneau h3 { margin: var(--esp-3) 0 var(--esp-1); color: var(--texte-3); }
+#plan-panneau ul { font-size: var(--t-petit); }
+#plan-panneau .actions { display: grid; gap: var(--esp-2); justify-items: start; }
+#plan-panneau code { display: block; margin-top: var(--esp-3); font: var(--t-petit) var(--police-mono); color: var(--commande); }
+#plan-panneau .ou { font-size: var(--t-mini); color: var(--texte-3); }
+#plan-panneau .refus { color: var(--blocage-texte); }
 
 /* Modes paquets et carte (b12b). */
 #plan .entre { animation: plan-entre var(--d-fondu) var(--courbe-impulsion); }
@@ -50,7 +64,6 @@
 #plan .colonne ul, #plan .zone ul { display: grid; gap: var(--esp-2); }
 #plan .fiche, #plan .tuile { display: grid; gap: var(--esp-1); padding: var(--esp-2) var(--esp-3); background: var(--carte); border: 1px solid var(--bordure-forte); border-radius: var(--rayon-bloc); }
 #plan .fiche.urgent, #plan .tuile.urgent { border-color: var(--blocage); }
-#plan .fiche strong, #plan .tuile strong { font-size: var(--t-menu); }
 #plan .fiche small, #plan .tuile small { font-size: var(--t-mini); color: var(--texte-3); }
 #plan progress { width: 100%; height: 6px; appearance: none; border: 0; background: var(--a-venir); border-radius: var(--rayon-pilule); overflow: hidden; }
 #plan progress::-webkit-progress-bar { background: var(--a-venir); }

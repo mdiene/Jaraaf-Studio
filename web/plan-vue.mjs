@@ -1,9 +1,10 @@
 // Plan du projet (B12) : bandeau, filtres, « À traiter en premier » et damier ; autres modes dans plan-modes.mjs. Texte lu par textContent.
 import { ETATS, ETATS_PAQUET, FILTRES, grouper, filtrer, aTraiter } from './plan.mjs';
 import { MODES, colonnes, carte } from './plan-modes.mjs';
+import { installerPanneau, cleDe } from './plan-panneau.mjs';
 
 // La section est posée après `ancre` ; la fonction rendue la redessine quand le plan change.
-export function installerPlan(doc, ancre) {
+export function installerPlan(doc, ancre, chargerTable) {
   const el = (tag, texte = '', classe = '', ...enfants) => {
     const n = doc.createElement(tag);
     n.textContent = texte;
@@ -20,6 +21,17 @@ export function installerPlan(doc, ancre) {
   vue.hidden = true;
   ancre.after(vue);
   let filtre = 'tout', mode = 'damier', modele = null, vu = null;
+  const titres = new Map(); // paquet -> bouton de son titre, refait à chaque dessin
+  const panneau = installerPanneau(doc, el, cle => titres.get(cle)?.focus?.(), chargerTable);
+
+  // Clic n'importe où sur la ligne, la carte ou la tuile ; au clavier, le titre est un bouton.
+  const ouvrable = (p, classe, ...reste) => {
+    const titre = avec(el('button', p.titre, 'titre'), { type: 'button' });
+    titres.set(cleDe(p), titre);
+    const li = el('li', '', p.urgent ? `${classe} urgent` : classe, ...reste.length > 1 ? [reste[0](titre), ...reste.slice(1)] : [reste[0](titre)]);
+    li.onclick = () => panneau.ouvrir(p);
+    return li;
+  };
 
   const barre = m => avec(el('div', '', 'barre', ...Object.keys(ETATS).map(e => {
     const s = avec(el('span'), { 'data-etat': e });
@@ -46,17 +58,18 @@ export function installerPlan(doc, ancre) {
     return avec(el('span', '', l.urgent ? 'case urgent' : 'case'), { 'data-etat': l.etat, role: 'img', 'aria-label': dit, title: dit });
   };
 
-  const ligne = p => avec(el('li', '', p.urgent ? 'paquet urgent' : 'paquet',
-    el('div', '', 'nom', el('strong', p.titre), el('small', [p.package, ETATS[p.etat],
+  const ligne = p => avec(ouvrable(p, 'paquet',
+    titre => el('div', '', 'nom', titre, el('small', [p.package, ETATS[p.etat],
       p.priorite && `priorité ${p.priorite}`, p.urgent && 'urgent', p.enAvant && 'en avant'].filter(Boolean).join(' · '))),
     el('div', '', 'cases', ...p.lots.map(caseDe)),
     el('span', `${p.pct} %`, 'pct')), { 'data-etat': p.etat });
 
   const damier = choisis => el('ul', '', 'damier', ...choisis.map(ligne));
-  const VUES = { damier, paquets: p => colonnes({ el, avec }, p), carte: p => carte({ el, caseDe }, p, modele.paquets) };
+  const VUES = { damier, paquets: p => colonnes({ el, avec, ouvrable }, p), carte: p => carte({ el, caseDe, ouvrable }, p, modele.paquets) };
 
   // `entre` : on vient de changer de mode, la scène s'anime. Rend les boutons de mode puis de filtre.
   function dessiner(entre) {
+    titres.clear();
     const modes = Object.entries(MODES).map(([cle, nom], i) => bouton(nom, cle === mode, i, () => {
       const change = cle !== mode;
       mode = cle;
@@ -79,6 +92,7 @@ export function installerPlan(doc, ancre) {
         el('div', '', entre ? 'scene entre' : 'scene',
           choisis.length || (mode === 'carte' && modele.parEtat.bloque) ? VUES[mode](choisis) : el('p', 'Aucun paquet pour ce filtre', 'vide')),
       ] : []),
+      panneau.noeud,
     ].filter(Boolean));
     return [...modes, ...filtres];
   }
@@ -87,10 +101,13 @@ export function installerPlan(doc, ancre) {
     vue.hidden = etat?.portee !== 'depot'; // l'amont n'a ni branches ni plan
     if (vue.hidden) {
       vu = null;
+      panneau.cacher();
       return vue.replaceChildren();
     }
     const m = grouper(etat);
     const cle = JSON.stringify(m);
+    // Les preuves et les tickets ne sont pas dans le modèle : le panneau compare lui-même.
+    panneau.rafraichir(etat, m);
     if (cle === vu) return; // rien n'a changé : le focus, le défilement et la pulsation restent
     const focalise = [...vue.querySelectorAll?.('.filtres button') ?? []].indexOf(doc.activeElement);
     vu = cle;

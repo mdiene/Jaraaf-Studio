@@ -42,6 +42,8 @@ const lot = new URLSearchParams(location.search).has('lot');
 const cible = new URLSearchParams(location.search).get('clic');
 const mode = new URLSearchParams(location.search).get('mode');
 const essai = setInterval(() => {
+  const t = new URLSearchParams(location.search).has('paquet') && document.querySelector('#plan .paquet.urgent');
+  if (t) { clearInterval(essai); t.click(); }
   const m = mode && [...document.querySelectorAll('#plan .modes button')].find(b => b.textContent === mode);
   if (m) { clearInterval(essai); m.click(); }
   const li = lot && document.querySelector('#lots li');
@@ -61,6 +63,9 @@ const essai = setInterval(() => {
       $vues["depot-plan-$($m.ToLower())"] = "web/index.html?src=fixture&f=depot-plan&mode=$m"
       $vues["depot-plan-$($m.ToLower())-etroit"] = "web/index.html?src=fixture&f=depot-plan&mode=$m"
     }
+    # Panneau du paquet (B12-2).
+    $vues['depot-plan-panneau'] = 'web/index.html?src=fixture&f=depot-plan&paquet=1'
+    $vues['depot-plan-panneau-etroit'] = 'web/index.html?src=fixture&f=depot-plan&paquet=1'
     # Tiroir du lot (B6), large puis sous 900 px (suffixe -etroit).
     $vues['depot-beta-tiroir-lot'] = 'web/index.html?src=fixture&f=depot-beta&lot=1'
     $vues['depot-beta-tiroir-lot-etroit'] = 'web/index.html?src=fixture&f=depot-beta&lot=1'
