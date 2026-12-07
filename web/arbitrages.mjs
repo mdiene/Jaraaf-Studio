@@ -1,5 +1,5 @@
 // Arbitrages : tickets de l'état et panier. Une ligne à copier par projet ; rien n'est envoyé, écrit ni gardé hors de la page.
-import { panier, choixDe, exigeOui } from './actions/actions.mjs';
+import { panier, choixDe, exigeOui, sansOptions } from './actions/actions.mjs';
 
 const OU = 'terminal PowerShell ; -Source samm attend la livraison K28c de la trousse';
 // Sans caractère de contrôle ni de direction : ce qui est lu avant un OUI ne doit pas être réordonné.
@@ -43,7 +43,8 @@ export function champs(doc, ticket, saisie, modifie = () => {}) {
   }, 'choix'));
   choix.forEach((o, i) => boutons[i].setAttribute('aria-pressed', String(saisie.choix !== undefined && saisie.choix === o.code)));
   return [el('p', lu(ticket.question)), ...boutons,
-    ...(ticket.valeur_a_donner ? [el('p', 'valeur à donner', 'a-donner'), champ('valeur', 'Valeur à donner (ex. D-xx) ')] : []),
+    ...(!ticket.valeur_a_donner ? [] : sansOptions(ticket) ? [champ('valeur', 'Valeur, facultative (ex. D-xx) ')]
+      : [el('p', 'valeur à donner', 'a-donner'), champ('valeur', 'Valeur à donner (ex. D-xx) ')]),
     ...(exigeOui(ticket) ? [champ('oui', 'Ticket C : taper OUI ')] : [])];
 }
 
@@ -79,6 +80,7 @@ function installer(doc, boite) {
     const cle = JSON.stringify([projet, ticket.id]);
     const saisie = {};
     const refus = el('p', '', 'refus');
+    refus.setAttribute('aria-live', 'polite');
     const defaire = () => {
       ajouter.textContent = 'Ajouter au panier';
       // Seulement sa propre entrée : deux tickets de même identifiant partagent la clé.

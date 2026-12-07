@@ -12,7 +12,7 @@ Liste des tickets de l'état et panier qui produit une ligne `jaraaf.ps1 repondr
 
 ## Invariants et cas limites
 - Même contrôle pour une réponse seule et pour le panier (`web/actions/actions.mjs`) : motif ASCII, refus sans échappement ; une entrée refusée refuse le panier.
-- Ticket sans options (liste vide) : OUI, NON, DÉFAUT. Options illisibles : DÉFAUT seul. Même ticket deux fois : la dernière réponse.
+- Ticket sans options (liste vide) : OUI, NON, DÉFAUT ; `natt.ps1` le marque `valeur_a_donner`, la valeur y est facultative. Options illisibles : DÉFAUT seul. Même ticket deux fois : la dernière réponse.
 - Ticket modifié ou disparu à la relecture : retiré du panier, et c'est dit. Saisie modifiée après l'ajout : retiré aussi.
 - Classe hors R, S, J : traitée comme C. Un OUI tapé ne vaut que pour son ticket.
 
@@ -24,7 +24,7 @@ Liste des tickets de l'état et panier qui produit une ligne `jaraaf.ps1 repondr
 - [ ] Choix : flash de bordure ; panier : compteur à impulsion ; coupés en mouvement réduit.
 
 ## Chemins prévus
-- web/actions/actions.mjs, web/arbitrages.mjs, web/arbitrages.css, web/panneaux.mjs, web/vue.mjs, web/index.html, tests/arbitrages.test.mjs, tests/arbitrages-relecture.test.mjs, tests/arbitrages-affichage.test.mjs, docs/specs/b4b-arbitrages.md, .xamxam/sujets/arbitrages.md, .claude/HANDOFF-b4b-arbitrages.md
+- web/actions/actions.mjs, web/arbitrages.mjs, web/arbitrages.css, web/panneaux.mjs, web/vue.mjs, web/index.html, tests/arbitrages.test.mjs, tests/arbitrages-relecture.test.mjs, tests/arbitrages-affichage.test.mjs, tests/arbitrages-libre.test.mjs, docs/specs/b4b-arbitrages.md, .xamxam/sujets/arbitrages.md, .claude/HANDOFF-b4b-arbitrages.md
 
 ## Hors périmètre
 - `POST /action` (Sàmm non livré) ; « Envoyer au contexte » (B8) ; tickets de plusieurs projets dans une même page (B7) ; `-Source samm` côté trousse (K28c).

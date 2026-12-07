@@ -24,10 +24,13 @@ function fichierAdmis(c) {
 
 const serveur = verbe => a => `samm action ${verbe} ${sur(a.serveur, NOM, 'serveur')}`;
 
+// Ticket écrit sans options. natt.ps1 le marque toujours « valeur à donner » : la valeur y est donc facultative.
+export const sansOptions = ticket => Array.isArray(ticket?.options) && !ticket.options.length;
+
 // Choix proposés : les options telles qu'écrites (OUI et NON pour un ticket sans options), puis DÉFAUT.
 export function choixDe(ticket) {
   const o = Array.isArray(ticket?.options) ? ticket.options : null;
-  const ecrites = o?.length === 0 ? [{ code: 'OUI', texte: 'oui' }, { code: 'NON', texte: 'non' }] : (o ?? []).filter(x => typeof x?.code === 'string');
+  const ecrites = sansOptions(ticket) ? [{ code: 'OUI', texte: 'oui' }, { code: 'NON', texte: 'non' }] : (o ?? []).filter(x => typeof x?.code === 'string');
   return [...ecrites, { code: DEFAUT, texte: ticket?.defaut }];
 }
 
@@ -41,7 +44,8 @@ function paire({ ticket, choix, valeur, oui }) {
   if (exigeOui(ticket) && oui !== 'OUI') throw new Error('ticket C : taper OUI');
   if (choix === DEFAUT) return `${id} : ${DEFAUT}`;
   const code = sur(choix, CODE, 'option');
-  return `${id} : ${ticket.valeur_a_donner ? `${code} ${sur(valeur, VALEUR, 'valeur à donner')}` : code}`;
+  const avecValeur = ticket.valeur_a_donner && (!sansOptions(ticket) || valeur);
+  return `${id} : ${avecValeur ? `${code} ${sur(valeur, VALEUR, 'valeur à donner')}` : code}`;
 }
 
 const reponse = (projet, paires) => `jaraaf.ps1 repondre -Projet ${sur(projet, NOM, 'projet')} -Source samm -Reponse "${paires.join(' ; ')}"`;

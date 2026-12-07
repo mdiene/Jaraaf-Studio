@@ -1,7 +1,8 @@
 # HANDOFF b4b-arbitrages (B4, seconde moitié) : 2026-12-07
 
 - Fait : tickets, OUI tapé, panier (web/arbitrages.mjs, web/actions/actions.mjs : choixDe, exigeOui, panier) ; formulaire commun avec le menu des nœuds.
-- Contrôles : tests node, rendu réel sur depot-ticket-c, porte « -Base main » (T-20261207-1900, réponse A), seetkat.
+- Contrôles : tests node ; rendu vu à la main sur depot-ticket-c (refus sans OUI, ligne groupée), sans capture gardée ; porte « -Base main » (T-20261207-1900, A) ; verdict seetkat dans .scratch/reports.
+- Piège : natt.ps1 écrit valeur_a_donner=true pour tout ticket sans options ; la valeur y est facultative.
 - Attente trousse : « -Source samm » de jaraaf.ps1 repondre (K28c) ; la page le dit sous chaque ligne.
 
 Reprise :
