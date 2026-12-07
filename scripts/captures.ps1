@@ -1,4 +1,4 @@
-﻿#Requires -Version 7
+#Requires -Version 7
 <# Captures des vues sur les fixtures, navigateur sans tête, serveur sur 127.0.0.1 seulement.
    Rien n'est modifié dans le dépôt : web/ et fixtures/ sont copiés dans un dossier temporaire.
    Exemple : pwsh -File scripts\captures.ps1 -Commentaire "pilules et halos" #>
@@ -38,8 +38,11 @@ try {
   # Vue avec un clic : seulement si l'interaction (B3b) est présente.
   if (Test-Path (Join-Path $tmp 'web\panneaux.mjs')) {
     Set-Content (Join-Path $tmp 'web\clic.js') @'
+const lot = new URLSearchParams(location.search).has('lot');
 const cible = new URLSearchParams(location.search).get('clic');
 const essai = setInterval(() => {
+  const li = lot && document.querySelector('#lots li');
+  if (li) { clearInterval(essai); li.click(); }
   const n = cible && document.querySelector(`.noeud[data-id="${cible}"]`);
   if (n) { clearInterval(essai); n.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
   if (n && new URLSearchParams(location.search).has('carte')) document.querySelector('#zoom li')?.click();
@@ -50,6 +53,9 @@ const essai = setInterval(() => {
     $vues['depot-ticket-c-focus-jaraaf'] = 'web/index.html?src=fixture&f=depot-ticket-c&clic=j'
     $vues['depot-alpha-zoom-equipe'] = 'web/index.html?src=fixture&f=depot-alpha&clic=a'
     $vues['depot-equipe-zoom-inspecteur'] = 'web/index.html?src=fixture&f=depot-equipe&clic=a&carte=1'
+    # Tiroir du lot (B6), large puis sous 900 px (suffixe -etroit).
+    $vues['depot-beta-tiroir-lot'] = 'web/index.html?src=fixture&f=depot-beta&lot=1'
+    $vues['depot-beta-tiroir-lot-etroit'] = 'web/index.html?src=fixture&f=depot-beta&lot=1'
   }
 
   # Port libre demandé au système, puis marque propre à ce lancement : jamais le serveur d'un autre.
@@ -71,8 +77,9 @@ const essai = setInterval(() => {
     $nom = if ($vue -like 'ref-*') { "ref-$date-$($vue.Substring(4)).png" } else { "$date-$vue.png" }
     $image = Join-Path $Sortie $nom
     Remove-Item $image -ErrorAction Ignore   # une image de la même minute ne vaut pas preuve
+    $taille = if ($vue -like '*-etroit') { '800,1200' } else { '1440,1200' }
     Start-Process $nav -Wait -ArgumentList '--headless', '--disable-gpu', '--hide-scrollbars', "--user-data-dir=`"$tmp\profil`"",
-      '--window-size=1440,1200', '--virtual-time-budget=3000', '--host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"',
+      "--window-size=$taille", '--virtual-time-budget=3000', '--host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"',
       "--screenshot=`"$image`"", "`"http://127.0.0.1:$Port/$($vues[$vue])`""
     if (-not (Test-Path $image)) { throw "Capture absente : $vue" }
     Add-Content $index "| $date | $nom | $vue | $Lot | $($Commentaire -replace '\|', '/') |"

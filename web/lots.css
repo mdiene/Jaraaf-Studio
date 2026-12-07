@@ -1,4 +1,4 @@
-/* Vue lots (B5). Jetons seulement ; aucune animation. */
+/* Vue lots (B5). Jetons seulement ; seul le tiroir est animé. */
 #lots { grid-column: 1 / -1; box-sizing: border-box; width: calc(100% - 2 * var(--esp-5)); max-width: 1200px; margin: var(--esp-3) auto 0; }
 #lots h2 { margin: 0 0 var(--esp-2); }
 #lots .colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--esp-3); align-items: start; }
@@ -16,3 +16,28 @@
 #lots .perimee { display: inline-block; margin: 0 0 var(--esp-1); padding: 0 var(--esp-2); font-size: var(--t-mini); color: var(--attente-texte); background: var(--attente-fond); border: 1px solid var(--attente); border-radius: var(--rayon-pilule); }
 /* Inspecteur et console repassent dans le flux : ils restent avant le kanban (body est une grille). */
 @media (max-width: 900px) { #lots { order: 1; } }
+
+/* Tiroir du lot (B6). Ouverture et cascade des coches : SPEC_SAMM 9.4. */
+#lots li { cursor: pointer; }
+#lots li:hover { background: var(--panneau); }
+#lots h4 button { all: unset; cursor: pointer; }
+#lots h4 button:focus-visible { outline: 2px solid var(--actif); outline-offset: 2px; }
+#tiroir-lot { position: fixed; z-index: 3; top: 0; right: 0; bottom: 0; box-sizing: border-box; width: min(440px, 100%); overflow: auto; padding: var(--esp-3); background: var(--panneau); border-left: 1px solid var(--bordure-forte); overflow-wrap: anywhere; }
+#tiroir-lot[hidden] { display: none; }
+#tiroir-lot header { display: flex; justify-content: space-between; align-items: start; gap: var(--esp-2); }
+#tiroir-lot h2 { margin: 0; font: 600 var(--t-menu) var(--police-mono); }
+#tiroir-lot h3 { margin: var(--esp-3) 0 var(--esp-1); font-size: var(--t-menu); color: var(--texte-3); }
+#tiroir-lot h4 { margin: 0; font: 600 var(--t-petit) var(--police-mono); }
+#tiroir-lot ul { margin: 0; padding: 0; list-style: none; font-size: var(--t-petit); }
+#tiroir-lot .cases li { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); padding: var(--esp-1) 0; }
+#tiroir-lot .coche { color: var(--blocage); }
+#tiroir-lot .fait .coche { color: var(--actif); }
+#tiroir-lot code { grid-column: 2; color: var(--texte-3); font: var(--t-mini) var(--police-mono); }
+#tiroir-lot article { margin-top: var(--esp-2); padding: var(--esp-2); background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon-bloc); font-size: var(--t-petit); }
+#tiroir-lot .contenu { display: grid; grid-template-rows: 1fr; }
+#tiroir-lot .contenu > div { min-height: 0; overflow: hidden; }
+#tiroir-lot .contenu.anime { animation: lot-tiroir var(--d-tiroir) var(--courbe-tiroir); }
+#tiroir-lot .contenu.anime .cases li { animation: lot-coche var(--d-appui) both; animation-delay: calc(var(--i) * 30ms); }
+@keyframes lot-tiroir { from { grid-template-rows: 0fr; } }
+@keyframes lot-coche { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #tiroir-lot .contenu.anime, #tiroir-lot .contenu.anime .cases li { animation: none; } }
