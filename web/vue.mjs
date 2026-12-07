@@ -4,6 +4,7 @@ import { dessiner } from './graphe.mjs';
 import { tracer } from './trace.mjs';
 import { arbitrer } from './arbitrages.mjs';
 import { bandeau } from './metriques.mjs';
+import { contexte } from './contexte.mjs';
 
 const KPI = { branches_ouvertes: 'lots ouverts', decisions_c: 'décisions C', tickets_j: 'tickets J',
   tickets_s: 'tickets S', a_faire: 'à faire', lots_fusionnes: 'lots fusionnés' };
@@ -22,6 +23,8 @@ export function rendre(doc, racine, { etat, erreur }, maintenant = Date.now()) {
   if (boite) arbitrer(doc, boite, etat);
   const chiffres = doc.getElementById?.('metriques');
   if (chiffres) bandeau(doc, chiffres, etat);
+  const envoi = doc.getElementById?.('contexte');
+  if (envoi) contexte(doc, envoi, etat);
   const echec = erreur ? el('p', `Lecture en échec : ${erreur}`, 'bandeau ambre') : null;
   if (!etat) return racine.replaceChildren(el('p', SANS_ETAT, 'vide'), ...(echec ? [echec] : []));
 

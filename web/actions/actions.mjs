@@ -22,7 +22,12 @@ function fichierAdmis(c) {
   return /\.(json|jsonl|md)$/.test(c) || c.startsWith('.scratch/preuves/');
 }
 
-const serveur = verbe => a => `samm action ${verbe} ${sur(a.serveur, NOM, 'serveur')}`;
+// Texte lu repris entre guillemets dans PowerShell : liste d'admis ; guillemets, $, accent grave et retours à la ligne deviennent des espaces.
+const dit = v => typeof v === 'string'
+  ? v.replace(/’/g, "'").replace(/[^\p{L}\p{M}\p{N} .,:()'?_/-]+/gu, ' ').replace(/ {2,}/g, ' ').trim().slice(0, 200)
+  : '';
+
+const serveur = verbe =>a => `samm action ${verbe} ${sur(a.serveur, NOM, 'serveur')}`;
 
 // Ticket écrit sans options. natt.ps1 le marque toujours « valeur à donner » : la valeur y est donc facultative.
 export const sansOptions = ticket => Array.isArray(ticket?.options) && !ticket.options.length;
@@ -68,6 +73,15 @@ const ACTIONS = {
   arreter: serveur('arreter'),
   relancer: serveur('relancer'),
   repondre: a => reponse(a.projet, [paire(a)]),
+  // « Envoyer au contexte » : demande structurée tirée d'un ticket ou d'une alerte, jamais un texte saisi.
+  idee({ projet, ticket, constat }) {
+    const objet = ticket ?? constat;
+    const sujet = dit(ticket ? ticket.question : constat?.texte);
+    if (!ticket && !sujet) throw new Error('rien à envoyer');
+    const tete = ticket ? `ticket ${sur(ticket.id, TICKET, 'ticket')}` : `constat ${constat.niveau === 'rouge' ? 'rouge' : 'ambre'}`;
+    const lot = typeof objet.lot === 'string' && NOM.test(objet.lot) && !suspect(objet.lot) ? `, lot ${objet.lot}` : '';
+    return `jaraaf.ps1 idee -Projet ${sur(projet, NOM, 'projet')} -Texte "${tete}${lot} : ${sujet}"`;
+  },
   preuve({ chemin }) {
     const admis = typeof chemin === 'string' && !suspect(chemin);
     if (admis && BRANCHE.test(chemin)) return `git log --oneline -n 5 ${chemin}`;

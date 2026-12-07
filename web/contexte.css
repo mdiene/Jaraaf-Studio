@@ -1,0 +1,6 @@
+/* Envoyer au contexte (B8). Jetons seulement ; aucune animation. */
+#contexte { grid-column: 1 / -1; box-sizing: border-box; width: calc(100% - 2 * var(--esp-5)); max-width: 1200px; margin: var(--esp-3) auto 0; padding: var(--esp-2) var(--esp-4); background: var(--panneau); border: 1px solid var(--bordure); border-radius: var(--rayon-panneau); }
+#contexte h2 { margin: 0; font-size: var(--t-menu); }
+#contexte p { margin: var(--esp-1) 0; font-size: var(--t-petit); color: var(--texte-3); }
+#contexte summary { cursor: pointer; overflow-wrap: anywhere; }
+#contexte code { display: block; user-select: all; padding: var(--esp-2) 0; font-family: var(--police-mono); overflow-wrap: anywhere; }
