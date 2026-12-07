@@ -35,7 +35,6 @@ dd { margin: 0; text-align: right; }
 .noeud, .touche, .paquets [data-flux] { cursor: pointer; }
 .graphe.focus .noeud:not(.lie), .graphe.focus .arete:not(.lie), .graphe.focus .paquets > :not(.lie) { opacity: .2; }
 .graphe.focus .paquets > .onde:not(.lie) { visibility: hidden; }
-.noeud, .arete { transition: opacity .24s; }
 .touche { fill: none; stroke: transparent; stroke-width: 18; }
 .arete.survol { stroke-width: 4; }
 .noeud:focus-visible .pilule, .noeud[aria-pressed="true"] .pilule { stroke: #fff; stroke-width: 3; }
