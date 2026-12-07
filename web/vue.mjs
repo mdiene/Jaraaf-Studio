@@ -1,6 +1,7 @@
 // Rendu : tout texte lu passe par textContent, jamais par du balisage.
 import { SANS_ETAT, age, perimes, projets } from './etat.mjs';
 import { dessiner } from './graphe.mjs';
+import { tracer } from './trace.mjs';
 
 const KPI = { branches_ouvertes: 'lots ouverts', decisions_c: 'décisions C', tickets_j: 'tickets J',
   tickets_s: 'tickets S', a_faire: 'à faire', lots_fusionnes: 'lots fusionnés' };
@@ -13,6 +14,8 @@ export function rendre(doc, racine, { etat, erreur }, maintenant = Date.now()) {
     if (enfants.length) n.append(...enfants);
     return n;
   };
+  const trace = doc.getElementById?.('trace'); // absent du faux DOM des tests
+  if (trace) tracer(doc, trace, { etat, erreur }, maintenant);
   const echec = erreur ? el('p', `Lecture en échec : ${erreur}`, 'bandeau ambre') : null;
   if (!etat) return racine.replaceChildren(el('p', SANS_ETAT, 'vide'), ...(echec ? [echec] : []));
 
