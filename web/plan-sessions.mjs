@@ -6,9 +6,10 @@ import { liste } from './lots.mjs';
 const ORDRE = ['rouge', 'ambre', 'cyan', 'pause'];
 const cle = s => s.halo ?? (s.hachure ? 'pause' : null);
 
-// Par l'identifiant de file (`paquet`), sinon par le nom d'un de ses lots.
-export const duPaquet = (toutes, p) => toutes.filter(s => (s.paquet !== 'n/d' && s.paquet === p.id)
-  || (s.lot !== 'n/d' && p.lots.some(l => l.nom === s.lot)));
+// Par l'identifiant de file (`paquet`) ; s'il ne désigne aucun paquet affiché, par le nom d'un lot.
+export const duPaquet = (toutes, p, paquets) => toutes.filter(s =>
+  s.paquet !== 'n/d' && paquets.some(q => q.id === s.paquet) ? s.paquet === p.id
+    : s.lot !== 'n/d' && p.lots.some(l => l.nom === s.lot));
 
 // La session la plus pressante marque le paquet ; fermée ou aucune : rien.
 export function marque(siennes) {
@@ -16,8 +17,7 @@ export function marque(siennes) {
   return s ? { cle: cle(s), etat: s.etat } : null;
 }
 
-export function section(el, lues, p) {
-  const siennes = duPaquet(lues.sessions, p);
+export function section(el, lues, siennes) {
   const vide = lues.releve ? 'aucune session sur ce paquet' : lues.message;
   return [el('h3', 'Session'), ...siennes.length ? siennes.map(s => el('div', '', 'session',
     el('p', `${s.lot} : ${s.etat}`),

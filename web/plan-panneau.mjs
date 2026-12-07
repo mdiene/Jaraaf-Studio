@@ -117,7 +117,8 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
     if (!p) return cacher();
     const d = detail(etat, p);
     const lues = sessions(etat);
-    const signature = JSON.stringify([d, p.enAvant, modele.releve, etat.trousse?.kit, etat.projet?.nom, lues.releve, duPaquet(lues.sessions, p)]);
+    const siennes = duPaquet(lues.sessions, p, modele.paquets);
+    const signature = JSON.stringify([d, p.enAvant, modele.releve, etat.trousse?.kit, etat.projet?.nom, lues.releve, siennes]);
     if (signature === vu) return; // la saisie et la ligne préparée survivent à la relecture
     vu = signature;
     const actif = doc.activeElement; // refaire le contenu détruit l'élément focalisé : on rend le focus
@@ -130,7 +131,7 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
     champ.oninput = () => { saisie = champ.value; sortie.replaceChildren(); };
     place.replaceChildren(
       el('p', d.resume),
-      ...session(el, lues, p),
+      ...session(el, lues, siennes),
       ...section('Lots', d.lots),
       ...section('Blocage', d.blocages),
       ...section('Preuves', d.preuves),

@@ -35,7 +35,7 @@ export function installerPlan(doc, ancre, chargerTable) {
     titres.set(cleDe(p), titre);
     const li = el('li', '', p.urgent ? `${classe} urgent` : classe, ...reste.length > 1 ? [reste[0](titre), ...reste.slice(1)] : [reste[0](titre)]);
     li.onclick = () => panneau.ouvrir(p);
-    const m = marque(duPaquet(lues.sessions, p));
+    const m = marque(duPaquet(lues.sessions, p, modele.paquets));
     if (m) {
       li.setAttribute('data-session', m.cle);
       li.append(el('small', `session : ${m.etat}`, 'pastille'));
@@ -123,7 +123,10 @@ export function installerPlan(doc, ancre, chargerTable) {
     const cleDroite = JSON.stringify(d);
     if (cleDroite !== vueDroite || vu === null) {
       vueDroite = cleDroite;
+      // Refaire la colonne détruit le bouton focalisé : le même libellé reprend le focus.
+      const actif = droite.contains?.(doc.activeElement) ? doc.activeElement.textContent : null;
       droite.replaceChildren(...colonne(el, d, panneau.ouvrir));
+      if (actif) [...droite.querySelectorAll('button')].find(b => b.textContent === actif)?.focus({ preventScroll: true });
     }
     if (cle === vu) return; // rien n'a changé : le focus, le défilement et la pulsation restent
     const focalise = [...vue.querySelectorAll?.('.filtres button') ?? []].indexOf(doc.activeElement);

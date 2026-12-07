@@ -17,6 +17,8 @@ Sur les trois vues du plan : halos et pastille de session, section « Session »
 - web/plan.css
 - fixtures/depot-sessions.json
 - tests/sessions-vue.test.mjs
+- tests/sessions-vue-relecture.test.mjs
+- web/sessions.mjs
 - docs/specs/b13b-vue.md
 - .xamxam/sujets/sessions.md
 - .claude/HANDOFF-b13b-vue.md
