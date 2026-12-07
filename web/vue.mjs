@@ -25,6 +25,7 @@ export function rendre(doc, racine, { etat, erreur }, maintenant = Date.now()) {
     vieux.length ? el('p', `État périmé : ${vieux.join(', ')}`, 'bandeau rouge') : null,
     echec,
     // Portée dépôt seulement : l'amont n'a pas d'acteurs. Le faux DOM des tests B1 n'a pas de SVG.
+    // `acteurs` est garanti : controler() (etat.mjs) refuse un dépôt sans cette liste, avant tout rendu.
     etat.portee === 'depot' && doc.createElementNS ? dessiner(doc, etat.acteurs) : null,
     ...cartes,
     el('ul', '', '', ...(etat.alertes ?? []).map(a =>

@@ -20,7 +20,7 @@ export const NOEUDS = [
 ];
 
 export const ARETES = [['m', 'acc'], ['m', 'bk'], ['m', 'j'], ['acc', 'j'], ['acc', 'o'], ['bk', 'j'], ['j', 'gw'], ['j', 's'],
-  ['j', 'x'], ['s', 'a'], ['s', 'sk'], ['s', 'o'], ['s', 'g'], ['s', 'x'], ['g', 'o'], ['g', 'j'], ['x', 'gw']];
+  ['j', 'x'], ['s', 'a'], ['s', 'sk'], ['s', 'o'], ['s', 'g'], ['s', 'x'], ['g', 'o'], ['g', 'j'], ['gw', 'x']];
 
 const parId = Object.fromEntries(NOEUDS.map(n => [n.id, n]));
 
