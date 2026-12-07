@@ -4,7 +4,7 @@ Classe du lot : courant
 Type : mecanique (copies : brief et fixtures ; aucun code de production)
 Exigence : ROAD-S0
 But : poser le cadrage, les deux ADR et les fixtures avant tout code.
-Chemins : docs/**, fixtures/**, tests/**, .gitignore, REVIEW.md, .xamxam/**
+Chemins : docs/**, fixtures/**, tests/**, .gitignore, REVIEW.md, .xamxam/**, .scratch/quarantine/config-verifications.md (proposition seule, arbitrée par le ticket T-20261207-1320)
 
 ## Critères d'acceptation
 - [ ] docs/cadrage/BRIEF.md reprend les sections 1 et 2 du brief du 07/12 mot pour mot.
