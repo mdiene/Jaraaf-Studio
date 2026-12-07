@@ -58,3 +58,13 @@ test('vue : cinq colonnes, texte hostile gardé tel quel, amont et sans lot', ()
   assert.equal(vue({ portee: 'amont', projets: [] }).hidden, true);
   assert.equal(vue(null).hidden, true);
 });
+
+test('état mal formé : n/d, jamais d’exception ni de valeur héritée', () => {
+  const c = carte({ lot: { toString: 1 }, classe: 3, statut_lot: 'constructor', agent: [], etapes: [{ etat: 'constructor', cases: [{ preuve: {} }] }] });
+  assert.equal(c.nom, 'n/d');
+  assert.deepEqual(c.champs.map(([, v]) => v), ['n/d', 'constructor', 'n/d', 'n/d', 'n/d', '0 sur 1']);
+  assert.equal(carte({ etapes: [{ n: 2, etat: 'toString' }] }).champs[2][1], '2 : toString');
+});
+
+test('sous 900 px, le kanban passe après l’inspecteur et la console', () =>
+  assert.match(readFileSync(new URL('../web/lots.css', import.meta.url), 'utf8'), /max-width: 900px\) \{ #lots \{ order: 1; \} \}/));

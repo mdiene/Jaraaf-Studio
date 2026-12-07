@@ -4,6 +4,9 @@ const DE_L_ETAPE = [0, 0, 1, 2, 3, 4, 4];
 const STATUTS = { active: 'actif', paused: 'en pause', merged: 'fusionné' };
 const ETATS = { fait: 'fait', en_cours: 'en cours', question: 'question', echec: 'échec', pause: 'en pause', a_venir: 'à venir' };
 const liste = v => Array.isArray(v) ? v.filter(Boolean) : [];
+// L'état est une donnée non sûre : une chaîne ou rien ; jamais une propriété héritée d'une table.
+const texte = v => typeof v === 'string' && v ? v : 'n/d';
+const dit = (table, v) => Object.hasOwn(table, texte(v)) ? table[v] : texte(v);
 
 // Même règle que la trousse (natt.ps1) : l'étape ouverte, sinon la première après la plus haute faite.
 function courante(b) {
@@ -17,16 +20,16 @@ export const colonne = b => b.statut_lot === 'merged' ? 4 : DE_L_ETAPE[courante(
 export function carte(b) {
   const e = courante(b);
   const cases = liste(b.etapes).flatMap(x => liste(x.cases));
-  const porte = liste(b.etapes).filter(x => x.n === 3).flatMap(x => liste(x.cases)).map(c => c.preuve).filter(Boolean);
+  const porte = liste(b.etapes).filter(x => x.n === 3).flatMap(x => liste(x.cases)).map(c => c.preuve).filter(p => typeof p === 'string' && p);
   return {
-    nom: String(b.lot || 'n/d'),
-    etat: String(e?.etat ?? ''),
+    nom: texte(b.lot),
+    etat: texte(e?.etat),
     perimee: b.relecture_perimee === true,
     champs: [
-      ['classe', String(b.classe || 'n/d')],
-      ['statut', String(STATUTS[b.statut_lot] ?? (b.statut_lot || 'n/d'))],
-      ['étape', e ? `${e.n} : ${ETATS[e.etat] ?? e.etat}` : 'n/d'],
-      ['agent', String(b.agent || 'n/d')],
+      ['classe', texte(b.classe)],
+      ['statut', dit(STATUTS, b.statut_lot)],
+      ['étape', Number.isInteger(e?.n) ? `${e.n} : ${dit(ETATS, e.etat)}` : 'n/d'],
+      ['agent', texte(b.agent)],
       ['porte', [...new Set(porte)].join(', ') || 'n/d'],
       ['cases', `${cases.filter(c => c.fait === true).length} sur ${cases.length}`],
     ],

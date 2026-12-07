@@ -14,3 +14,5 @@
 #lots dt { color: var(--texte-3); }
 #lots dd { text-align: left; }
 #lots .perimee { display: inline-block; margin: 0 0 var(--esp-1); padding: 0 var(--esp-2); font-size: var(--t-mini); color: var(--attente-texte); background: var(--attente-fond); border: 1px solid var(--attente); border-radius: var(--rayon-pilule); }
+/* Inspecteur et console repassent dans le flux : ils restent avant le kanban (body est une grille). */
+@media (max-width: 900px) { #lots { order: 1; } }
