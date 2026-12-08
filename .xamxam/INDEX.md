@@ -2,17 +2,36 @@
 ## Carte (carte.md)
 Modules, chemins, scripts, environnements. Pointer vers la source, ne rien recopier. 80 lignes au plus ; les 10 premières entrent dans l'INDEX.
 - (à remplir)
-## Sujets (1)
+## Sujets (11)
+- [actions](sujets/actions.md)
+- [arbitrages](sujets/arbitrages.md)
+- [contexte](sujets/contexte.md)
 - [graphe](sujets/graphe.md)
+- [lots](sujets/lots.md)
+- [metriques](sujets/metriques.md)
+- [nouveau-projet](sujets/nouveau-projet.md)
+- [plan](sujets/plan.md)
+- [projets](sujets/projets.md)
+- [sessions](sujets/sessions.md)
+- … 1 autre(s) dans sujets/
 ## Dernières décisions (decisions.md)
 - 2026-12-07 | cadrage | Studio : HTML/JS natifs sans build ; lit etat-circuit/1, n'écrit rien ; seul chemin C : web/actions/** (docs/adr).
 - 2026-12-07 | web | B1 : web/etat.mjs lit et contrôle etat-circuit/1, web/vue.mjs rend par textContent ; sans Google Fonts (repli système) ; essai : python ...
+- 2026-12-07 | web | Thème : web/theme (jetons + habillage importé par style.css, hors de sa couche « socle »), guide docs/design/THEME.md ; captures avant/a...
+- 2026-12-07 | web | Maquettes de référence : scratch-kit\_essais\studio\html, capturées en ref-* par scripts/captures.ps1 ; écarts par vue dans docs/design/...
+- 2026-12-07 | web | B10b : état d'un agent lu dans branches[].agent et statut_lot ; equipe[] (id, fonction, skills, perimetre, etat) facultatif, pas encore ...
+- 2026-12-07 | web | B9 : docs/INTEGRATION_SAMM.md dit ce que Sàmm sert (web/ à la racine, GET /etat, .mjs en text/javascript) ; /serveurs et /action pas enc...
 ## Derniers lots (journal/)
-- 2026-12-07 lot b1-socle (4dcb9266)
-- 2026-12-07 lot b2a-graphe (5a3af749)
-- 2026-12-07 lot b2b-paquets (0c0b854e)
+- 2026-12-07 lot b9-integration (28f68c0a)
+- 2026-12-07 lot design-ref (1e2f924f)
+- 2026-12-07 lot design-theme (381ec8bf)
+- 2026-12-07 lot retouches (bf0c80e7)
 - 2026-12-07 lot s0-cadrage (03b90a97)
-## Leçons actives (3, lecons/)
+## Leçons actives (7, lecons/)
 - L-apercu-001 (candidate) : L'aperçu studio-fixtures sert le dossier d'origine : voir un worktree par /.scratch/worktrees/<lot>/web/index.html.
 - L-apercu-002 (candidate) : Le navigateur intégré est en prefers-reduced-motion : tester l'animation en appelant les modules à la main.
+- L-apercu-003 (candidate) : Voir un état sans modifier le dépôt : copier web/ et fixtures/ en dossier temporaire, y injecter, servir et capturer Edge sans t...
+- L-apercu-004 (candidate) : Le navigateur intégré fige les transitions : les contrôler par document.getAnimations() (durées, délais) puis finish().
+- L-apercu-005 (candidate) : scripts/captures.ps1 peut dépasser 5 min (14 vues) : le lancer en arrière-plan.
 - L-porte-001 (candidate) : Après nouveau-projet, commiter l'installation sur main avant lot-new et renseigner evaluator.checks, sinon la porte échoue.
+- L-porte-002 (candidate) : Un nouveau fichier de test est protégé dès sa création : le relire entièrement avant de l'écrire.
