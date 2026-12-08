@@ -39,6 +39,13 @@ try {
         Assert (@(Get-AdressesEcoute 'tailscale' $detectees).Count -ge 1) 'Tailscale actif : une adresse écoutable'
     }
 
+    # Port déjà pris : erreur franche, pas un repli annoncé comme un droit refusé
+    $occupant = Start-Ecoute '127.0.0.1' $port
+    $erreur = $null; $avis = [Collections.Generic.List[object]]::new()
+    try { Start-Ecoute @('127.0.0.1', $ts) $port 3>&1 | ForEach-Object { $avis.Add($_) } } catch { $erreur = $_ }
+    $occupant.Close()
+    Assert ($erreur -and $avis.Count -eq 0) 'port pris : erreur, sans repli'
+
     $serveur = Start-Process pwsh -PassThru -WindowStyle Hidden -ArgumentList '-NoProfile', '-File', "`"$racine/samm.ps1`"", '-Config', "`"$fichier`""
     foreach ($i in 1..50) {
         try { $null = Invoke-WebRequest "http://127.0.0.1:$port/" -TimeoutSec 2; break } catch { Start-Sleep -Milliseconds 200 }

@@ -18,3 +18,22 @@ cree_le: "2026-12-06"
 revue_le: "2027-03-06"
 utilisations: 0
 ```
+
+```yaml
+id: "L-serveur-lecture-002"
+declencheur: ""
+regle: "HttpListener : replier sur 127.0.0.1 seulement si ErrorCode 5 (accès refusé) ; un port pris donne un autre code et doit arrêter le démarrage."
+preuve: "tests/relecture.ps1 (port pris)"
+verification: ""
+type: "regle"
+tags: []
+chemins: []
+symptome: ""
+valable_pour: ""
+statut: "candidate"
+couche: "guidee"
+spec: ""
+cree_le: "2026-12-08"
+revue_le: "2027-03-08"
+utilisations: 0
+```

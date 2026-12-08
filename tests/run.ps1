@@ -70,7 +70,7 @@ try {
     Assert (($obtenues -join ',') -eq "127.0.0.1,$ts") "écoute filtrée ($($obtenues -join ','))"
 
     # Droit d'écoute refusé : repli sur 127.0.0.1 (en administrateur, les deux passent)
-    $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')
+    $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
     $ecoute = Start-Ecoute @('127.0.0.1', '100.101.102.103') $port 3>$null
     Assert ($ecoute.IsListening -and ($admin -or @($ecoute.Prefixes).Count -eq 1)) 'repli sur 127.0.0.1'
     $ecoute.Close()

@@ -36,7 +36,8 @@ function Start-Ecoute([string[]]$Adresses, [int]$Port) {
     foreach ($a in $Adresses) { $ecoute.Prefixes.Add("http://${a}:$Port/") }
     try { $ecoute.Start() }
     catch {
-        if (-not ($Adresses -ne '127.0.0.1')) { throw }
+        # 5 = accès refusé ; port pris ou autre erreur : le repli la masquerait
+        if ($_.Exception.GetBaseException().ErrorCode -ne 5 -or -not ($Adresses -ne '127.0.0.1')) { throw }
         Write-Warning ("Écoute refusée sur $($Adresses -join ', ') ($($_.Exception.Message)). Repli sur 127.0.0.1 seul. " +
             "Droit à accorder une fois, par adresse : netsh http add urlacl url=http://<adresse>:$Port/ user=$env:USERDOMAIN\$env:USERNAME")
         return Start-Ecoute '127.0.0.1' $Port
