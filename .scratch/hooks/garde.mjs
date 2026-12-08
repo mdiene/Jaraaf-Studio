@@ -5,7 +5,7 @@
 // Lit à côté de lui (posés par refresh) : noyau.json, agents.json, perimetres.json (facultatif) ;
 // dans le dépôt : .scratch/protected-paths.txt, .scratch/scratch.config.json, .claude/hooks/proprietes.json (facultatif).
 // Dérogation SCRATCH_ALLOW_PROTECTED=1 (posée par Moussa) : chemins protégés seulement, jamais le noyau ni les périmètres.
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -82,6 +82,18 @@ function testsListes(info) {
   return items
 }
 
+// 0.25 (K32) : test absent de la branche cible (créé dans le lot, commité ou non). Casse ignorée (Windows). Reste protégé :
+// flux NTFS (« : »), chemin détourné (jonction, lien, nom court 8.3), erreur de Git.
+function absentDeLaCible(info, rel) {
+  const reel = p => slash(realpathSync.native(p)).toLowerCase()
+  if (rel.includes(':') || reel(`${info.top}/${rel}`) !== `${reel(info.top)}/${rel.toLowerCase()}`) return false
+  for (const cible of ['main', 'master']) {
+    const liste = git(info.top, 'ls-tree', '-r', '-z', '--name-only', `refs/heads/${cible}`)
+    if (liste) return !liste.toLowerCase().split('\0').includes(rel.toLowerCase())
+  }
+  return false
+}
+
 function protege(p, ctx) {
   const n = String(p).replace(/\\/g, '/').replace(/^["']+|["']+$/g, '')
   if (!n) return false
@@ -92,7 +104,7 @@ function protege(p, ctx) {
   if (/(^|\/)\.scratch\/quarantine\//i.test(rel)) return false
   if (!info.motifs.some(m => regle(m).test(rel))) return false
   if (estTest(rel, info.cfg)) {
-    if (!existsSync(abs)) return false                                   // nouveau fichier de test : permis
+    if (!existsSync(abs) || absentDeLaCible(info, rel)) return false    // nouveau fichier de test : permis
     if (testsListes(info).includes(rel.toLowerCase())) return false      // listé sous « Tests modifiés »
   }
   return true

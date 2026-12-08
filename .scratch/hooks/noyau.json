@@ -4,7 +4,7 @@
   "commandes": [
     { "id": "nouveau-projet", "re": "(?i)(-File\\s+|&\\s*|\\.\\s+|(^|[;|(]\\s*))[\\\"']?[^\\s\\\"';|&]*nouveau-projet\\.ps1" },
     { "id": "push", "re":"(?i)\\bgit\\b[^|;&\\r\\n]*\\spush\\b" },
-    { "id": "push-indirect", "re": "(?is)^(?=.*(?<![\\w-])push(?![\\w-]))(?=.*(\\bgit\\b|(^|[\\s;|{(])&|\\biex\\b|Invoke-Expression|Start-Process|\\balias\\b))" },
+        { "id": "push-indirect", "re": "(?is)^(?=.*(?<![\\w.-])push(?![\\w-]|\\s*\\())(?=.*(\\bgit\\b|(^|[\\s;|{(])&|\\biex\\b|Invoke-Expression|Start-Process|\\balias\\b))" },
     { "id": "push-masque", "re": "(?i)p[`^]u[`^]?s[`^]?h|pu[`^]s[`^]?h|pus[`^]h" },
     { "id": "pousser", "re": "(?i)(scratch|tabax)\\.ps1[\\\"']?\\s+(pousser|ticket-push)\\b" },
     { "id": "encodage", "re": "(?i)\\b(pwsh|powershell)(\\.exe)?\\b[^|;&\\r\\n]*\\s-e(c|nc?\\w*)?(\\s|$)|FromBase64String|\\[scriptblock\\]::Create|\\b(iex|Invoke-Expression)\\b" },
