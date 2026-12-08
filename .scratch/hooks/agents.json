@@ -10,7 +10,7 @@
     { "id": "controleur", "nom": "Saytukat", "fonction": "Relecture des lots S et J, en lecture seule.", "modele": "sonnet", "vient_de": ["soma-controle"], "outils": ["Read", "Grep", "Glob", "Bash"], "ecriture": [],
       "skills": { "Relire": ["/code-review medium (intégré à Claude Code)"] } },
     { "id": "conformite", "nom": "Aar", "fonction": "Conformité et sécurité : cadrage, scanner, audit, en lecture seule.", "modele": "sonnet", "vient_de": ["soma-conformite", "soma-securite", "securite", "aegis-conformite"], "outils": ["Read", "Grep", "Glob", "Bash"], "ecriture": [],
-      "skills": { "Vérifier avant la porte": ["aegis-conformite-app (données personnelles)", "/security-review (authentification, données, RLS)"] } },
+      "skills": { "Vérifier avant la porte": ["aegis-conformite-app (données, authentification, documents, API, interface)", "scanner scratch-kit\\outils\\aar\\aegis_scan.py (lancé par la porte)"] } },
     { "id": "designer", "nom": "designer", "fonction": "Écrans, composants et accessibilité ; chemins d'interface.", "modele": "sonnet", "vient_de": ["soma-design"],
       "skills": { "Interface": ["frontend-design (direction visuelle)", "accessibility", "react-patterns, frontend-patterns (renvoi)", "skills_ui_requis du projet (jaraaf.config.json) dès que le lot touche ses chemins_ui"] } },
     { "id": "redacteur", "nom": "Bindkat", "fonction": "Guides, FAQ et documentation ; écrit seulement dans docs.", "modele": "sonnet", "vient_de": ["soma-doc"], "outils": ["Read", "Grep", "Glob", "Write", "Edit"], "ecriture": ["docs/**"], "skills": {} }
