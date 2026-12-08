@@ -39,7 +39,7 @@ function Start-Ecoute([string[]]$Adresses, [int]$Port) {
         # 5 = accès refusé ; port pris ou autre erreur : le repli la masquerait
         if ($_.Exception.GetBaseException().ErrorCode -ne 5 -or -not ($Adresses -ne '127.0.0.1')) { throw }
         Write-Warning ("Écoute refusée sur $($Adresses -join ', ') ($($_.Exception.Message)). Repli sur 127.0.0.1 seul. " +
-            "Droit à accorder une fois, par adresse : netsh http add urlacl url=http://<adresse>:$Port/ user=$env:USERDOMAIN\$env:USERNAME")
+            "Droit à accorder une fois, par adresse : netsh http add urlacl url=http://<adresse>:$Port/ user=`"$env:USERDOMAIN\$env:USERNAME`"")
         return Start-Ecoute '127.0.0.1' $Port
     }
     $ecoute
@@ -49,7 +49,8 @@ function Read-Etat([string]$Chemin) {
     try {
         $texte = Get-Content $Chemin -Raw -ErrorAction Stop
         if (Test-Json -Json $texte -ErrorAction Stop) { $texte }
-    } catch { }   # absent ou illisible : l'appelant affiche « aucun état »
+    }   # absent ou illisible : l'appelant affiche « aucun état » ; la cause d'un fichier présent va à la console
+    catch { if (Test-Path $Chemin) { Write-Warning "État illisible ($Chemin) : $_" } }
 }
 
 # Décide la réponse et journalise. Chemin = URL brute : /a/../etat n'est pas normalisé, il vaut 404.
@@ -76,7 +77,8 @@ function Invoke-Requete($Config, [string]$Methode, [string]$Chemin, [string]$Cli
             $null = New-Item -ItemType Directory -Force $Config.journal
             Set-Content (Join-Path $Config.journal '.gitignore') '*'
         }
-        [ordered]@{ date = (Get-Date -Format o); client = $Client; methode = $Methode; chemin = $route; code = $r.Code } |
+        # champs du client tronqués ; ponytail: pas de rotation du fichier, à ajouter avec l'audit (M4)
+        [ordered]@{ date = (Get-Date -Format o); client = $Client; methode = $Methode -replace '(?s)(?<=^.{16}).+'; chemin = $route -replace '(?s)(?<=^.{200}).+'; code = $r.Code } |
             ConvertTo-Json -Compress | Add-Content (Join-Path $Config.journal 'acces.jsonl')
     } catch { Write-Warning "Journal non écrit : $_" }
     $r

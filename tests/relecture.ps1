@@ -31,6 +31,11 @@ try {
     Assert ((Invoke-Requete $config GET '/etat' '100.64.0.1' $ts "${ts}:$port").Code -eq 200) 'Host Tailscale : 200'
     Assert (Test-Path (Join-Path $config.journal '.gitignore')) 'journal ignoré par Git'
 
+    # Champs venus du client : tronqués au journal
+    $null = Invoke-Requete $config ('M' * 300) ('/' + 'a' * 5000) '127.0.0.1' '127.0.0.1'
+    $ligne = Get-Content (Join-Path $config.journal 'acces.jsonl') -Tail 1 | ConvertFrom-Json
+    Assert ($ligne.methode.Length -eq 16 -and $ligne.chemin.Length -eq 200) 'journal : champs tronqués'
+
     # Vraie détection de l'interface : des adresses, jamais « System.Object[] »
     $detectees = @(Get-AdressesTailscale)
     Assert (-not ($detectees | Where-Object { -not [Net.IPAddress]::TryParse($_, [ref]$null) })) "interface Tailscale : adresses lisibles ($($detectees.Count))"
@@ -42,7 +47,8 @@ try {
     # Port déjà pris : erreur franche, pas un repli annoncé comme un droit refusé
     $occupant = Start-Ecoute '127.0.0.1' $port
     $erreur = $null; $avis = [Collections.Generic.List[object]]::new()
-    try { Start-Ecoute @('127.0.0.1', $ts) $port 3>&1 | ForEach-Object { $avis.Add($_) } } catch { $erreur = $_ }
+    # « localhost » ne demande aucun droit : le conflit de port est la seule erreur possible (l'ordre des préfixes est aléatoire)
+    try { Start-Ecoute @('127.0.0.1', 'localhost') $port 3>&1 | ForEach-Object { $avis.Add($_) } } catch { $erreur = $_ }
     $occupant.Close()
     Assert ($erreur -and $avis.Count -eq 0) 'port pris : erreur, sans repli'
 
