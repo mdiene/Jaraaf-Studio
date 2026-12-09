@@ -60,7 +60,7 @@ test('lot entièrement fait : étape courante = clôture', () => {
 });
 
 test('lot du plan sans branche : l’écran le dit au lieu de rester muet', () => {
-  const vue = installerVueLot(el, () => {});
+  const vue = installerVueLot(el, () => {}, doc);
   vue.rafraichir(etat);
   vue.ouvrir('absent');
   assert.ok(textes(vue.noeud).includes('lot non relevé dans l’état lu'));
@@ -80,16 +80,17 @@ test('porte : cases de l’étape 3 et rappel pour un lot C', () => {
 });
 
 let focalise = null;
+const doc = { get activeElement() { return focalise; } };
 const el = (tag, texte = '', classe = '', ...enfants) => ({
   tag, enfants, attributs: {}, textContent: texte, className: classe, hidden: false,
-  append(...x) { this.enfants.push(...x); }, replaceChildren(...x) { this.enfants = x; },
+  contains(n) { return tous(this).includes(n); }, append(...x) { this.enfants.push(...x); }, replaceChildren(...x) { this.enfants = x; },
   setAttribute(k, v) { this.attributs[k] = v; }, focus() { focalise = this; },
 });
 const tous = n => [n, ...n.enfants.flatMap(tous)];
 const textes = n => tous(n).map(x => x.textContent).filter(Boolean);
 
 test('écran : halo sur la bonne étape, ticket vers son étape, balisage en texte, aucun bouton de fusion', () => {
-  const vue = installerVueLot(el, () => {});
+  const vue = installerVueLot(el, () => {}, doc);
   vue.rafraichir(etat);
   vue.ouvrir('delta-vue');
   assert.equal(vue.noeud.hidden, false);
@@ -104,11 +105,20 @@ test('écran : halo sur la bonne étape, ticket vers son étape, balisage en tex
 });
 
 test('clic sur une étape ou un ticket : le focus revient au bouton redessiné', () => {
-  const vue = installerVueLot(el, () => {});
+  const vue = installerVueLot(el, () => {}, doc);
   vue.rafraichir(etat);
   vue.ouvrir('delta-vue');
-  tous(vue.noeud).find(n => n.tag === 'button' && n.textContent === 'Fusion').onclick();
+  const b = tous(vue.noeud).find(n => n.tag === 'button' && n.textContent === 'Fusion');
+  b.focus(); b.onclick();
   assert.equal(focalise.textContent, 'Fusion');
+  assert.notEqual(focalise, b, 'bouton redessiné');
+  const avant = focalise;
+  const e = structuredClone(etat);
+  e.branches[0].agent = 'autre';
+  e.tickets[0].question = 'Autre question ?';
+  vue.rafraichir(e);
+  assert.equal(focalise.textContent, 'Fusion');
+  assert.notEqual(focalise, avant, 'refocalisé après une relecture qui change les données');
   assert.ok(tous(vue.noeud).includes(focalise), 'le bouton focalisé est dans le dessin courant');
 });
 
@@ -116,7 +126,7 @@ test('ticket J non cité : visible dans l’étape où il renvoie ; étape 4 abs
   const e = structuredClone(etat);
   e.tickets = e.tickets.filter(t => t.classe === 'J').map(t => ({ ...t, id: 'T-j' }));
   e.branches[0].etapes[1].ticket = '';
-  const vue = installerVueLot(el, () => {});
+  const vue = installerVueLot(el, () => {}, doc);
   vue.rafraichir(e);
   vue.ouvrir('delta-vue');
   tous(vue.noeud).find(n => n.tag === 'button' && n.textContent === 'T-j').onclick();
@@ -130,7 +140,7 @@ test('session sans résumé : message distinct de l’absence de session ; nom d
   assert.equal(modele(e, 'delta-vue').handoff.message, 'session relevée, sans résumé');
   assert.equal(modele(e, 'delta-echec').handoff.message, 'état de session non relevé');
   e.branches[0].lot = 'delta\u202Evue';
-  const vue = installerVueLot(el, () => {});
+  const vue = installerVueLot(el, () => {}, doc);
   vue.rafraichir(e);
   vue.ouvrir('delta\u202Evue');
   assert.ok(!tous(vue.noeud).some(n => n.textContent.includes('\u202E')));
@@ -138,8 +148,13 @@ test('session sans résumé : message distinct de l’absence de session ; nom d
 test('ticket C cité par une autre étape : listé dans les décisions qu’il fait attendre', () => {
   const e = structuredClone(etat);
   e.branches[0].etapes[2].ticket = 'T-20261209-1000-delta-bareme';
-  const vue = installerVueLot(el, () => {});
+  const vue = installerVueLot(el, () => {}, doc);
   vue.rafraichir(e);
   vue.ouvrir('delta-vue'); // courant = décisions (halo)
   assert.ok(textes(vue.noeud).includes('T-20261209-1000-delta-bareme : Quelle option retenir ?'));
+});
+test('ticket sans identifiant : renvoyé aux décisions, pas à la première étape sans ticket', () => {
+  const e = structuredClone(etat);
+  e.tickets[1].id = null;
+  assert.equal(modele(e, 'delta-vue').tickets.find(t => t.id === 'n/d').etape, 4);
 });

@@ -31,7 +31,7 @@ export function modele(etat, nom) {
   let gate = [];
   try { gate = [commande('gate', { lot: nom })]; } catch { /* nom refusé : pas de commande */ }
   // L'étape d'un ticket : celle qui le cite, sinon les décisions.
-  const etapeDe = t => { const i = SCHEMA.indexOf(sch.find(e => e.ticket === t.id)?.n); return i < 0 ? DECISION : i; };
+  const etapeDe = t => { const i = typeof t.id === 'string' && t.id ? SCHEMA.indexOf(sch.find(e => e.ticket === t.id)?.n) : -1; return i < 0 ? DECISION : i; };
   return {
     nom,
     courant,
@@ -51,7 +51,7 @@ export function modele(etat, nom) {
 }
 
 // `retour(nom)` rend le focus au bouton « Vue du lot ». Rend { noeud, ouvrir, rafraichir }.
-export function installerVueLot(el, retour) {
+export function installerVueLot(el, retour, doc) {
   const noeud = el('aside');
   noeud.id = 'vue-lot';
   noeud.hidden = true;
@@ -71,7 +71,7 @@ export function installerVueLot(el, retour) {
   };
   const foyers = new Map(); // texte du bouton -> bouton du dessin courant : le focus lui est rendu après un clic
   const bouton = (t, action) => { const b = el('button', t); b.type = 'button'; b.onclick = action; foyers.set(t, b); return b; };
-  const choisir = (i, t) => { sel = i; vu = ''; peindre(); foyers.get(t)?.focus?.({ preventScroll: true }); };
+  const choisir = i => { sel = i; vu = ''; peindre(); };
   const bloc = (t, lignes, vide) => [el('h3', t), lignes.length ? el('ul', '', '', ...lignes.map(l => el('li', l))) : el('p', vide, 'vide')];
 
   function peindre() {
@@ -80,6 +80,8 @@ export function installerVueLot(el, retour) {
     const signature = JSON.stringify([m, sel]);
     if (signature === vu) return;
     vu = signature;
+    const avait = doc?.activeElement; // refaire le dessin détruit le bouton focalisé : on lui rend le focus
+    const garde = noeud.contains?.(avait) ? avait.textContent : null;
     foyers.clear();
     const e = m.etapes[sel];
     const choisies = sel === DECISION ? m.tickets.filter(t => t.classe === 'C' || t.etape === DECISION).map(t => `${t.id} : ${t.question}`) : e.cases.map(coche);
@@ -87,14 +89,14 @@ export function installerVueLot(el, retour) {
       el('dl', '', 'entete', ...m.bandeau.flatMap(([k, v]) => [el('dt', k), el('dd', v)])),
       el('p', 'pas de fusion forcée', 'repere'),
       el('ol', '', 'circuit', ...m.etapes.map((p, i) => {
-        const li = el('li', '', `etape${p.halo ? ' halo' : ''}${i === sel ? ' choisie' : ''}`, bouton(p.nom, () => choisir(i, p.nom)), el('span', dit(ETATS, p.etat), 'etat'));
+        const li = el('li', '', `etape${p.halo ? ' halo' : ''}${i === sel ? ' choisie' : ''}`, bouton(p.nom, () => choisir(i)), el('span', dit(ETATS, p.etat), 'etat'));
         li.setAttribute('data-etat', p.etat);
         return li;
       })),
       el('h3', `Étape : ${e.nom}`),
       ...bloc('Cases et preuves', choisies, 'aucune'),
       el('h3', 'Tickets du lot'),
-      m.tickets.length ? el('table', '', '', ...m.tickets.map(t => el('tr', '', '', el('td', '', '', bouton(t.id, () => choisir(t.etape, t.id))),
+      m.tickets.length ? el('table', '', '', ...m.tickets.map(t => el('tr', '', '', el('td', '', '', bouton(t.id, () => choisir(t.etape))),
         el('td', t.question), el('td', `classe ${t.classe}`), el('td', `pour ${t.pour}`)))) : el('p', 'Aucun ticket', 'vide'),
       el('h3', 'HANDOFF'),
       ...(m.handoff.lignes.length ? [el('p', m.handoff.etat), el('ul', '', 'handoff', ...m.handoff.lignes.map(l => el('li', l)))] : [el('p', m.handoff.message, 'vide')]),
@@ -102,6 +104,7 @@ export function installerVueLot(el, retour) {
       ...(m.porte.rappel ? [el('p', m.porte.rappel, 'repere')] : []),
       el('h3', 'Commandes à copier'),
       ...m.commandes.map(c => el('code', c)));
+    foyers.get(garde)?.focus?.({ preventScroll: true });
   }
 
   return {

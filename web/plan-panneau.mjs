@@ -71,7 +71,7 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
     retour(quittee);
   };
   const x = bouton('Fermer', fermer);
-  const vueLot = installerVueLot(el, () => x.focus?.({ preventScroll: true })); // overlay fixe : le panneau reste ouvert dessous
+  const vueLot = installerVueLot(el, () => x.focus?.({ preventScroll: true }), doc); // overlay fixe : le panneau reste ouvert dessous
   panneau.append(el('header', '', '', titre, x), place, sortie, vueLot.noeud);
   panneau.onkeydown = e => {
     if (e.key !== 'Escape') return;
