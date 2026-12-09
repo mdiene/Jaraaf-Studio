@@ -1,4 +1,4 @@
-# ADR-002 : serveurs remote-control en `--spawn same-dir`
+# ADR-S02 : serveurs remote-control en `--spawn same-dir`
 
 - Date : 2026-12-06, revue prévue le 2027-01-06 (après M3)
 - Niveau d'autonomie : 4 (décision 3 de la spécification : « oui », par défaut accepté)

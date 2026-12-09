@@ -1,7 +1,7 @@
 ﻿#requires -Version 7
 # Constats des relectures de M1a : Host, détection Tailscale, journal, réponses de http.sys. Code 0 = tout passe.
 $ErrorActionPreference = 'Stop'
-$racine = Split-Path $PSScriptRoot
+$racine = Split-Path (Split-Path $PSScriptRoot)
 $script:echecs = 0
 function Assert($Condition, [string]$Nom) {
     if ($Condition) { "ok    $Nom" } else { $script:echecs++; "ECHEC $Nom" }

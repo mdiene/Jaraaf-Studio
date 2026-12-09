@@ -1,8 +1,8 @@
 ﻿#requires -Version 7
-# Analyse syntaxique et BOM de tous les .ps1 du projet (hors .scratch)
-$racine = Split-Path $PSScriptRoot
+# Analyse syntaxique et BOM de samm.ps1 et de serveur/**
+$racine = Split-Path (Split-Path $PSScriptRoot)
 $fautes = 0
-foreach ($f in Get-ChildItem $racine -Recurse -Filter *.ps1 | Where-Object { [IO.Path]::GetRelativePath($racine, $_.FullName) -notmatch '^\.' }) {
+foreach ($f in @(Get-Item "$racine/samm.ps1") + @(Get-ChildItem "$racine/serveur" -Recurse -Filter *.ps1)) {
     $erreurs = $null
     $null = [Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$erreurs)
     foreach ($e in $erreurs) { $fautes++; "$($f.FullName):$($e.Extent.StartLineNumber) : $($e.Message)" }

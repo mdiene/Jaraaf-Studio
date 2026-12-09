@@ -1,4 +1,4 @@
-# ADR-001 : pile PowerShell 7 + un fichier HTML
+# ADR-S01 : pile PowerShell 7 + un fichier HTML
 
 - Date : 2026-12-06, revue prévue le 2027-01-06 (après M2)
 - Niveau d'autonomie : 4 (décision de Moussa : « pas de sixième projet lourd »)

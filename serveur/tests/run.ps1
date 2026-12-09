@@ -1,7 +1,7 @@
 ﻿#requires -Version 7
-# Tests de M1a, sans dépendance : pwsh -NoProfile -File tests/run.ps1 (code 0 = tout passe)
+# Tests de M1a, sans dépendance : pwsh -NoProfile -File serveur/tests/run.ps1 (code 0 = tout passe)
 $ErrorActionPreference = 'Stop'
-$racine = Split-Path $PSScriptRoot
+$racine = Split-Path (Split-Path $PSScriptRoot)
 $script:echecs = 0
 function Assert($Condition, [string]$Nom) {
     if ($Condition) { "ok    $Nom" } else { $script:echecs++; "ECHEC $Nom" }
