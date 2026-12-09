@@ -43,3 +43,4 @@ body.inspecte:not([data-vue="circuit"]) { padding: 0; }
 #equipe dl { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: var(--t-petit); }
 #equipe dt { color: var(--texte-discret); }
 #equipe dd { margin-bottom: var(--esp-1); color: var(--texte-2); text-align: left; }
+#etat-lecture:not(:empty) { display: grid; gap: var(--esp-2); margin-bottom: var(--esp-4); } /* échec ou état périmé : vu depuis toutes les vues */

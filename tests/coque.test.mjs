@@ -33,6 +33,9 @@ test('page : six vues cachées au départ, rail complet, vue cachée forcée à 
     assert.match(page, new RegExp(`<a href="#/${v}">`), v);
   }
   assert.match(page, /id="ancre-nouveau"/);
+  // Échec de lecture et état périmé : au-dessus de toutes les vues, pas seulement dans Accueil.
+  assert.ok(page.indexOf('id="etat-lecture"') > 0 && page.indexOf('id="etat-lecture"') < page.indexOf('id="vue-accueil"'));
+  assert.match(lire('web/coque.mjs'), /lecture\.replaceChildren\(\.\.\.\(etat \? racine\.querySelectorAll\(':scope > \.bandeau'\) : racine\.children\)\)/);
   assert.match(page, /href="coque\.css"/);
   assert.match(lire('web/coque.css'), /\.vue\[hidden\][^{]*\{\s*display:\s*none\s*!important;?\s*\}/);
   assert.doesNotMatch(lire('web/coque.mjs'), /innerHTML|insertAdjacentHTML|outerHTML|fetch|localStorage|sendBeacon/);

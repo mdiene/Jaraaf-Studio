@@ -37,7 +37,7 @@ export function installerCoque(doc) {
   const $ = id => doc.getElementById(id);
   const vues = new Map(VUES.map(v => [v, $(`vue-${v}`)]));
   const liens = new Map(VUES.map(v => [v, doc.querySelector(`.rail a[href="#/${v}"]`)]));
-  const [select, ageBoite, bandeau, circuit, cartes] = ['projet', 'age-donnees', 'non-releve', 'circuit', 'equipe'].map($);
+  const [select, ageBoite, bandeau, circuit, cartes, lecture] = ['projet', 'age-donnees', 'non-releve', 'circuit', 'equipe', 'etat-lecture'].map($);
   const el = (tag, texte = '', ...enfants) => {
     const n = doc.createElement(tag);
     n.textContent = texte;
@@ -58,8 +58,10 @@ export function installerCoque(doc) {
   });
   aller();
 
-  // Après rendre() : l'âge passe dans la barre, le graphe dans Circuit. Rend le graphe, ou null.
+  // Après rendre() : l'âge passe dans la barre, le graphe dans Circuit, les bandeaux (échec, périmé) au-dessus de toutes les vues ;
+  // sans état, tout le message. Rend le graphe, ou null.
   return function peindre(etat, racine) {
+    lecture.replaceChildren(...(etat ? racine.querySelectorAll(':scope > .bandeau') : racine.children));
     const age = racine.querySelector(':scope > .age');
     ageBoite.replaceChildren(...(age ? [age] : []));
     const graphe = racine.querySelector(':scope > svg.graphe');

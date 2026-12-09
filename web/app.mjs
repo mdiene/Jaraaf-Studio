@@ -70,7 +70,7 @@ async function tour() {
     accueil(lecture.etat);
     animer();
   } catch (e) {
-    racine.textContent = `Affichage en échec : ${e.message}`;
+    racine.replaceChildren(Object.assign(document.createElement('p'), { className: 'bandeau rouge', textContent: `Affichage en échec : ${e.message}` }));
     peindre(null, racine);
     interaction.rafraichir(null, null);
     zoom.rafraichir(null);

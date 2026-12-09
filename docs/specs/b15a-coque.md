@@ -2,7 +2,7 @@
 
 - Classe du lot : courant ; Type : fonctionnel ; Exigences citées : ROAD-B15 (fiche I-20261209-1021, D1, D3, D4), ADR-002, ADR-003
 ## But
-Remplacer la page unique par une coque : rail à gauche (Accueil, Circuit, Plan, Lots, Équipe, Journal, Nouveau projet), barre du haut (sélecteur de projet, âge des données, Mouvement), une seule vue visible, choisie par l'adresse `#/vue` ; graphe dans Circuit à la hauteur de la fenêtre ; un seul bandeau « Non relevé » pour les blocs absents. Lecture seule, aucune action nouvelle, rien sous web/actions/**.
+Remplacer la page unique par une coque : rail à gauche (Accueil, Circuit, Plan, Lots, Équipe, Journal, Nouveau projet), barre du haut (sélecteur de projet, âge des données, Mouvement), une seule vue visible, choisie par l'adresse `#/vue` ; graphe dans Circuit à la hauteur de la fenêtre ; un seul bandeau « Non relevé » pour les blocs absents ; l'échec de lecture et l'état périmé au-dessus de toutes les vues ; la vue Équipe montre les cartes des agents de B10 (`equipe()`, champs seulement). Lecture seule, aucune action nouvelle, rien sous web/actions/**.
 ## Critères d'acceptation (binaires, `node --test tests/*.test.mjs`)
 - [ ] `tests/coque.test.mjs` : `vueDe` rend la vue de `#/accueil` … `#/journal`, et `accueil` pour une adresse vide ou inconnue ; `montrer` laisse une seule vue sans `hidden` et pose `aria-current="page"` sur sa seule entrée du rail.
 - [ ] `tests/coque.test.mjs` : la feuille force `display: none` sur toute vue `[hidden]` (aucune vue masquée cliquable) ; la page porte les six vues, toutes `hidden` au départ (le routeur choisit).

@@ -35,3 +35,5 @@ Skills chargés : scratch-methode, seetkat. Aucun absent. Worktree : .scratch\wo
 - [auto] étape porte : FAIL (bf9fcf94f4) 2026-12-09T15:59:03Z
 - [auto] étape porte : PASS (d3778fdff1) 2026-12-09T15:59:56Z
 - [auto] étape relecture : ECARTS (d3778fdff1) 2026-12-09T16:01:30Z
+- [auto] étape porte : PASS (d6b6311a60) 2026-12-09T16:02:36Z
+- [auto] étape relecture : ECARTS (d6b6311a60) 2026-12-09T16:03:54Z
