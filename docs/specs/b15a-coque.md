@@ -10,7 +10,13 @@ Remplacer la page unique par une coque : rail à gauche (Accueil, Circuit, Plan,
 - [ ] `tests/coque.test.mjs` : le sélecteur liste « Tous les projets » puis `projets[].nom` en amont, le projet courant en dépôt ; un nom hors `NOM_PROJET` n'y entre pas ; texte posé par textContent.
 - [ ] Navigateur (Edge sans tête, fixtures depot-alpha et amont) : chaque vue ouverte par son adresse s'affiche seule, `#/vue` rechargé rend la même vue, aucune erreur de console, aucun décalage de mise en page après la première lecture (CLS relevé à 0) ; captures avant/après de chaque vue à 1 440 × 900 (scripts/captures.ps1 -Taille 1440,900).
 ## Chemins prévus
-- web/coque.mjs ; web/coque.css ; web/app.mjs ; web/index.html ; web/vue.mjs ; web/style.css ; tests/coque.test.mjs ; scripts/captures.ps1 ; docs/specs/b15a-coque.md ; .xamxam/** ; .claude/HANDOFF-b15a-coque.md
+- web/coque.mjs ; web/coque.css ; web/app.mjs ; web/index.html ; web/vue.mjs ; tests/coque.test.mjs ; scripts/captures.ps1 ; docs/specs/b15a-coque.md ; .xamxam/** ; .claude/HANDOFF-b15a-coque.md
+## Preuves du critère 5 (relevé du 09/12, commit relu d3778fd)
+- Relevé : Edge sans tête, `--dump-dom`, fenêtre 1 440 × 900, relevé injecté avant app.mjs (erreurs `error`, `unhandledrejection`, `console.error` ; entrées `layout-shift`), lu à 6,5 s (deux lectures de l'état). Chaque adresse est un chargement neuf : c'est le rechargement de `#/vue`. Deux passages complets, identiques :
+  - depot-sessions `#/accueil`, `#/circuit`, `#/plan`, `#/lots`, `#/equipe`, `#/journal` : une seule vue visible, celle de l'adresse ; `aria-current` sur sa seule entrée ; 0 élément rendu dans les vues cachées ; 0 erreur ; CLS 0.
+  - amont `#/circuit` et `#/accueil` : idem, message « se lit par projet » dans Circuit ; depot-alpha `#/inconnue` : Accueil ; `#/circuit` puis `location.hash = '#/lots'` à 3 s : vue Lots seule.
+- Un premier passage, avant ces deux, avait noté une fois un événement `error` sans message sur `#/journal` ; non reproduit en trois passages (cause inconnue, noté au HANDOFF).
+- Captures 1 440 × 900 (`scripts/captures.ps1 -Taille 1440,900 -Seulement coque-*`), dans `.scratch/reports/captures/` du dépôt d'origine, listées dans son INDEX.md : avant `20261209-1545-coque-*.png` (8), après `20261209-1557-coque-*.png` (8) : depot-accueil, -circuit, -plan, -lots, -equipe, -journal, alpha-accueil, amont-accueil.
 ## Tests modifiés
 - aucun
 ## Hors périmètre
