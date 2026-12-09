@@ -1,12 +1,13 @@
 {
   "version": 3,
-  "note": "Noyau inviolable (décision de Moussa, 27/11/2026). Aucune commande, aucun scellé, aucun agent ne l'assouplit. Modifiable par Moussa seul : relire, puis scratch.ps1 sceller-trousse (OUI en console). Lu par scratch.ps1 (validate, seal -Auto, avant-push, interdictions proposées) et par les crochets de Jaraaf (garde-noyau, journal-commande). 0.12 (K12a) : formes masquées du push (alias, variable, chaîne construite, encodage), fichiers internes de Git, ticket de push ; 0.13 (K15g) : skills et agents écrits par une commande de téléchargement, fichier téléchargé ou URL passé à claude -p, crochets fermés en cas de panne ; 0.14 (K16) : tabax.ps1, alias de scratch.ps1, traité comme lui ; aussi appliqué aux agents par .scratch/hooks/guard-protected.ps1 (copie .scratch/hooks/noyau.json posée par refresh).",
+  "note": "Noyau inviolable (décision de Moussa, 27/11/2026). Aucune commande, aucun scellé, aucun agent ne l'assouplit. Modifiable par Moussa seul : relire, puis scratch.ps1 sceller-trousse (OUI en console). Lu par scratch.ps1 (validate, seal -Auto, avant-push, interdictions proposées) et par les crochets de Jaraaf (garde-noyau, journal-commande). 0.12 (K12a) : formes masquées du push (alias, variable, chaîne construite, encodage), fichiers internes de Git, ticket de push ; 0.13 (K15g) : skills et agents écrits par une commande de téléchargement, fichier téléchargé ou URL passé à claude -p, crochets fermés en cas de panne ; 0.14 (K16) : tabax.ps1, alias de scratch.ps1, traité comme lui ; aussi appliqué aux agents par .scratch/hooks/guard-protected.ps1 (copie .scratch/hooks/noyau.json posée par refresh). 0.27 : push seulement sur ordre GO de Moussa, confirmé de façon interactive, sur un SHA vérifié.",
   "commandes": [
     { "id": "nouveau-projet", "re": "(?i)(-File\\s+|&\\s*|\\.\\s+|(^|[;|(]\\s*))[\\\"']?[^\\s\\\"';|&]*nouveau-projet\\.ps1" },
     { "id": "push", "re":"(?i)\\bgit\\b[^|;&\\r\\n]*\\spush\\b" },
         { "id": "push-indirect", "re": "(?is)^(?=.*(?<![\\w.-])push(?![\\w-]|\\s*\\())(?=.*(\\bgit\\b|(^|[\\s;|{(])&|\\biex\\b|Invoke-Expression|Start-Process|\\balias\\b))" },
     { "id": "push-masque", "re": "(?i)p[`^]u[`^]?s[`^]?h|pu[`^]s[`^]?h|pus[`^]h" },
     { "id": "pousser", "re": "(?i)(scratch|tabax)\\.ps1[\\\"']?\\s+(pousser|ticket-push)\\b" },
+    { "id": "pousser-jaraaf", "re": "(?i)jaraaf\\.ps1[\\\"']?\\s+[\\\"']?pousser(?![\\w-])" },
     { "id": "encodage", "re": "(?i)\\b(pwsh|powershell)(\\.exe)?\\b[^|;&\\r\\n]*\\s-e(c|nc?\\w*)?(\\s|$)|FromBase64String|\\[scriptblock\\]::Create|\\b(iex|Invoke-Expression)\\b" },
     { "id": "construction", "re": "(?is)^(?=.*\\bgit\\b)(?=.*(['\\\"]\\s*\\+\\s*['\\\"]|['\\\"]\\s*-(f|join|replace)\\b|\\[char\\]|-join\\b))" },
     { "id": "appel-dynamique", "re": "(?is)^(?=.*(^|[\\s;|{(])[&.]\\s*[($])(?=.*(['\\\"]\\s*\\+\\s*['\\\"]|['\\\"]\\s*-(f|join|replace)\\b|\\[char\\]|-join\\b))" },
@@ -57,7 +58,8 @@
     "Bash(*scratch.ps1 pousser*)",
     "PowerShell(*scratch.ps1 pousser*)",
     "Bash(*tabax.ps1 pousser*)",
-    "PowerShell(*tabax.ps1 pousser*)"
+    "PowerShell(*tabax.ps1 pousser*)",
+    "Bash(*jaraaf.ps1 pousser*)", "PowerShell(*jaraaf.ps1 pousser*)"
   ],
   "cles_config": ["criticality.validated_by_human"]
 }

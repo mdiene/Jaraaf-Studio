@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 
 const ICI = path.dirname(fileURLToPath(import.meta.url))
 const ECRITURE = ['Write', 'Edit', 'MultiEdit', 'NotebookEdit']
-const COMMANDE = ['Bash', 'PowerShell']
+const COMMANDE = ['Bash', 'PowerShell', 'Monitor']
 
 class Refus extends Error {}
 const refuser = m => { throw new Refus(m) }
@@ -110,6 +110,16 @@ function protege(p, ctx) {
   return true
 }
 
+const FICHIER_PUSH = /jaraaf[\\/]+([^\\/]+[\\/]+)?(push[\\/]+pret\.|decisions\.jsonl)/i
+// mêmes motifs que outils/pousser.ps1 (Test-PushReserve) : jugés sans guillemets ni accents graves
+function pushReserve(commande) {
+  const n = commande.replace(/["'`^]/g, '')
+  if (/jaraaf(\.ps1)?(?![\w-])/i.test(n) && /(?<![\w.-])(pousser|pret-a-pousser)(?![\w-])/i.test(n)) return true
+  if (/(jaraaf\.ps1|jaraaf[\\/]+jaraaf)\s+[-$@(]/i.test(n) || /(^|[\\/\s=:(+])go-[^\s\\/]*\.txt|JARAAF_COURTIER/i.test(n)) return true
+  return /(^|[\\/\s=(:])(push[\\/]+pret\.|decisions\.jsonl)/i.test(n) &&
+    /(>|\btee\b|sed\s+-i|perl\s+-pi|truncate|Set-Content|Add-Content|Clear-Content|Out-File|Set-Item|Copy-Item|Move-Item|Remove-Item|Rename-Item|New-Item|\b(cp|mv|rm|del|ri|sc|clc|ac|ren|rni|mi|ni)\b|::(Write|Append|Delete|Move|Copy|Replace|Create|Open))/i.test(n)
+}
+
 // ---------- noyau : jamais assoupli, même avec la dérogation
 function noyau(outil, fichier, commande) {
   if (COMMANDE.includes(outil) && /(scratch|tabax)\.ps1["']?\s+accord\b/i.test(commande))
@@ -120,9 +130,13 @@ function noyau(outil, fichier, commande) {
     refuser('scratch : jaraaf\\commandes.json (liste fermée des commandes, rescellée par jaraaf.ps1 sceller-commandes) et jaraaf.config.json (chemins C, réglages des projets) sont réservés à Moussa. Ne reformule pas la commande.')
   if (ECRITURE.includes(outil) && /(^|[\\/])\.git[\\/]+(config$|hooks([\\/]|$))|(^|[\\/])\.(gitconfig|git-credentials)$|[\\/]AppData[\\/]+Local[\\/]+scratch[\\/]|\.gatekey$/i.test(fichier))
     refuser(`scratch : écriture refusée (${fichier}) : fichiers internes de Git et clés de scratch réservés à Moussa. Ne reformule pas la commande.`)
+  if (ECRITURE.includes(outil) && FICHIER_PUSH.test(fichier))
+    refuser(`scratch : écriture refusée (${fichier}) : résumé avant push et decisions.jsonl écrits par jaraaf.ps1 seul.`)
   if (!COMMANDE.includes(outil) || !commande) return
   if (/jaraaf\.ps1["']?\s+autoriser\b/i.test(commande))
     refuser("scratch : jaraaf.ps1 autoriser se lance seulement dans la fenêtre Jaraaf, avec l'accord de Moussa. Ne reformule pas la commande.")
+  if (pushReserve(commande))
+    refuser('scratch : le push sur ordre, son résumé et decisions.jsonl appartiennent à la fenêtre Jaraaf. Une session de lot ne pousse jamais. Ne reformule pas la commande.')
   const f = path.join(ICI, 'noyau.json')
   if (!existsSync(f)) return
   for (const r of lireJson(f).commandes) {

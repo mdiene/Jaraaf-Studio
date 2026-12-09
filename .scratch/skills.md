@@ -1,4 +1,4 @@
-# Registre des skills de la session (Tabax + Jaraaf, méthode 3.1, trousse 0.26)
+# Registre des skills de la session (Tabax + Jaraaf, méthode 3.1, trousse 0.27)
 Réinjecté au démarrage, après /clear et après compaction. Modifiable par Moussa seul (.scratch est protégé).
 Rôles : la session de projet exécute (un lot, son worktree) ; le Jaraaf du projet supervise sans coder et ne relit que les tickets marqués « doute: oui ».
 Ticket S : appliquer le défaut tout de suite, le noter (ligne defauts_appliques de l'état), continuer ; Moussa revoit chaque jour les défauts appliqués.
