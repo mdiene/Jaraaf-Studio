@@ -7,7 +7,7 @@ export const NOMS = ['Fiche et ticket', 'Spécification', 'Code et tests', 'Port
 const SCHEMA = [0, 1, 2, 3, null, 4, 5, 6]; // étape de la méthode -> `etapes[].n` ; les décisions n'ont pas d'étape relevée
 const DECISION = 4;
 const RELEVE = 'non relevé';
-const cases = e => liste(e?.cases).map(c => ({ fait: c.fait === true, texte: texte(c.texte), preuve: texte(c.preuve) }));
+const cases = e => liste(e?.cases).map(c => ({ fait: c.fait === true, texte: net(c.texte) || 'n/d', preuve: net(c.preuve) || 'n/d' }));
 const coche = c => `${c.fait ? '✓' : '✗'} ${c.texte} · ${c.preuve}`;
 
 export function modele(etat, nom) {
@@ -37,7 +37,7 @@ export function modele(etat, nom) {
     courant,
     etapes,
     bandeau: [
-      ['classe', texte(b.classe)],
+      ['classe', net(b.classe) || 'n/d'],
       ['étape', sch.length ? `${courant + 1} sur 8` : RELEVE],
       ['porte', porte === 'fait' ? 'PASS' : porte === 'echec' ? 'échec' : porte ? 'pas encore' : RELEVE],
       ['relecture', typeof b.relecture_perimee === 'boolean' ? (b.relecture_perimee ? 'périmée' : 'à jour') : RELEVE],
@@ -69,8 +69,8 @@ export function installerVueLot(el, retour, doc) {
     e.stopPropagation(); // le panneau et le graphe gardent leur propre Échap
     fermer();
   };
-  const foyers = new Map(); // texte du bouton -> bouton du dessin courant : le focus lui est rendu après un clic
-  const bouton = (t, action) => { const b = el('button', t); b.type = 'button'; b.onclick = action; foyers.set(t, b); return b; };
+  const foyers = new Map(); // clé -> bouton du dessin courant : le focus lui est rendu après un clic
+  const bouton = (t, action, cle) => { const b = el('button', t); b.type = 'button'; b.onclick = action; b.cle = cle; foyers.set(cle, b); return b; };
   const choisir = i => { sel = i; vu = ''; peindre(); };
   const bloc = (t, lignes, vide) => [el('h3', t), lignes.length ? el('ul', '', '', ...lignes.map(l => el('li', l))) : el('p', vide, 'vide')];
 
@@ -81,7 +81,7 @@ export function installerVueLot(el, retour, doc) {
     if (signature === vu) return;
     vu = signature;
     const avait = doc?.activeElement; // refaire le dessin détruit le bouton focalisé : on lui rend le focus
-    const garde = noeud.contains?.(avait) ? avait.textContent : null;
+    const garde = noeud.contains?.(avait) ? avait.cle : null;
     foyers.clear();
     const e = m.etapes[sel];
     const choisies = sel === DECISION ? m.tickets.filter(t => t.classe === 'C' || t.etape === DECISION).map(t => `${t.id} : ${t.question}`) : e.cases.map(coche);
@@ -89,14 +89,14 @@ export function installerVueLot(el, retour, doc) {
       el('dl', '', 'entete', ...m.bandeau.flatMap(([k, v]) => [el('dt', k), el('dd', v)])),
       el('p', 'pas de fusion forcée', 'repere'),
       el('ol', '', 'circuit', ...m.etapes.map((p, i) => {
-        const li = el('li', '', `etape${p.halo ? ' halo' : ''}${i === sel ? ' choisie' : ''}`, bouton(p.nom, () => choisir(i)), el('span', dit(ETATS, p.etat), 'etat'));
+        const li = el('li', '', `etape${p.halo ? ' halo' : ''}${i === sel ? ' choisie' : ''}`, bouton(p.nom, () => choisir(i), 'e' + i), el('span', dit(ETATS, p.etat), 'etat'));
         li.setAttribute('data-etat', p.etat);
         return li;
       })),
       el('h3', `Étape : ${e.nom}`),
       ...bloc('Cases et preuves', choisies, 'aucune'),
       el('h3', 'Tickets du lot'),
-      m.tickets.length ? el('table', '', '', ...m.tickets.map(t => el('tr', '', '', el('td', '', '', bouton(t.id, () => choisir(t.etape))),
+      m.tickets.length ? el('table', '', '', ...m.tickets.map((t, k) => el('tr', '', '', el('td', '', '', bouton(t.id, () => choisir(t.etape), 't' + k)),
         el('td', t.question), el('td', `classe ${t.classe}`), el('td', `pour ${t.pour}`)))) : el('p', 'Aucun ticket', 'vide'),
       el('h3', 'HANDOFF'),
       ...(m.handoff.lignes.length ? [el('p', m.handoff.etat), el('ul', '', 'handoff', ...m.handoff.lignes.map(l => el('li', l)))] : [el('p', m.handoff.message, 'vide')]),
@@ -109,6 +109,7 @@ export function installerVueLot(el, retour, doc) {
 
   return {
     noeud,
+    cacher,
     ouvrir(choisi) {
       nom = choisi;
       vu = '';

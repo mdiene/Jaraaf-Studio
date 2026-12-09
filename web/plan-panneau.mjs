@@ -59,6 +59,7 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
   let etat = null, modele = null, cle = null, vu = '', table = null, charge = false, saisie = '';
 
   const cacher = () => {
+    vueLot?.cacher(); // la vue du lot ne survit pas au panneau qui l'a ouverte
     cle = null;
     vu = '';
     panneau.hidden = true;
@@ -71,7 +72,8 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
     retour(quittee);
   };
   const x = bouton('Fermer', fermer);
-  const vueLot = installerVueLot(el, () => x.focus?.({ preventScroll: true }), doc); // overlay fixe : le panneau reste ouvert dessous
+  let origine = null; // bouton « Vue du lot » d'où l'on vient
+  const vueLot = installerVueLot(el, () => (origine?.isConnected ? origine : x).focus?.({ preventScroll: true }), doc); // overlay fixe : le panneau reste ouvert dessous
   panneau.append(el('header', '', '', titre, x), place, sortie, vueLot.noeud);
   panneau.onkeydown = e => {
     if (e.key !== 'Escape') return;
@@ -143,7 +145,7 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
         modele.releve ? bouton(p.enAvant ? 'Retirer de l’avant' : 'Mettre en avant', () => preparer('priorite', p))
           : el('p', 'Plan non relevé : pas d’entrée de file à mettre en avant.'),
         ...d.critiques.map(id => bouton(`Arbitrer ${id}`, () => arbitrer(id))),
-        ...p.lots.map(l => bouton(`Vue du lot ${net(l.nom)}`, () => vueLot.ouvrir(l.nom))),
+        ...p.lots.map(l => bouton(`Vue du lot ${net(l.nom)}`, b => { origine = b; vueLot.ouvrir(l.nom); })),
         bouton('Localiser dans le graphe', () => localiser(d.noeud)),
         bouton('Voir les tickets', () => preparer('chercher', p)),
         el('label', 'Remarque ', '', champ),
@@ -155,6 +157,7 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
     noeud: panneau,
     cacher,
     ouvrir(p) {
+      vueLot.cacher();
       cle = cleDe(p);
       vu = '';
       saisie = '';

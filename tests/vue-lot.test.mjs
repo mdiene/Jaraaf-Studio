@@ -153,6 +153,16 @@ test('ticket C cité par une autre étape : listé dans les décisions qu’il f
   vue.ouvrir('delta-vue'); // courant = décisions (halo)
   assert.ok(textes(vue.noeud).includes('T-20261209-1000-delta-bareme : Quelle option retenir ?'));
 });
+test('cacher referme la vue ; une relecture ne la rouvre pas', () => {
+  const vue = installerVueLot(el, () => {}, doc);
+  vue.rafraichir(etat);
+  vue.ouvrir('delta-vue');
+  vue.cacher();
+  assert.equal(vue.noeud.hidden, true);
+  vue.rafraichir(etat);
+  assert.equal(vue.noeud.hidden, true);
+});
+
 test('ticket sans identifiant : renvoyé aux décisions, pas à la première étape sans ticket', () => {
   const e = structuredClone(etat);
   e.tickets[1].id = null;
