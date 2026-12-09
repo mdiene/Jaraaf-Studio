@@ -25,7 +25,7 @@ export function modele(etat, nom) {
   // Le halo va sur le premier blocage du circuit : un échec, puis la décision attendue, puis une question.
   const bloque = !sch.length ? -1 : [etapes.findIndex(e => e.etat === 'echec'), attend ? DECISION : -1, etapes.findIndex(e => e.etat === 'question')].find(i => i >= 0) ?? -1;
   if (bloque >= 0) etapes[bloque].halo = true;
-  const courant = bloque >= 0 ? bloque : Math.max(0, etapes.findIndex(e => e.etat !== 'fait'));
+  const courant = bloque >= 0 ? bloque : (i => i < 0 ? etapes.length - 1 : i)(etapes.findIndex(e => e.etat !== 'fait'));
   const porte = de(3)?.etat;
   const mienne = sessions(etat).sessions.find(x => x.lot === nom);
   let gate = [];

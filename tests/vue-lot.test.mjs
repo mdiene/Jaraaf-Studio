@@ -51,6 +51,14 @@ test('échec de porte et ticket C ensemble : le halo reste sur la porte, antéri
   assert.equal(m.courant, 3);
 });
 
+test('lot entièrement fait : étape courante = clôture', () => {
+  const e = structuredClone(etat);
+  e.branches[1].etapes.forEach(p => { p.etat = 'fait'; });
+  const m = modele(e, 'delta-echec');
+  assert.equal(m.courant, 7);
+  assert.deepEqual(m.bandeau[1], ['étape', '8 sur 8']);
+});
+
 test('lot du plan sans branche : l’écran le dit au lieu de rester muet', () => {
   const vue = installerVueLot(el, () => {});
   vue.rafraichir(etat);
