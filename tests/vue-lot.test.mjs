@@ -18,7 +18,7 @@ const ATTENDUS = {
   'delta-echec': {
     etats: ['fait', 'fait', 'fait', 'echec', 'a_venir', 'a_venir', 'a_venir', 'a_venir'],
     halo: 3,
-    bandeau: [['classe', 'courant'], ['étape', '4 sur 8'], ['porte', 'échec'], ['relecture', 'à jour'], ['décisions en attente', '0']],
+    bandeau: [['classe', 'courant'], ['étape', '4 sur 8'], ['porte', 'échec'], ['relecture', 'non relevé'], ['décisions en attente', '0']],
     tickets: {},
     commandes: ['scratch.ps1 gate -Name delta-echec'],
   },

@@ -12,7 +12,7 @@ Un écran par lot, ouvert par « Vue du lot » du panneau de paquet : bandeau, c
 - [x] même test : un ticket du lot renvoie à l'étape qui le cite, sinon à « Décisions de Moussa »
 - [x] même test : le HANDOFF (`sessions[].resume`) est rendu comme texte (`<b>` non interprété) ; sans session : « état de session non relevé »
 - [x] même test : les commandes sont égales à la table d'attendus (gate seule ; pause et renvoi absents de la liste fermée : non proposés) ; aucun bouton de fusion
-- [x] `node --test tests/*.test.mjs` : vert ; contrôle Edge sans tête : 0 erreur de console (preuve : DevTools, 0 erreur, capture .scratch/reports/captures/b14a-vue-lot.png ; halo sur « Décisions de Moussa », HANDOFF en texte, commande gate)
+- [x] `node --test tests/*.test.mjs` : vert ; contrôle Edge sans tête : 0 erreur de console (preuve : docs/specs/b14a-vue-lot-preuve.md ; DevTools, 0 erreur, capture .scratch/reports/captures/b14a-vue-lot.png ; halo sur « Décisions de Moussa », HANDOFF en texte, commande gate)
 
 ## Chemins prévus
 web/vue-lot.mjs, web/vue-lot.css, web/plan-panneau.mjs, web/style.css (import), fixtures/depot-vue-lot.json, tests/vue-lot.test.mjs

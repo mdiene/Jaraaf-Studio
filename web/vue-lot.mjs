@@ -40,7 +40,7 @@ export function modele(etat, nom) {
       ['classe', texte(b.classe)],
       ['étape', sch.length ? `${courant + 1} sur 8` : RELEVE],
       ['porte', porte === 'fait' ? 'PASS' : porte === 'echec' ? 'échec' : porte ? 'pas encore' : RELEVE],
-      ['relecture', b.relecture_perimee === true ? 'périmée' : 'à jour'],
+      ['relecture', typeof b.relecture_perimee === 'boolean' ? (b.relecture_perimee ? 'périmée' : 'à jour') : RELEVE],
       ['décisions en attente', String(tickets.length)],
     ],
     tickets: tickets.map(t => ({ id: net(t.id) || 'n/d', question: net(t.question) || 'n/d', classe: net(t.classe) || 'n/d', pour: net(t.pour) || 'n/d', etape: etapeDe(t) })),
