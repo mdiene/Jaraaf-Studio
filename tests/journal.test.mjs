@@ -21,6 +21,11 @@ const ATTENDUS = [
 ];
 for (const [crit, attendu] of ATTENDUS) test(`filtrer ${JSON.stringify(crit)}`, () => assert.deepEqual(ids(crit), attendu));
 
+test('filtrer : un événement sans date passe après les datés', () => {
+  const e = [{ texte: 'sans date' }, { date: '2026-12-09T09:00:00Z', texte: 'ancien' }, { date: '2026-12-09T10:00:00Z', texte: 'récent' }];
+  assert.deepEqual(filtrer(e).map(x => x.texte), ['récent', 'ancien', 'sans date']);
+});
+
 test('valeurs : triées, sans doublon, n/d pour un champ absent', () => {
   assert.deepEqual(valeurs(journal), {
     projet: ['alpha', 'beta'],

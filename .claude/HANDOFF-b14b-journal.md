@@ -20,3 +20,4 @@ Porte et relecture de la partie sans serveur (moins de 150 lignes de production 
 - [auto] étape porte : PASS (963c55dac6) 2026-12-09T19:50:29Z
 - [auto] étape relecture : OK (e533748936) 2026-12-09T19:53:32Z
 - [auto] étape porte : PASS (f5f47a8e51) 2026-12-09T19:54:17Z
+- [auto] étape relecture : ECARTS (b36538c853) 2026-12-09T19:55:57Z

@@ -16,7 +16,7 @@ Composant `web/journal.mjs` : liste d'événements {date, projet, lot, agent, na
 - [x] `node --test tests/*.test.mjs` : vert ; contrôle navigateur : 0 erreur de console (preuve : docs/specs/b14b-journal-preuve.md)
 
 ## Chemins prévus
-web/journal.mjs, web/journal.css, web/vue-lot.mjs, web/style.css (import), tests/journal-evenements.json (hors fixtures/ : le contrôle de forme y impose le schéma etat-circuit), tests/journal.test.mjs
+web/journal.mjs, web/vue-lot.mjs, web/vue-lot.css (une règle), tests/journal-evenements.json (hors fixtures/ : le contrôle de forme y impose le schéma etat-circuit), tests/journal.test.mjs
 
 ## Hors périmètre
 Source serveur (serveur/**, web/actions/**) : décision C en attente ; rail (B15).

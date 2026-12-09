@@ -6,10 +6,10 @@ const liste = v => Array.isArray(v) ? v.filter(e => e && typeof e === 'object') 
 
 export const valeurs = evts => Object.fromEntries(AXES.map(a => [a, [...new Set(liste(evts).map(e => lu(e[a])))].sort()]));
 
-// Critères vides ignorés ; du plus récent au plus ancien (dates ISO).
+// Critères vides ignorés ; du plus récent au plus ancien (dates ISO), les événements sans date à la fin.
 export const filtrer = (evts, crit = {}) => liste(evts)
   .filter(e => AXES.every(a => !crit[a] || lu(e[a]) === crit[a]))
-  .sort((x, y) => lu(y.date).localeCompare(lu(x.date)));
+  .sort((x, y) => (typeof y.date === 'string' && y.date ? y.date : '').localeCompare(typeof x.date === 'string' && x.date ? x.date : '')); // sans date : en dernier
 
 // Sorties de changements() (web/trace.mjs) : la trace B4 devient un filtre sur `nature`.
 export const depuisTrace = (sorties, projet, date) => sorties.map(s => ({ date, projet, lot: 'n/d', agent: 'n/d', nature: s.tag, texte: s.texte }));
