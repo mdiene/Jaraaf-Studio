@@ -1,4 +1,4 @@
-# Registre des skills de la session (Tabax + Jaraaf, méthode 3.1, trousse 0.28)
+# Registre des skills de la session (Tabax + Jaraaf, méthode 3.1, trousse 0.29)
 Réinjecté au démarrage, après /clear et après compaction. Modifiable par Moussa seul (.scratch est protégé).
 Rôles : la session de projet exécute (un lot, son worktree) ; le Jaraaf du projet supervise sans coder et ne relit que les tickets marqués « doute: oui ».
 Ticket S : appliquer le défaut tout de suite, le noter (ligne defauts_appliques de l'état), continuer ; Moussa revoit chaque jour les défauts appliqués.
@@ -12,16 +12,17 @@ Règle : charger le skill de l'étape en cours (outil Skill) juste avant de la f
 Ouverture (toujours, dans cet ordre)
 - scratch-methode : rituel, invariants, lot, porte, coupe-circuit, état et tickets pour Jaraaf, classes R/S/C
 Puis, à l'ouverture, la commande tabax.ps1 xamxam chercher -Mots "<mots>" : « l'a-t-on déjà résolu ? » avant de coder (base .xamxam du dépôt, sans IA)
-(0.13, K15a : jaraaf sert au seul superviseur, mozaic-dev-method au seul cadrage, mozaic-skill-bootstrapper à l'installation ; aucun des trois ne se charge à l'ouverture d'une session de lot.)
+(0.13, K15a : jaraaf sert au seul superviseur, soskat au seul cadrage (fondation, audit, mission, ADR) ; ni l'un ni l'autre ne se charge à l'ouverture d'une session de lot.)
 
 Par agent et par étape (équipe : agents.json ; un agent charge les skills de sa ligne)
 - Defarkat (developpeur), Coder : tdd-workflow (test d'abord) ; typescript-patterns, react-patterns, frontend-patterns (web) ; backend-patterns (passerelle, API)
-- Denckat (base-donnees), Coder : postgres-patterns, database-migrations ; tdd-workflow (renvoi)
+- Denckat (base-donnees), Coder : postgres-patterns, database-migrations ; migration en trois temps : élargir, migrer, contracter (la porte classe C la seule contraction) ; tdd-workflow (renvoi)
 - Jéemkat (testeur), Vérifier avant la porte : verification-loop ; e2e-testing (un seul run Playwright) ; accessibility (renvoi)
 - Saytukat (controleur), Relire : /code-review medium (intégré à Claude Code)
 - Aar (conformite), Vérifier avant la porte : aegis-conformite-app (données, authentification, documents, API, interface) ; scanner scratch-kit\outils\aar\aegis_scan.py (lancé par la porte)
 - designer (designer), Interface : frontend-design (direction visuelle) ; accessibility ; react-patterns, frontend-patterns (renvoi) ; skills_ui_requis du projet (jaraaf.config.json) dès que le lot touche ses chemins_ui
-- Jaraaf (superviseur, tranche J) : council (choix ambigu) ; architecture-decision-records (ADR) ; analyse-decision-critique (J en doute et cadrage seulement)
+- Soskat (architecte), Cadrer : soskat (fonder, auditer, mission, adr, revue) ; architecture-decision-records (agent principal ; renvoi pour Jaraaf et Bëkk-néeg) ; search-first (existant avant de concevoir)
+- Jaraaf (superviseur, tranche J) : council (choix ambigu) ; architecture-decision-records (renvoi : Soskat est l'agent principal) ; analyse-decision-critique (J en doute et cadrage seulement)
 - Bëkk-néeg (idées, benchmarks, recherche) : search-first (existant avant de coder) ; benchmark-methodology
 - Seetkat (relecture unique des lots C) : seetkat
 

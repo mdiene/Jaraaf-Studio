@@ -133,6 +133,10 @@ function noyau(outil, fichier, commande) {
   if (ECRITURE.includes(outil) && FICHIER_PUSH.test(fichier))
     refuser(`scratch : écriture refusée (${fichier}) : résumé avant push et decisions.jsonl écrits par jaraaf.ps1 seul.`)
   if (!COMMANDE.includes(outil) || !commande) return
+  if (/jaraaf\.ps1[^\r\n|;&]*\bmission\b[^\r\n|;&]*\bsigner\b/i.test(commande) || /(scratch|tabax)\.ps1[^\r\n|;&]*\bexemples-valider\b/i.test(commande))
+    refuser('Tabax : signer une mission (jaraaf.ps1 mission signer) et valider des exemples (scratch.ps1 exemples-valider) sont réservés à Moussa, dans un terminal. Ne reformule pas la commande.')
+  if (/(LOCALAPPDATA|LocalApplicationData|\bAPPDATA\b|AppData[\\/])/i.test(commande) && /(?<![.\w-])scratch[\\/]/i.test(commande))
+    refuser('Tabax : le dossier local de la trousse (clés, scellés, signatures de mission, jeux d\'exemples validés) est réservé à Moussa. Ne reformule pas la commande.')
   if (/jaraaf\.ps1["']?\s+autoriser\b/i.test(commande))
     refuser("scratch : jaraaf.ps1 autoriser se lance seulement dans la fenêtre Jaraaf, avec l'accord de Moussa. Ne reformule pas la commande.")
   if (pushReserve(commande))
@@ -185,7 +189,12 @@ function equipe(entree, outil, fichier, commande, ctx, env) {
   const memoire = rel && new RegExp(`^\\.claude/agent-memory/(${id}|${role.replace(/[^\w-]/g, '')})/`, 'i').test(rel)
 
   const agent = agents.find(a => a.id === id)
-  if (agent?.ecriture && !memoire && !(rel && agent.ecriture.some(g => glob(g).test(rel))))
+  // 0.29 (K29h1) : ecriture_hors_depot = globs relatifs au dossier Jaraaf (<projet>/missions/** pour Soskat), jamais ailleurs
+  const jd = slash(env.JARAAF_DIR || 'C:/IT-Mozaic/jaraaf')
+  const reel = p => { let d = p; while (d && !existsSync(d)) { const h = path.dirname(d); if (h === d) return null; d = h } try { return slash(realpathSync(d)) + p.slice(d.length) } catch { return null } }
+  const horsOk = sous(abs, jd) && (agent?.ecriture_hors_depot || []).some(g => glob(g).test(abs.slice(jd.length + 1))) &&
+    (r => r && sous(r, reel(jd) || jd) && (agent.ecriture_hors_depot || []).some(g => glob(g).test(r.slice((reel(jd) || jd).length + 1))))(reel(abs))   // lien ou jonction : le chemin réel doit rester dans le dossier Jaraaf
+  if (agent?.ecriture && !memoire && !horsOk && !(rel && agent.ecriture.some(g => glob(g).test(rel))))
     refuser(`${id} n'écrit que dans ${agent.ecriture.join(', ') || 'rien (lecture seule)'} : ${rel ?? abs} refusé (agents.json).`)
 
   if (perimetres && rel && !memoire) {
