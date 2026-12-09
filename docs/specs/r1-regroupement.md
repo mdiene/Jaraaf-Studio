@@ -1,0 +1,32 @@
+# SPEC r1-regroupement : Sàmm entre dans jaraaf-studio
+
+- Classe du lot : C ; niveau d'autonomie : 3 ; criticité du projet : 2
+- Type : mecanique (déplacement de fichiers déjà passés par la porte dans samm ; aucune ligne de logique nouvelle)
+- Exigences citées : benchmark §8 (docs/cadrage/BENCHMARK_STUDIO_20261209.md), ticket T-20261209-1029
+- Validée par : Moussa, le 2026-12-09 (OUI, 10:44)
+
+## But
+Le serveur de Sàmm (lot/m1a-serveur-lecture) rejoint ce dépôt avec son historique ; serveur/** devient un chemin C.
+
+## Entrées et sorties
+- Entrée : C:\IT-Mozaic\samm, branche lot/m1a-serveur-lecture, lue seulement.
+- Sortie : samm.ps1, samm.config.json, serveur/, serveur/tests/, docs/samm/ (ADR-S01, ADR-S02), .xamxam/lecons/serveur-lecture.md.
+
+## Invariants concernés
+- Dépôt samm inchangé ; aucun fichier de la trousse de samm gardé ; aucune envoi vers GitHub.
+
+## Critères d'acceptation (binaires)
+- [x] git log --follow serveur/serveur.ps1 : remonte aux commits de samm
+- [x] node --test tests/*.test.mjs : 224 pass, 0 fail
+- [x] pwsh -NoProfile -File serveur/tests/run.ps1, relecture.ps1, lint.ps1 : code 0
+- [x] REVIEW.md liste serveur/** ; décisions de samm dans .xamxam/decisions.md
+- [ ] porte PASS (exemption de taille par Jaraaf) ; preuve seetkat sur serveur/**
+
+## Chemins prévus
+- serveur/**, samm.ps1, samm.config.json, docs/samm/**, docs/specs/r1-regroupement.md, .xamxam/**, REVIEW.md
+
+## Tests modifiés
+- aucun (trois fichiers de test nouveaux sous serveur/tests/, chemin du dépôt corrigé)
+
+## Hors périmètre
+- samm.config.json ne change pas ; étapes 5 et 6 du §8 (file À faire, jaraaf.config.json) pour Jaraaf.
