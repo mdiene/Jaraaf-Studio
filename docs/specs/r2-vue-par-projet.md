@@ -26,7 +26,7 @@
 - [x] 4. Sans paramètre : `projet.ps1` « sans paramètre : amont » ; run.ps1 et relecture.ps1 inchangés et à 0.
 - [x] 5. Page : `tests/etat-projet.test.mjs` : `urlSource('?projet=soma-rh-main')` = `/etat?projet=soma-rh-main` ; nom piégé ou mode fixture : jamais d'autre origine ni de `..`.
 - [x] 6. Liens vers les projets : `etat-projet.test.mjs` : chaque carte amont (les onglets gardent leur filtre B7, tests existants inchangés) porte un lien `?projet=<nom>` encodé ; texte hostile en textContent.
-- [x] 7. La page servie affiche soma-rh-main puis jaraaf-studio : `projet.ps1` sert deux états de dépôt via le vrai serveur et vérifie `projet.nom` ; capture et console navigateur à zéro erreur dans « Preuves ».
+- [x] 7. La page servie affiche soma-rh-main puis jaraaf-studio : `projet.ps1` sert deux états de dépôt via le vrai serveur et vérifie `projet.nom` ; relevé navigateur (h2, origine, console à zéro message) dans « Preuves ».
 - [x] 8. Porte : `tests/serveur-projet.test.mjs` lance `projet.ps1` sous `node --test` (vérification de la porte sans toucher scratch.config.json).
 
 ## Preuves
