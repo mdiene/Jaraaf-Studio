@@ -6,3 +6,7 @@ Une ligne par décision (D-xx, ADR, choix C de Moussa) avec un lien vers la sour
 - 2026-12-07 | web | Maquettes de référence : scratch-kit\_essais\studio\html, capturées en ref-* par scripts/captures.ps1 ; écarts par vue dans docs/design/THEME.md.
 - 2026-12-07 | web | B10b : état d'un agent lu dans branches[].agent et statut_lot ; equipe[] (id, fonction, skills, perimetre, etat) facultatif, pas encore écrit par la trousse.
 - 2026-12-07 | web | B9 : docs/INTEGRATION_SAMM.md dit ce que Sàmm sert (web/ à la racine, GET /etat, .mjs en text/javascript) ; /serveurs et /action pas encore appelés par la page.
+- 2026-12-09 | samm | ADR-S01 : Sàmm en PowerShell 7 + HttpListener, un fichier HTML, sans npm ni build (docs/samm/ADR-S01-pile-powershell-html.md).
+- 2026-12-09 | samm | ADR-S02 : serveurs remote-control en --spawn same-dir, Tabax garde ses worktrees (docs/samm/ADR-S02-spawn-same-dir.md).
+- 2026-12-09 | samm | Décisions SPEC_SAMM §7 reprises : Sàmm lit etat-circuit.json sans recalcul (Natt reste dans la trousse) ; actions à distance en liste fermée avec OUI tapé pour les C ; porte à distance seulement sans activité de session depuis 15 min ; sessions de lot en mode auto (docs/samm/SPEC_SAMM.md).
+- 2026-12-09 | regroupement | r1 : Sàmm entre dans jaraaf-studio (serveur/, samm.ps1, docs/samm/), historique gardé par merge -s ours ; serveur/** est un chemin C ; l'ancien M1b (page propre de Sàmm) est retiré au profit de web/ (benchmark §8).

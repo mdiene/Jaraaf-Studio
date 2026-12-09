@@ -12,6 +12,7 @@ Tout changement qui touche l'un de ces sujets est un constat « important », m�
 
 Chemins C du projet (tout fichier modifié sous ces motifs est « important ») :
 - `web/actions/**`
+- `serveur/**`
 
 Règles propres au projet :
 - (aucune règle propre au projet)
