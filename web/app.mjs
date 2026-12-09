@@ -7,6 +7,7 @@ import { installerLots } from './lots.mjs';
 import { installerProjets } from './projets.mjs';
 import { installerPlan } from './plan-vue.mjs';
 import { installerAssistant } from './assistant.mjs';
+import { installerAccueil } from './accueil.mjs';
 
 const zoom = installer(document);
 const interaction = brancher(document, {
@@ -20,6 +21,18 @@ const lots = installerLots(document, racine);
 const projets = installerProjets(document, racine);
 const plan = installerPlan(document, racine);
 let lecture = { etat: null, erreur: null };
+// Accueil : chaque action mène à ce qui existe déjà (fiche d'arbitrage B4, carte de lot B5) ; absent : erreur affichée.
+const aller = n => {
+  if (!n) throw new Error('absent');
+  n.scrollIntoView({ block: 'center' });
+  n.focus({ preventScroll: true });
+};
+const accueil = installerAccueil(document, document.getElementById('accueil'), {
+  arbitrer: id => aller([...document.querySelectorAll('#arbitrages article')]
+    .find(a => a.querySelector('h3').textContent.startsWith(`${id} (`))?.querySelector('button')),
+  localiser: lot => aller([...document.querySelectorAll('#lots h4 button')].find(b => b.textContent === lot)),
+  copier: t => navigator.clipboard.writeText(t),
+});
 
 const reglage = document.getElementById('mouvement');
 installerAssistant(document, reglage.parentElement);
@@ -50,6 +63,7 @@ async function tour() {
     lots(lecture.etat);
     projets(lecture.etat);
     plan(lecture.etat);
+    accueil(lecture.etat);
     animer();
   } catch (e) {
     racine.textContent = `Affichage en échec : ${e.message}`;

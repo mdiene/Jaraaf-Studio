@@ -1,0 +1,572 @@
+{
+  "schema": "etat-circuit/1",
+  "genere": "2026-12-07T18:00:00Z",
+  "portee": "depot",
+  "trousse": {
+    "kit": "0.23",
+    "methode": "3.1"
+  },
+  "projet": {
+    "nom": "projet-accueil",
+    "registre_compile": "2026-12-07T17:59:00Z",
+    "perime": false,
+    "kpi": {
+      "branches_ouvertes": 0,
+      "decisions_c": 0,
+      "tickets_s": 0,
+      "tickets_j": 0,
+      "a_faire": 5,
+      "a_faire_en_cours": 4,
+      "lots_fusionnes": 1
+    }
+  },
+  "acteurs": [],
+  "branches": [
+    {
+      "lot": "acc-fini",
+      "classe": "courant",
+      "statut_lot": "merged",
+      "session": "",
+      "agent": "developpeur",
+      "etapes": [
+        {
+          "n": 0,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 0",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 1,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 1",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 2",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 3",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 4",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 5",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 6",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lot": "acc-question",
+      "classe": "courant",
+      "statut_lot": "active",
+      "session": "",
+      "agent": "developpeur",
+      "etapes": [
+        {
+          "n": 0,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 0",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 1,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 1",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "etat": "question",
+          "cases": [
+            {
+              "texte": "case 2",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "etat": "a_venir",
+          "cases": [
+            {
+              "texte": "case 3",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "etat": "a_venir",
+          "cases": [
+            {
+              "texte": "case 4",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "etat": "a_venir",
+          "cases": [
+            {
+              "texte": "case 5",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "etat": "a_venir",
+          "cases": [
+            {
+              "texte": "case 6",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lot": "acc-pret",
+      "classe": "courant",
+      "statut_lot": "active",
+      "session": "",
+      "agent": "developpeur",
+      "etapes": [
+        {
+          "n": 0,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 0",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 1,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 1",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 2",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 3",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 4",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "etat": "fait",
+          "cases": [
+            {
+              "texte": "case 5",
+              "fait": true,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "etat": "a_venir",
+          "cases": [
+            {
+              "texte": "case 6",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lot": "acc-encours",
+      "classe": "courant",
+      "statut_lot": "active",
+      "session": "",
+      "agent": "developpeur",
+      "etapes": [
+        {
+          "n": 0,
+          "etat": "en_cours",
+          "cases": [
+            {
+              "texte": "case 0",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 1,
+          "etat": "a_venir",
+          "cases": [
+            {
+              "texte": "case 1",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "etat": "a_venir",
+          "cases": [
+            {
+              "texte": "case 2",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "etat": "a_venir",
+          "cases": [
+            {
+              "texte": "case 3",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "etat": "a_venir",
+          "cases": [
+            {
+              "texte": "case 4",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "etat": "a_venir",
+          "cases": [
+            {
+              "texte": "case 5",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "etat": "a_venir",
+          "cases": [
+            {
+              "texte": "case 6",
+              "fait": false,
+              "preuve": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tickets": [
+    {
+      "id": "T-20261208-0900-acc",
+      "classe": "C",
+      "pour": "moussa",
+      "lot": "acc-question",
+      "question": "Supprimer la table des essais ?",
+      "options": [
+        {
+          "code": "A",
+          "texte": "oui"
+        },
+        {
+          "code": "B",
+          "texte": "non"
+        }
+      ],
+      "defaut": "B",
+      "valeur_a_donner": false,
+      "depuis": "2026-12-08T09:00:00Z"
+    },
+    {
+      "id": "T-20261201-0800-acc",
+      "classe": "J",
+      "pour": "jaraaf",
+      "lot": "acc-question",
+      "question": "Question J ?",
+      "options": [
+        {
+          "code": "A",
+          "texte": "option A d'exemple"
+        },
+        {
+          "code": "B",
+          "texte": "option B d'exemple"
+        }
+      ],
+      "defaut": "A",
+      "valeur_a_donner": false,
+      "depuis": "2026-12-01T08:00:00Z"
+    },
+    {
+      "id": "T-20261207-0800-acc",
+      "classe": "C",
+      "pour": "moussa",
+      "lot": "acc-question",
+      "question": "Appliquer la migration ?",
+      "options": [
+        {
+          "code": "A",
+          "texte": "oui"
+        },
+        {
+          "code": "B",
+          "texte": "non"
+        }
+      ],
+      "defaut": "B",
+      "valeur_a_donner": false,
+      "depuis": "2026-12-07T08:00:00Z"
+    }
+  ],
+  "plan": {
+    "paquets": [
+      {
+        "id": "I-0001",
+        "titre": "Paquet actif",
+        "lots": [
+          {
+            "nom": "delta-active",
+            "etat": "en_cours"
+          }
+        ]
+      },
+      {
+        "id": "I-0002",
+        "titre": "Paquet à trancher",
+        "lots": [
+          {
+            "nom": "delta-decision",
+            "etat": "bloque"
+          }
+        ]
+      },
+      {
+        "id": "I-0003",
+        "titre": "Paquet en pause",
+        "lots": [
+          {
+            "nom": "delta-pause",
+            "etat": "en_cours"
+          }
+        ]
+      },
+      {
+        "id": "I-0004",
+        "titre": "Paquet orphelin",
+        "lots": [
+          {
+            "nom": "delta-sans-handoff",
+            "etat": "en_cours"
+          }
+        ]
+      },
+      {
+        "id": "I-0005",
+        "titre": "Paquet fermé",
+        "lots": [
+          {
+            "nom": "delta-fermee",
+            "etat": "fait"
+          }
+        ]
+      }
+    ]
+  },
+  "conseil": {
+    "reste": [
+      "finir la relecture"
+    ],
+    "ordre": [
+      "trancher puis fusionner"
+    ],
+    "a_verifier": [
+      "la session sans état"
+    ]
+  },
+  "flux": [],
+  "alertes": [
+    {
+      "niveau": "ambre",
+      "texte": "projet-accueil : alerte ambre"
+    },
+    {
+      "niveau": "rouge",
+      "texte": "projet-accueil : porte en échec"
+    },
+    {
+      "niveau": "rouge",
+      "texte": "projet-accueil : HANDOFF périmé"
+    }
+  ],
+  "xamxam": {
+    "index_lignes": 13,
+    "index_plafond": 60,
+    "lecons": 0,
+    "lecons_plafond": 30,
+    "a_revoir": 0,
+    "derniere_passe": "2026-12-07T12:24:32",
+    "usage": []
+  },
+  "sessions": [
+    {
+      "lot": "delta-active",
+      "paquet": "I-0001",
+      "etat": "active",
+      "handoff": "a_jour",
+      "resume": [
+        "Fait : calcul écrit",
+        "Reste : <b>relecture</b>",
+        "Prochaine action : passer la porte"
+      ],
+      "fermable": false,
+      "raison": "travail non fusionné"
+    },
+    {
+      "lot": "acc-question",
+      "paquet": "I-0002",
+      "etat": "attente_decision",
+      "handoff": "a_jour",
+      "resume": "Fait : spécification\nProchaine action : attendre la réponse",
+      "fermable": false,
+      "raison": "décision attendue"
+    },
+    {
+      "lot": "delta-pause",
+      "paquet": "I-0003",
+      "etat": "pause",
+      "handoff": "perime",
+      "resume": "Fait : essai\nProchaine action : reprendre",
+      "fermable": false,
+      "raison": "HANDOFF périmé"
+    },
+    {
+      "lot": "delta-sans-handoff",
+      "paquet": "I-0004",
+      "etat": "inconnue",
+      "handoff": "absent",
+      "resume": "",
+      "fermable": false,
+      "raison": "HANDOFF absent"
+    },
+    {
+      "lot": "delta-fermee",
+      "paquet": "I-0005",
+      "etat": "fermee",
+      "handoff": "a_jour",
+      "resume": "Fait : lot fusionné",
+      "fermable": true,
+      "raison": ""
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+/* Accueil « À toi » (B15 lot 2). Jetons seulement, même grille que #lots. */
+#accueil { grid-column: 1 / -1; box-sizing: border-box; width: calc(100% - 2 * var(--esp-5)); max-width: 1200px; margin: var(--esp-3) auto 0; }
+#accueil h2 { margin: 0 0 var(--esp-2); }
+#accueil ul { margin: 0; padding: 0; list-style: none; }
+#accueil .a-toi { display: grid; gap: var(--esp-2); }
+#accueil li.a-toi { display: flex; justify-content: space-between; align-items: center; gap: var(--esp-3); padding: var(--esp-2) var(--esp-3); background: var(--carte); border: 1px solid var(--bordure-forte); border-radius: var(--rayon-bloc); overflow-wrap: anywhere; }
+#accueil li.critique, #accueil li.a-alerte { border-color: var(--blocage); }
+#accueil li.a-session { border-color: var(--attente); }
+#accueil .vide, #accueil .non-releve { color: var(--texte-3); font-size: var(--t-petit); }
+#accueil .non-releve { margin: var(--esp-2) 0; }
+#accueil .groupes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--esp-3); align-items: start; }
+#accueil .groupe { padding: var(--esp-2); background: var(--panneau); border: 1px solid var(--bordure); border-radius: var(--rayon-panneau); }
+#accueil h3 { margin: 0 0 var(--esp-1); font-size: var(--t-menu); color: var(--texte-3); }
+#accueil .groupe li { font: var(--t-petit) var(--police-mono); overflow-wrap: anywhere; }
+@media (max-width: 900px) { #accueil { order: 0; } }
