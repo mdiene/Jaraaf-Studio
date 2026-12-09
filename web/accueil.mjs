@@ -4,6 +4,7 @@ import { sessions, net } from './sessions.mjs';
 import { liste, texte } from './lots.mjs';
 
 export const RIEN = 'Rien ne t\'attend';
+export const SANS_ETAT = 'état non relevé : rien n\'est encore lu';
 export const PUSH = 'GO de push : non relevé';
 export const REFUS = 'commandes refusées : non relevé';
 const NOM = 'Jaraaf Studio';
@@ -69,12 +70,13 @@ export function installerAccueil(doc, section, { arbitrer, localiser, copier }) 
     const { lignes, nonReleves, groupes } = aToi(etat);
     doc.title = titre(lignes.length);
     // Rien n'est refait sans changement : le focus et le retour d'un bouton (« Copié ») survivent à la relecture.
-    const signature = JSON.stringify([lignes, nonReleves, groupes]);
+    const signature = JSON.stringify([Boolean(etat), lignes, nonReleves, groupes]);
     if (signature === vu) return;
     vu = signature;
     section.replaceChildren(
       el('h2', `À toi (${lignes.length})`),
-      lignes.length ? el('ul', '', 'a-toi', ...lignes.map(ligne)) : el('p', RIEN, 'vide'),
+      // Sans état lu, « Rien ne t'attend » serait faux : on dit que rien n'est relevé.
+      lignes.length ? el('ul', '', 'a-toi', ...lignes.map(ligne)) : el('p', etat ? RIEN : SANS_ETAT, 'vide'),
       el('ul', '', 'non-releve', ...nonReleves.map(t => el('li', t))),
       el('div', '', 'groupes', ...groupes.map(([nom, lots]) => el('section', '', 'groupe',
         el('h3', `${nom} (${lots.length})`), el('ul', '', '', ...lots.map(n => el('li', n)))))),

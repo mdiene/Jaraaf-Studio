@@ -108,3 +108,13 @@ test('relecture sans changement : la section n\'est pas refaite', () => {
   assert.notEqual(section.enfants, avant);
   assert.equal(doc.title, '(3) Jaraaf Studio');
 });
+
+test('aucun état lu : pas de « Rien ne t\'attend »', async () => {
+  const { SANS_ETAT } = await import('../web/accueil.mjs');
+  const doc = { createElement: noeud, title: '' };
+  const section = noeud('section');
+  installerAccueil(doc, section, { arbitrer() {}, localiser() {}, copier() {} })(null);
+  const textes = tous(section).map(n => n.textContent);
+  assert.ok(textes.includes(SANS_ETAT));
+  assert.ok(!textes.includes(RIEN));
+});
