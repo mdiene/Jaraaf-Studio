@@ -19,7 +19,7 @@ export function modele(etat, nom) {
   const attend = tickets.some(t => t.classe === 'C');
   const etapes = NOMS.map((n, i) => {
     const e = de(SCHEMA[i]);
-    const s = !sch.length ? RELEVE : i === DECISION ? (attend ? 'question' : de(4)?.etat === 'a_venir' ? 'a_venir' : 'fait') : e?.etat ?? RELEVE;
+    const s = !sch.length ? RELEVE : i === DECISION ? (attend ? 'question' : !de(4) ? RELEVE : de(4).etat === 'a_venir' ? 'a_venir' : 'fait') : e?.etat ?? RELEVE;
     return { nom: n, etat: s, halo: false, cases: cases(e) };
   });
   // Le halo va sur le premier blocage du circuit : un échec, puis la décision attendue, puis une question.
@@ -69,8 +69,9 @@ export function installerVueLot(el, retour) {
     e.stopPropagation(); // le panneau et le graphe gardent leur propre Échap
     fermer();
   };
-  const bouton = (t, action) => { const b = el('button', t); b.type = 'button'; b.onclick = action; return b; };
-  const choisir = i => { sel = i; vu = ''; peindre(); };
+  const foyers = new Map(); // texte du bouton -> bouton du dessin courant : le focus lui est rendu après un clic
+  const bouton = (t, action) => { const b = el('button', t); b.type = 'button'; b.onclick = action; foyers.set(t, b); return b; };
+  const choisir = (i, t) => { sel = i; vu = ''; peindre(); foyers.get(t)?.focus?.({ preventScroll: true }); };
   const bloc = (t, lignes, vide) => [el('h3', t), lignes.length ? el('ul', '', '', ...lignes.map(l => el('li', l))) : el('p', vide, 'vide')];
 
   function peindre() {
@@ -79,20 +80,21 @@ export function installerVueLot(el, retour) {
     const signature = JSON.stringify([m, sel]);
     if (signature === vu) return;
     vu = signature;
+    foyers.clear();
     const e = m.etapes[sel];
-    const choisies = sel === DECISION ? m.tickets.filter(t => t.classe === 'C').map(t => `${t.id} : ${t.question}`) : e.cases.map(coche);
+    const choisies = sel === DECISION ? m.tickets.filter(t => t.etape === DECISION).map(t => `${t.id} : ${t.question}`) : e.cases.map(coche);
     place.replaceChildren(
       el('dl', '', 'entete', ...m.bandeau.flatMap(([k, v]) => [el('dt', k), el('dd', v)])),
       el('p', 'pas de fusion forcée', 'repere'),
       el('ol', '', 'circuit', ...m.etapes.map((p, i) => {
-        const li = el('li', '', `etape${p.halo ? ' halo' : ''}${i === sel ? ' choisie' : ''}`, bouton(p.nom, () => choisir(i)), el('span', dit(ETATS, p.etat), 'etat'));
+        const li = el('li', '', `etape${p.halo ? ' halo' : ''}${i === sel ? ' choisie' : ''}`, bouton(p.nom, () => choisir(i, p.nom)), el('span', dit(ETATS, p.etat), 'etat'));
         li.setAttribute('data-etat', p.etat);
         return li;
       })),
       el('h3', `Étape : ${e.nom}`),
       ...bloc('Cases et preuves', choisies, 'aucune'),
       el('h3', 'Tickets du lot'),
-      m.tickets.length ? el('table', '', '', ...m.tickets.map(t => el('tr', '', '', el('td', '', '', bouton(t.id, () => choisir(t.etape))),
+      m.tickets.length ? el('table', '', '', ...m.tickets.map(t => el('tr', '', '', el('td', '', '', bouton(t.id, () => choisir(t.etape, t.id))),
         el('td', t.question), el('td', `classe ${t.classe}`), el('td', `pour ${t.pour}`)))) : el('p', 'Aucun ticket', 'vide'),
       el('h3', 'HANDOFF'),
       ...(m.handoff.lignes.length ? [el('p', m.handoff.etat), el('ul', '', 'handoff', ...m.handoff.lignes.map(l => el('li', l)))] : [el('p', m.handoff.message, 'vide')]),

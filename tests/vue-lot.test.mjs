@@ -79,10 +79,11 @@ test('porte : cases de l’étape 3 et rappel pour un lot C', () => {
   assert.equal(modele(etat, 'delta-echec').porte.rappel, '');
 });
 
+let focalise = null;
 const el = (tag, texte = '', classe = '', ...enfants) => ({
   tag, enfants, attributs: {}, textContent: texte, className: classe, hidden: false,
   append(...x) { this.enfants.push(...x); }, replaceChildren(...x) { this.enfants = x; },
-  setAttribute(k, v) { this.attributs[k] = v; }, focus() {},
+  setAttribute(k, v) { this.attributs[k] = v; }, focus() { focalise = this; },
 });
 const tous = n => [n, ...n.enfants.flatMap(tous)];
 const textes = n => tous(n).map(x => x.textContent).filter(Boolean);
@@ -100,4 +101,26 @@ test('écran : halo sur la bonne étape, ticket vers son étape, balisage en tex
   assert.ok(textes(vue.noeud).includes('pas de fusion forcée'));
   assert.ok(!tous(vue.noeud).some(n => n.tag === 'button' && /fusionner|merge/i.test(n.textContent))); // « Fusion » est une étape, pas une action
   assert.ok(textes(vue.noeud).includes('scratch.ps1 gate -Name delta-vue'));
+});
+
+test('clic sur une étape ou un ticket : le focus revient au bouton redessiné', () => {
+  const vue = installerVueLot(el, () => {});
+  vue.rafraichir(etat);
+  vue.ouvrir('delta-vue');
+  tous(vue.noeud).find(n => n.tag === 'button' && n.textContent === 'Fusion').onclick();
+  assert.equal(focalise.textContent, 'Fusion');
+  assert.ok(tous(vue.noeud).includes(focalise), 'le bouton focalisé est dans le dessin courant');
+});
+
+test('ticket J non cité : visible dans l’étape où il renvoie ; étape 4 absente : décisions non relevées', () => {
+  const e = structuredClone(etat);
+  e.tickets = e.tickets.filter(t => t.classe === 'J').map(t => ({ ...t, id: 'T-j' }));
+  e.branches[0].etapes[1].ticket = '';
+  const vue = installerVueLot(el, () => {});
+  vue.rafraichir(e);
+  vue.ouvrir('delta-vue');
+  tous(vue.noeud).find(n => n.tag === 'button' && n.textContent === 'T-j').onclick();
+  assert.ok(textes(vue.noeud).includes('T-j : Quel gabarit d\'écran ?'));
+  e.branches[0].etapes = e.branches[0].etapes.filter(p => p.n !== 4);
+  assert.equal(modele(e, 'delta-vue').etapes[4].etat, 'non relevé');
 });
