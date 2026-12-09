@@ -1,0 +1,27 @@
+/* Vue du lot (B14a). Jetons seulement ; le halo pulse, le paquet suit le fil. Coupés par prefers-reduced-motion (style.css) et la case Mouvement. */
+#vue-lot { position: fixed; z-index: 5; inset: 0 0 0 auto; box-sizing: border-box; width: min(720px, 100%); overflow: auto; padding: var(--esp-3); background: var(--panneau); border-left: 1px solid var(--bordure-forte); overflow-wrap: anywhere; }
+#vue-lot[hidden] { display: none; }
+#vue-lot header { display: flex; justify-content: space-between; align-items: start; gap: var(--esp-2); }
+#vue-lot h2 { margin: 0; font: 600 var(--t-menu) var(--police-mono); }
+#vue-lot h3 { margin: var(--esp-3) 0 var(--esp-1); font-size: var(--t-menu); color: var(--texte-3); }
+#vue-lot dl.entete { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: var(--esp-1) var(--esp-3); font-size: var(--t-petit); }
+#vue-lot dt { color: var(--texte-3); }
+#vue-lot dd { margin: 0; }
+#vue-lot .repere { font-size: var(--t-petit); color: var(--texte-3); }
+#vue-lot .circuit { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--esp-3); margin: 0; padding: 0; list-style: none; }
+#vue-lot .etape { position: relative; display: grid; gap: var(--esp-1); padding: var(--esp-2); background: var(--carte); border: 1px solid var(--bordure-forte); border-radius: var(--rayon-bloc); }
+#vue-lot .etape[data-etat="fait"] { border-color: var(--actif); }
+#vue-lot .etape[data-etat="question"], #vue-lot .etape[data-etat="echec"] { border-color: var(--blocage); }
+#vue-lot .etape.choisie { background: var(--panneau); }
+#vue-lot .etape button, #vue-lot td button { all: unset; cursor: pointer; font: 600 var(--t-petit) var(--police-mono); }
+#vue-lot .etape button:focus-visible, #vue-lot td button:focus-visible { outline: 2px solid var(--actif); outline-offset: 2px; }
+#vue-lot .etat { font-size: var(--t-mini); color: var(--texte-3); }
+#vue-lot .halo { box-shadow: 0 0 0 1px var(--blocage), 0 0 14px var(--blocage); animation: vue-lot-halo 1.6s ease-in-out infinite; }
+/* Paquet sur le fil qui mène à l'étape qui bloque. */
+#vue-lot .halo::before { content: ""; position: absolute; top: 50%; left: calc(-1 * var(--esp-3)); width: var(--esp-2); height: var(--esp-2); border-radius: 50%; background: var(--actif); animation: vue-lot-paquet 1.6s linear infinite; }
+#vue-lot table { border-collapse: collapse; font-size: var(--t-petit); }
+#vue-lot td { padding: var(--esp-1) var(--esp-2); border-bottom: 1px solid var(--bordure-forte); }
+#vue-lot code { display: block; margin: var(--esp-1) 0; font-family: var(--police-mono); user-select: all; }
+@keyframes vue-lot-halo { 50% { box-shadow: 0 0 0 1px var(--blocage), 0 0 2px var(--blocage); } }
+@keyframes vue-lot-paquet { to { transform: translateX(var(--esp-3)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #vue-lot .halo, #vue-lot .halo::before { animation: none; } }

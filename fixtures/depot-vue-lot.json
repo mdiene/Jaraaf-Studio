@@ -1,0 +1,23 @@
+{
+"schema": "etat-circuit/1",
+"genere": "2026-12-09T10:00:00Z",
+"portee": "depot",
+"trousse": {"kit": "0.28", "methode": "3.1"},
+"projet": {"nom": "projet-delta", "registre_compile": "2026-12-09T09:59:00Z", "perime": false, "kpi": {"branches_ouvertes": 2, "decisions_c": 1, "tickets_s": 0, "tickets_j": 1, "a_faire": 2, "lots_fusionnes": 0}},
+"acteurs": [{"id": "s", "etat": "actif", "compte": "2 en cours", "nom": "Session"}],
+"tickets": [
+{"id": "T-20261209-1000-delta-bareme", "classe": "C", "pour": "moussa", "lot": "delta-vue", "question": "Quelle option retenir ?", "options": [{"code": "A", "texte": "oui"}, {"code": "B", "texte": "non"}], "defaut": "B", "valeur_a_donner": false, "depuis": "2026-12-09T09:00:00Z"},
+{"id": "T-20261209-1005-delta-ecran", "classe": "J", "pour": "jaraaf", "lot": "delta-vue", "question": "Quel gabarit d'écran ?", "options": [{"code": "A", "texte": "simple"}], "defaut": "A", "valeur_a_donner": false, "depuis": "2026-12-09T09:05:00Z"}
+],
+"xamxam": {"index_lignes": 10, "index_plafond": 80, "lecons": 0, "lecons_plafond": 30, "a_revoir": 0, "usage": []},
+"flux": [],
+"alertes": [],
+"plan": {"paquets": [{"id": "I-0001", "titre": "Paquet vue du lot", "lots": [{"nom": "delta-vue", "etat": "bloque"}, {"nom": "delta-echec", "etat": "en_cours"}]}]},
+"branches": [
+{"lot":"delta-vue","classe":"C","statut_lot":"active","session":"","agent":"controleur","relecture_perimee":true,"etapes":[{"n":0,"etat":"fait","cases":[{"texte":"fiche prise","fait":true,"preuve":""}]},{"n":1,"etat":"fait","ticket":"T-20261209-1005-delta-ecran","cases":[{"texte":"spécification validée","fait":true,"preuve":"docs/specs/delta-vue.md"}]},{"n":2,"etat":"fait","cases":[{"texte":"tests verts","fait":true,"preuve":""}]},{"n":3,"etat":"fait","cases":[{"texte":"porte PASS sur HEAD","fait":true,"preuve":".scratch/reports/gate-delta-vue.json"}]},{"n":4,"etat":"question","cases":[{"texte":"relecture signée","fait":false,"preuve":""}]},{"n":5,"etat":"a_venir","cases":[{"texte":"fusion","fait":false,"preuve":""}]},{"n":6,"etat":"a_venir","cases":[{"texte":"clôture","fait":false,"preuve":""}]}]},
+{"lot":"delta-echec","classe":"courant","statut_lot":"active","session":"","agent":"developpeur","etapes":[{"n":0,"etat":"fait","cases":[{"texte":"fiche","fait":true,"preuve":""}]},{"n":1,"etat":"fait","cases":[{"texte":"spécification","fait":true,"preuve":""}]},{"n":2,"etat":"fait","cases":[{"texte":"tests","fait":true,"preuve":""}]},{"n":3,"etat":"echec","cases":[{"texte":"porte PASS sur HEAD","fait":false,"preuve":".scratch/reports/gate-delta-echec.json"}]},{"n":4,"etat":"a_venir","cases":[{"texte":"relecture","fait":false,"preuve":""}]},{"n":5,"etat":"a_venir","cases":[{"texte":"fusion","fait":false,"preuve":""}]},{"n":6,"etat":"a_venir","cases":[{"texte":"clôture","fait":false,"preuve":""}]}]}
+],
+"sessions": [
+{"lot": "delta-vue", "paquet": "I-0001", "etat": "attente_decision", "handoff": "a_jour", "resume": ["Fait : écran", "Reste : <b>relecture</b>", "Prochaine action : attendre la réponse"], "fermable": false, "raison": "décision attendue"}
+]
+}

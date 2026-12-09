@@ -4,6 +4,7 @@ import { liste, texte } from './lots.mjs';
 import { ligne } from './actions/plan.mjs';
 import { sessions } from './sessions.mjs';
 import { section as session, duPaquet } from './plan-sessions.mjs';
+import { installerVueLot } from './vue-lot.mjs';
 
 // Même règle que web/arbitrages.mjs : un texte de ticket ne se lit pas réordonné.
 const net = v => texte(v).replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ');
@@ -70,7 +71,8 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
     retour(quittee);
   };
   const x = bouton('Fermer', fermer);
-  panneau.append(el('header', '', '', titre, x), place, sortie);
+  const vueLot = installerVueLot(el, () => x.focus?.({ preventScroll: true })); // overlay fixe : le panneau reste ouvert dessous
+  panneau.append(el('header', '', '', titre, x), place, sortie, vueLot.noeud);
   panneau.onkeydown = e => {
     if (e.key !== 'Escape') return;
     e.stopPropagation(); // le graphe et sa fenêtre gardent leur propre Échap
@@ -141,6 +143,7 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
         modele.releve ? bouton(p.enAvant ? 'Retirer de l’avant' : 'Mettre en avant', () => preparer('priorite', p))
           : el('p', 'Plan non relevé : pas d’entrée de file à mettre en avant.'),
         ...d.critiques.map(id => bouton(`Arbitrer ${id}`, () => arbitrer(id))),
+        ...p.lots.map(l => bouton(`Vue du lot ${net(l.nom)}`, () => vueLot.ouvrir(l.nom))),
         bouton('Localiser dans le graphe', () => localiser(d.noeud)),
         bouton('Voir les tickets', () => preparer('chercher', p)),
         el('label', 'Remarque ', '', champ),
@@ -168,6 +171,7 @@ export function installerPanneau(doc, el, retour, charger = lireTable) {
     rafraichir(nouvelEtat, nouveauModele) {
       etat = nouvelEtat;
       modele = nouveauModele;
+      vueLot.rafraichir(nouvelEtat);
       if (cle !== null) peindre();
     },
   };

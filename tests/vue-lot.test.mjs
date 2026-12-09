@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { modele, installerVueLot } from '../web/vue-lot.mjs';
+
+const etat = JSON.parse(readFileSync(new URL('../fixtures/depot-vue-lot.json', import.meta.url), 'utf8'));
+const NOMS = ['Fiche et ticket', 'Spécification', 'Code et tests', 'Porte', 'Décisions de Moussa', 'Double relecture', 'Fusion', 'Clôture'];
+
+// Table d'attendus : lot -> étapes, halo, bandeau, tickets, commandes.
+const ATTENDUS = {
+  'delta-vue': {
+    etats: ['fait', 'fait', 'fait', 'fait', 'question', 'question', 'a_venir', 'a_venir'],
+    halo: 4,
+    bandeau: [['classe', 'C'], ['étape', '5 sur 8'], ['porte', 'PASS'], ['relecture', 'périmée'], ['décisions en attente', '2']],
+    tickets: { 'T-20261209-1000-delta-bareme': 4, 'T-20261209-1005-delta-ecran': 1 },
+    commandes: ['scratch.ps1 gate -Name delta-vue'],
+  },
+  'delta-echec': {
+    etats: ['fait', 'fait', 'fait', 'echec', 'a_venir', 'a_venir', 'a_venir', 'a_venir'],
+    halo: 3,
+    bandeau: [['classe', 'courant'], ['étape', '4 sur 8'], ['porte', 'échec'], ['relecture', 'à jour'], ['décisions en attente', '0']],
+    tickets: {},
+    commandes: ['scratch.ps1 gate -Name delta-echec'],
+  },
+};
+
+for (const [lot, a] of Object.entries(ATTENDUS)) {
+  test(`${lot} : étapes, halo, bandeau, tickets, commandes`, () => {
+    const m = modele(etat, lot);
+    assert.deepEqual(m.etapes.map(e => e.nom), NOMS);
+    assert.deepEqual(m.etapes.map(e => e.etat), a.etats);
+    assert.deepEqual(m.etapes.flatMap((e, i) => e.halo ? [i] : []), [a.halo]);
+    assert.deepEqual(m.bandeau, a.bandeau);
+    assert.deepEqual(Object.fromEntries(m.tickets.map(t => [t.id, t.etape])), a.tickets);
+    assert.deepEqual(m.commandes, a.commandes);
+  });
+}
+
+test('lot absent, sans étapes : repli « non relevé »', () => {
+  assert.equal(modele(etat, 'absent'), null);
+  const m = modele({ branches: [{ lot: 'x' }], tickets: [] }, 'x');
+  assert.ok(m.etapes.every(e => e.etat === 'non relevé' && !e.halo));
+  assert.deepEqual(m.bandeau.find(([k]) => k === 'étape'), ['étape', 'non relevé']);
+});
+
+test('HANDOFF : texte, jamais du balisage ; sans session « non relevé »', () => {
+  assert.deepEqual(modele(etat, 'delta-vue').handoff.lignes, ['Fait : écran', 'Reste : <b>relecture</b>', 'Prochaine action : attendre la réponse']);
+  const sans = modele(etat, 'delta-echec').handoff;
+  assert.deepEqual([sans.lignes, sans.message], [[], 'état de session non relevé']);
+});
+
+test('porte : cases de l’étape 3 et rappel pour un lot C', () => {
+  const p = modele(etat, 'delta-vue').porte;
+  assert.deepEqual(p.cases, [{ fait: true, texte: 'porte PASS sur HEAD', preuve: '.scratch/reports/gate-delta-vue.json' }]);
+  assert.match(p.rappel, /PASS ne suffit pas/);
+  assert.equal(modele(etat, 'delta-echec').porte.rappel, '');
+});
+
+const el = (tag, texte = '', classe = '', ...enfants) => ({
+  tag, enfants, attributs: {}, textContent: texte, className: classe, hidden: false,
+  append(...x) { this.enfants.push(...x); }, replaceChildren(...x) { this.enfants = x; },
+  setAttribute(k, v) { this.attributs[k] = v; }, focus() {},
+});
+const tous = n => [n, ...n.enfants.flatMap(tous)];
+const textes = n => tous(n).map(x => x.textContent).filter(Boolean);
+
+test('écran : halo sur la bonne étape, ticket vers son étape, balisage en texte, aucun bouton de fusion', () => {
+  const vue = installerVueLot(el, () => {});
+  vue.rafraichir(etat);
+  vue.ouvrir('delta-vue');
+  assert.equal(vue.noeud.hidden, false);
+  const halos = tous(vue.noeud).filter(n => n.tag === 'li' && n.className.split(' ').includes('halo'));
+  assert.deepEqual(halos.map(h => textes(h)[0]), ['Décisions de Moussa']);
+  tous(vue.noeud).find(n => n.tag === 'button' && n.textContent === 'T-20261209-1005-delta-ecran').onclick();
+  assert.ok(textes(vue.noeud).includes('Étape : Spécification'));
+  assert.ok(textes(vue.noeud).includes('Reste : <b>relecture</b>'));
+  assert.ok(textes(vue.noeud).includes('pas de fusion forcée'));
+  assert.ok(!tous(vue.noeud).some(n => n.tag === 'button' && /fusionner|merge/i.test(n.textContent))); // « Fusion » est une étape, pas une action
+  assert.ok(textes(vue.noeud).includes('scratch.ps1 gate -Name delta-vue'));
+});
