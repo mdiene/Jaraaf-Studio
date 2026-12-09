@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 test('serveur : web/ servi à la racine (pwsh serveur/tests/web.ps1, code 0)', () => {
   const racine = fileURLToPath(new URL('..', import.meta.url));
-  const r = spawnSync('pwsh', ['-NoProfile', '-File', 'serveur/tests/web.ps1'], { cwd: racine, encoding: 'utf8', timeout: 240000 });
+  // Sortie vers un tube : sans ceci pwsh écrit en code page OEM et « é » arrive illisible.
+  const script = '[Console]::OutputEncoding = [Text.Encoding]::UTF8; & ./serveur/tests/web.ps1; exit $LASTEXITCODE';
+  const r = spawnSync('pwsh', ['-NoProfile', '-Command', script], { cwd: racine, encoding: 'utf8', timeout: 240000 });
   assert.equal(r.error, undefined, String(r.error));
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /^0 échec\(s\)$/m);
