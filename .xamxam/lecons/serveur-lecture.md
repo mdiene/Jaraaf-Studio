@@ -56,3 +56,41 @@ cree_le: "2026-12-09"
 revue_le: "2027-03-09"
 utilisations: 0
 ```
+
+```yaml
+id: "L-serveur-lecture-004"
+declencheur: ""
+regle: "Servir un dossier : vérifier forme, préfixe et absence de point d analyse (jonction) du fichier jusqu à la racine servie ; la forme et le préfixe seuls laissent passer une jonction."
+preuve: "serveur/tests/web.ps1 : jonction 404 (/lien/secret.mjs)"
+verification: ""
+type: "regle"
+tags: []
+chemins: []
+symptome: ""
+valable_pour: ""
+statut: "candidate"
+couche: "guidee"
+spec: ""
+cree_le: "2026-12-09"
+revue_le: "2027-03-09"
+utilisations: 0
+```
+
+```yaml
+id: "L-serveur-lecture-005"
+declencheur: ""
+regle: "http.sys répond lui-même 403 aux chemins bruts au-dessus de la racine (/../x) : un test de refus en TCP brut accepte 400, 403 ou 404, jamais 200."
+preuve: "serveur/tests/web.ps1 : HTTP brut piégé /../samm.config.json refusé (403)"
+verification: ""
+type: "regle"
+tags: []
+chemins: []
+symptome: ""
+valable_pour: ""
+statut: "candidate"
+couche: "guidee"
+spec: ""
+cree_le: "2026-12-09"
+revue_le: "2027-03-09"
+utilisations: 0
+```
