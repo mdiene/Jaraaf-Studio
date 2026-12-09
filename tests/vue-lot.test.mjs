@@ -124,3 +124,14 @@ test('ticket J non cité : visible dans l’étape où il renvoie ; étape 4 abs
   e.branches[0].etapes = e.branches[0].etapes.filter(p => p.n !== 4);
   assert.equal(modele(e, 'delta-vue').etapes[4].etat, 'non relevé');
 });
+test('session sans résumé : message distinct de l’absence de session ; nom de lot nettoyé dans le titre', () => {
+  const e = structuredClone(etat);
+  e.sessions[0].resume = [];
+  assert.equal(modele(e, 'delta-vue').handoff.message, 'session relevée, sans résumé');
+  assert.equal(modele(e, 'delta-echec').handoff.message, 'état de session non relevé');
+  e.branches[0].lot = 'delta\u202Evue';
+  const vue = installerVueLot(el, () => {});
+  vue.rafraichir(e);
+  vue.ouvrir('delta\u202Evue');
+  assert.ok(!tous(vue.noeud).some(n => n.textContent.includes('\u202E')));
+});

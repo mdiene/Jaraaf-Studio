@@ -44,7 +44,7 @@ export function modele(etat, nom) {
       ['décisions en attente', String(tickets.length)],
     ],
     tickets: tickets.map(t => ({ id: net(t.id) || 'n/d', question: net(t.question) || 'n/d', classe: net(t.classe) || 'n/d', pour: net(t.pour) || 'n/d', etape: etapeDe(t) })),
-    handoff: { lignes: mienne?.resume ?? [], message: NON_RELEVE, etat: mienne ? `HANDOFF ${mienne.handoff}` : '' },
+    handoff: { lignes: mienne?.resume ?? [], message: mienne ? 'session relevée, sans résumé' : NON_RELEVE, etat: mienne ? `HANDOFF ${mienne.handoff}` : '' },
     porte: { cases: cases(de(3)), rappel: b.classe === 'C' ? 'PASS ne suffit pas sur un lot C : relecture signée et cérémonie C requises' : '' },
     commandes: gate,
   };
@@ -109,8 +109,8 @@ export function installerVueLot(el, retour) {
     ouvrir(choisi) {
       nom = choisi;
       vu = '';
-      titre.textContent = nom;
-      noeud.setAttribute('aria-label', `Vue du lot ${nom}`);
+      titre.textContent = net(nom);
+      noeud.setAttribute('aria-label', `Vue du lot ${net(nom)}`);
       noeud.hidden = false;
       sel = modele(etat, nom)?.courant ?? 0;
       peindre();
