@@ -1,0 +1,45 @@
+/* Coque (B15a) : barre du haut, rail à gauche, une vue à la fois. Jetons du thème seulement ; aucune animation. */
+body { --haut-barre: 56px; display: grid; grid-template: "barre barre" var(--haut-barre) "rail vues" 1fr / 184px minmax(0, 1fr); min-height: 100dvh; padding: 0; }
+
+/* Barre du haut : largeurs fixes, puis le bandeau et l'âge qui arrivent à la lecture ; Mouvement reste à droite. */
+.barre { grid-area: barre; position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: var(--esp-5); padding: 0 var(--esp-5); background: var(--fond-barre); border-bottom: 1px solid var(--bordure); }
+.barre h1, .barre .reglage { padding: 0; background: none; border: 0; }
+.barre h1 { flex: none; }
+.projet { display: flex; align-items: center; gap: var(--esp-2); color: var(--texte-3); font-size: var(--t-menu); }
+.projet select { box-sizing: border-box; width: 220px; min-height: 34px; padding: 0 var(--esp-2); font: inherit; color: var(--texte); background: var(--controle); border: 1px solid var(--bordure-forte); border-radius: var(--rayon-controle); }
+.barre .reglage { margin-left: auto; } /* épinglé à droite : ce qui arrive avant lui s'étend vers la droite, rien ne bouge */
+#non-releve { margin: 0; padding: 3px var(--esp-3); white-space: nowrap; color: var(--attente-texte); background: var(--attente-fond); border: 1px solid var(--attente-bordure); border-radius: var(--rayon-pilule); font-size: var(--t-petit); }
+#age-donnees .age { display: block; white-space: nowrap; }
+
+/* Rail : l'entrée de la vue ouverte porte aria-current et un trait, pas seulement une couleur. */
+.rail { grid-area: rail; position: sticky; top: var(--haut-barre); box-sizing: border-box; height: calc(100dvh - var(--haut-barre)); padding: var(--esp-3); background: var(--fond-barre); border-right: 1px solid var(--bordure); }
+.rail ul { display: flex; flex-direction: column; gap: 2px; height: 100%; margin: 0; padding: 0; list-style: none; }
+.rail a { display: flex; align-items: center; min-height: 36px; padding: 0 var(--esp-3); color: var(--texte-2); text-decoration: none; border-radius: var(--rayon-ligne); font-size: var(--t-menu); }
+.rail a:hover { background: var(--survol); color: var(--texte); }
+.rail a[aria-current="page"] { color: var(--actif-texte); background: var(--actif-fond); box-shadow: inset 3px 0 0 var(--actif); font-weight: 600; }
+.rail a:focus-visible { outline: 2px solid var(--actif); outline-offset: 2px; }
+.rail .nouveau { box-sizing: border-box; min-height: calc(34px + var(--esp-3)); margin-top: auto; padding-top: var(--esp-3); border-top: 1px solid var(--bordure); } /* place du bouton réservée */
+.rail .ouvrir-assistant { width: 100%; }
+
+/* Vues : une vue cachée n'occupe rien et ne reçoit aucun clic, quoi que dise une autre règle. */
+.vues { grid-area: vues; min-width: 0; padding: var(--esp-4) var(--esp-5); }
+.vue[hidden], .par-projet[hidden] { display: none !important; }
+.vue { display: grid; gap: var(--esp-4); align-content: start; } /* une section cachée ne laisse pas de marge */
+#racine { padding: 0; }
+
+/* Circuit : le graphe tient dans la fenêtre ; le graphe agrandi du zoom n'ajoute pas de défilement. */
+#vue-circuit { overflow: clip; }
+#circuit .graphe { box-sizing: border-box; width: 100%; min-width: 0; height: calc(100dvh - var(--haut-barre) - 2 * var(--esp-4)); }
+body.inspecte:not([data-vue="circuit"]) { padding: 0; }
+
+/* Équipe : une carte par agent, mêmes champs que le zoom (B10). */
+#equipe { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--esp-3); margin: 0; padding: 0; list-style: none; }
+#equipe li { padding: var(--esp-3) var(--esp-4); background: var(--panneau); border: 1px solid var(--bordure); border-radius: var(--rayon-bloc); overflow-wrap: anywhere; }
+#equipe h3 { margin: 0; color: var(--agent-texte); font-size: var(--t-titre); }
+#equipe .etat { margin: var(--esp-1) 0 var(--esp-2); color: var(--texte-3); font: 500 var(--t-petit) var(--police-mono); }
+#equipe .etat[data-etat="actif"] { color: var(--actif-texte); }
+#equipe .etat[data-etat="en attente"] { color: var(--attente-texte); }
+#equipe .etat[data-etat="absent"] { color: var(--blocage-texte); }
+#equipe dl { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: var(--t-petit); }
+#equipe dt { color: var(--texte-discret); }
+#equipe dd { margin-bottom: var(--esp-1); color: var(--texte-2); text-align: left; }

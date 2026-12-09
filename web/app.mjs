@@ -8,7 +8,9 @@ import { installerProjets } from './projets.mjs';
 import { installerPlan } from './plan-vue.mjs';
 import { installerAssistant } from './assistant.mjs';
 import { installerAccueil } from './accueil.mjs';
+import { installerCoque } from './coque.mjs';
 
+const peindre = installerCoque(document);
 const zoom = installer(document);
 const interaction = brancher(document, {
   menu: document.getElementById('menu'),
@@ -20,6 +22,8 @@ const racine = document.getElementById('racine');
 const lots = installerLots(document, racine);
 const projets = installerProjets(document, racine);
 const plan = installerPlan(document, racine);
+// Une vue par section (B15a) : les modules posent la leur après « racine », la coque la range.
+for (const [vue, id] of [['lots', 'lots'], ['plan', 'plan'], ['circuit', 'zoom']]) document.getElementById(`vue-${vue}`).append(document.getElementById(id));
 let lecture = { etat: null, erreur: null };
 // Accueil : chaque action mène à ce qui existe déjà (fiche d'arbitrage B4, carte de lot B5) ; absent : erreur affichée.
 const aller = n => {
@@ -35,7 +39,7 @@ const accueil = installerAccueil(document, document.getElementById('accueil'), {
 });
 
 const reglage = document.getElementById('mouvement');
-installerAssistant(document, reglage.parentElement);
+installerAssistant(document, document.getElementById('ancre-nouveau'));
 const reduit = matchMedia('(prefers-reduced-motion: reduce)');
 let tick = null; // null : pas de graphe affiché
 const boucle = animateur(cb => requestAnimationFrame(cb), id => cancelAnimationFrame(id), t => tick?.(t));
@@ -56,7 +60,7 @@ async function tour() {
     lecture = await lire(lecture, url);
     interaction.avantRendu();
     rendre(document, racine, lecture);
-    const graphe = racine.querySelector('svg.graphe');
+    const graphe = peindre(lecture.etat, racine);
     tick = graphe ? poser(document, graphe, lecture.etat.flux) : null;
     interaction.rafraichir(lecture.etat, graphe);
     zoom.rafraichir(graphe, lecture.etat);
@@ -67,6 +71,7 @@ async function tour() {
     animer();
   } catch (e) {
     racine.textContent = `Affichage en échec : ${e.message}`;
+    peindre(null, racine);
     interaction.rafraichir(null, null);
     zoom.rafraichir(null);
     lots(null);

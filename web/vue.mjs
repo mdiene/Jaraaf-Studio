@@ -5,6 +5,7 @@ import { tracer } from './trace.mjs';
 import { arbitrer } from './arbitrages.mjs';
 import { bandeau } from './metriques.mjs';
 import { contexte } from './contexte.mjs';
+import { metriquesRelevees } from './coque.mjs';
 
 const KPI = { branches_ouvertes: 'lots ouverts', decisions_c: 'décisions C', tickets_j: 'tickets J',
   tickets_s: 'tickets S', a_faire: 'à faire', lots_fusionnes: 'lots fusionnés' };
@@ -22,7 +23,7 @@ export function rendre(doc, racine, { etat, erreur }, maintenant = Date.now()) {
   const boite = doc.getElementById?.('arbitrages');
   if (boite) arbitrer(doc, boite, etat);
   const chiffres = doc.getElementById?.('metriques');
-  if (chiffres) bandeau(doc, chiffres, etat);
+  if (chiffres) bandeau(doc, chiffres, etat && metriquesRelevees(etat) ? etat : null); // absent : dit par « Non relevé » (B15a)
   const envoi = doc.getElementById?.('contexte');
   if (envoi) contexte(doc, envoi, etat);
   const echec = erreur ? el('p', `Lecture en échec : ${erreur}`, 'bandeau ambre') : null;

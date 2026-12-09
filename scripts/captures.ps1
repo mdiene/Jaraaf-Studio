@@ -1,4 +1,4 @@
-#Requires -Version 7
+﻿#Requires -Version 7
 <# Captures des vues sur les fixtures, navigateur sans tête, serveur sur 127.0.0.1 seulement.
    Rien n'est modifié dans le dépôt : web/ et fixtures/ sont copiés dans un dossier temporaire.
    Exemple : pwsh -File scripts\captures.ps1 -Commentaire "pilules et halos" #>
@@ -8,7 +8,9 @@ param(
   [string]$Commentaire = '',
   [string]$Sortie,
   # Maquettes de référence (lecture seule), capturées à chaque série sous le préfixe ref-.
-  [string]$References = 'C:\IT-Mozaic\scratch-kit\_essais\studio\html'
+  [string]$References = 'C:\IT-Mozaic\scratch-kit\_essais\studio\html',
+  [string]$Taille,        # « 1440,900 » : même fenêtre pour toutes les vues
+  [string[]]$Seulement    # motifs -like des vues à capturer (ex. coque-*)
 )
 $ErrorActionPreference = 'Stop'
 $ici = Split-Path $PSScriptRoot
@@ -73,6 +75,11 @@ const essai = setInterval(() => {
 
   # Plan du projet (B12) aussi sous 900 px.
   $vues['depot-plan-etroit'] = 'web/index.html?src=fixture&f=depot-plan'
+  # Coque (B15) : chaque vue par son adresse ; sur l'ancienne page, l'adresse est sans effet (série avant).
+  foreach ($v in 'accueil', 'circuit', 'plan', 'lots', 'equipe', 'journal') { $vues["coque-depot-$v"] = "web/index.html?src=fixture&f=depot-sessions#/$v" }
+  $vues['coque-alpha-accueil'] = 'web/index.html?src=fixture&f=depot-alpha#/accueil'
+  $vues['coque-amont-accueil'] = 'web/index.html?src=fixture&f=amont#/accueil'
+  if ($Seulement) { foreach ($k in @($vues.Keys)) { if (-not ($Seulement | Where-Object { $k -like $_ })) { $vues.Remove($k) } } }
 
   # Port libre demandé au système, puis marque propre à ce lancement : jamais le serveur d'un autre.
   $libre = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
@@ -93,7 +100,7 @@ const essai = setInterval(() => {
     $nom = if ($vue -like 'ref-*') { "ref-$date-$($vue.Substring(4)).png" } else { "$date-$vue.png" }
     $image = Join-Path $Sortie $nom
     Remove-Item $image -ErrorAction Ignore   # une image de la même minute ne vaut pas preuve
-    $taille = if ($vue -like '*plan*-etroit') { '800,3200' } elseif ($vue -like '*-etroit') { '800,1200' } elseif ($vue -like '*plan*') { '1440,2400' } else { '1440,1200' }
+    $taille = if ($Taille) { $Taille } elseif ($vue -like '*plan*-etroit') { '800,3200' } elseif ($vue -like '*-etroit') { '800,1200' } elseif ($vue -like '*plan*') { '1440,2400' } else { '1440,1200' }
     Start-Process $nav -Wait -ArgumentList '--headless', '--disable-gpu', '--hide-scrollbars', "--user-data-dir=`"$tmp\profil`"",
       "--window-size=$taille", '--virtual-time-budget=3000', '--host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"',
       "--screenshot=`"$image`"", "`"http://127.0.0.1:$Port/$($vues[$vue])`""

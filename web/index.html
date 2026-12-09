@@ -12,19 +12,56 @@
   <link rel="stylesheet" href="metriques.css">
   <link rel="stylesheet" href="contexte.css">
   <link rel="stylesheet" href="accueil.css">
+  <link rel="stylesheet" href="coque.css">
   <script type="module" src="app.mjs"></script>
 </head>
 <body>
-  <h1>Jaraaf Studio</h1>
-  <label class="reglage"><input type="checkbox" id="mouvement" checked> Mouvement</label>
-  <section id="accueil" aria-label="À toi"></section>
-  <section id="metriques" aria-label="Métriques" hidden></section>
-  <main id="racine"><p class="vide">Lecture…</p></main>
-  <section id="arbitrages" aria-label="Arbitrages" hidden></section>
-  <section id="contexte" aria-label="Envoyer au contexte" hidden></section>
-  <section id="trace" aria-label="Trace" hidden></section>
-  <div id="menu" role="group" aria-label="Actions" hidden></div>
-  <aside id="inspecteur" aria-label="Inspecteur" hidden></aside>
-  <section id="console" aria-label="Console" hidden></section>
+  <header class="barre">
+    <h1>Jaraaf Studio</h1>
+    <label class="projet">Projet <select id="projet"></select></label>
+    <p id="non-releve" role="status" hidden></p>
+    <div id="age-donnees"></div>
+    <label class="reglage"><input type="checkbox" id="mouvement" checked> Mouvement</label>
+  </header>
+  <nav class="rail" aria-label="Vues">
+    <ul>
+      <li><a href="#/accueil">Accueil</a></li>
+      <li><a href="#/circuit">Circuit</a></li>
+      <li><a href="#/plan">Plan</a></li>
+      <li><a href="#/lots">Lots</a></li>
+      <li><a href="#/equipe">Équipe</a></li>
+      <li><a href="#/journal">Journal</a></li>
+      <li class="nouveau"><span id="ancre-nouveau"></span></li>
+    </ul>
+  </nav>
+  <main class="vues">
+    <section id="vue-accueil" class="vue" aria-label="Accueil" hidden>
+      <section id="accueil" aria-label="À toi"></section>
+      <div id="racine"><p class="vide">Lecture…</p></div>
+      <section id="metriques" aria-label="Métriques" hidden></section>
+      <section id="arbitrages" aria-label="Arbitrages" hidden></section>
+      <section id="contexte" aria-label="Envoyer au contexte" hidden></section>
+    </section>
+    <section id="vue-circuit" class="vue" aria-label="Circuit" hidden>
+      <p class="vide par-projet" hidden>Le circuit se lit par projet : choisis-en un dans la barre du haut.</p>
+      <div id="circuit"></div>
+      <div id="menu" role="group" aria-label="Actions" hidden></div>
+      <aside id="inspecteur" aria-label="Inspecteur" hidden></aside>
+      <section id="console" aria-label="Console" hidden></section>
+    </section>
+    <section id="vue-plan" class="vue" aria-label="Plan" hidden>
+      <p class="vide par-projet" hidden>Le plan se lit par projet : choisis-en un dans la barre du haut.</p>
+    </section>
+    <section id="vue-lots" class="vue" aria-label="Lots" hidden>
+      <p class="vide par-projet" hidden>Les lots se lisent par projet : choisis-en un dans la barre du haut.</p>
+    </section>
+    <section id="vue-equipe" class="vue" aria-label="Équipe" hidden>
+      <p class="vide par-projet" hidden>L'équipe se lit par projet : choisis-en un dans la barre du haut.</p>
+      <ul id="equipe"></ul>
+    </section>
+    <section id="vue-journal" class="vue" aria-label="Journal" hidden>
+      <section id="trace" aria-label="Trace" hidden></section>
+    </section>
+  </main>
 </body>
 </html>
