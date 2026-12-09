@@ -13,7 +13,7 @@ Composant `web/journal.mjs` : liste d'événements {date, projet, lot, agent, na
 - [x] même test : `valeurs` rend les choix triés et sans doublon de chaque axe ; un événement sans champ vaut « n/d »
 - [x] même test : `depuisTrace` convertit les sorties de `changements` (web/trace.mjs) en événements de nature = étiquette ; le texte `<b>` reste du texte
 - [x] même test : sans bloc `journal` dans l'état, la vue du lot dit « journal non relevé »
-- [ ] `node --test tests/*.test.mjs` : vert ; contrôle navigateur : 0 erreur de console
+- [x] `node --test tests/*.test.mjs` : vert ; contrôle navigateur : 0 erreur de console (preuve : docs/specs/b14b-journal-preuve.md)
 
 ## Chemins prévus
 web/journal.mjs, web/journal.css, web/vue-lot.mjs, web/style.css (import), tests/journal-evenements.json (hors fixtures/ : le contrôle de forme y impose le schéma etat-circuit), tests/journal.test.mjs

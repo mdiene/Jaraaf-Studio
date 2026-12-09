@@ -12,7 +12,7 @@ web/journal.mjs, web/vue-lot.mjs, web/vue-lot.css, tests/journal.test.mjs, tests
 
 ## Reprise (3 actions)
 1. Commit, puis `scratch.ps1 gate -Name b14b-journal` et review.
-2. Contrôle navigateur (0 erreur de console) : dernier critère de la spécification, non fait.
+2. Contrôle navigateur fait (docs/specs/b14b-journal-preuve.md), porte PASS PORTE-cb74d1a28a.
 3. Lire reponses\ pour le ticket C ; selon l'option, brancher web/ sur la route, rien sous serveur/** avant.
 
 ## Prochaine action
