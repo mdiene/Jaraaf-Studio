@@ -33,10 +33,16 @@ export function age(genere, maintenant = Date.now()) {
   return `${Math.floor(s / 86400)} j`;
 }
 
-// Seules deux formes d'URL possibles, toutes deux de même origine.
+// Même forme que le contrôle du serveur (ADR-003) ; le serveur reste seul juge de la liste.
+export const NOM_PROJET = /^[a-z0-9][a-z0-9-]{0,63}$/;
+
+// Seules trois formes d'URL possibles, toutes de même origine.
 export function urlSource(recherche) {
   const q = new URLSearchParams(recherche);
-  if (q.get('src') !== 'fixture') return '/etat';
+  if (q.get('src') !== 'fixture') {
+    const p = q.get('projet') ?? '';
+    return NOM_PROJET.test(p) ? `/etat?projet=${p}` : '/etat';
+  }
   const f = q.get('f') ?? '';
   return `../fixtures/${/^[a-z0-9-]+$/.test(f) ? f : 'amont'}.json`;
 }

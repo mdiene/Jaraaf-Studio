@@ -37,3 +37,22 @@ cree_le: "2026-12-08"
 revue_le: "2027-03-08"
 utilisations: 0
 ```
+
+```yaml
+id: "L-serveur-lecture-003"
+declencheur: ""
+regle: "PowerShell/.NET : $ accepte un saut de ligne final ; ancrer avec \z pour valider un nom venu d'une requête."
+preuve: "serveur/tests/projet.ps1 : mutant \z vers $ attrapé (soma-rh-main%0a)"
+verification: ""
+type: "regle"
+tags: []
+chemins: []
+symptome: ""
+valable_pour: ""
+statut: "candidate"
+couche: "guidee"
+spec: ""
+cree_le: "2026-12-09"
+revue_le: "2027-03-09"
+utilisations: 0
+```

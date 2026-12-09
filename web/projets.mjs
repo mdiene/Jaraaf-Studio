@@ -1,5 +1,5 @@
 // Multi-projets (B7), portée amont : onglets tirés de `projets` et une carte par projet. Texte lu par textContent ; rien n'est écrit.
-import { age } from './etat.mjs';
+import { age, NOM_PROJET } from './etat.mjs';
 
 const CHAMPS = [['tickets C', 'decisions_c'], ['tickets J', 'tickets_j'], ['tickets S', 'tickets_s'],
   ['lots en cours', 'branches_ouvertes'], ['à faire', 'a_faire'], ['lots fusionnés', 'lots_fusionnes']];
@@ -51,7 +51,14 @@ export function installerProjets(doc, ancre) {
       return [nom, b];
     });
 
-    const carte = p => el('article', '', 'carte', el('h3', p.nom), el('p', '', 'marques', ...marques(p)),
+    // Lien vers la vue du projet (ADR-003) ; un nom hors forme n'a pas de lien.
+    const lien = p => {
+      if (!NOM_PROJET.test(p.nom)) return [];
+      const a = el('a', 'Vue du projet', 'vers-projet');
+      a.href = `?projet=${encodeURIComponent(p.nom)}`;
+      return [a];
+    };
+    const carte = p => el('article', '', 'carte', el('h3', p.nom), ...lien(p), el('p', '', 'marques', ...marques(p)),
       el('dl', '', '', ...[
         ...CHAMPS.map(([nom, cle]) => [nom, String(p.kpi?.[cle] ?? 'n/d')]),
         ['âge du registre', age(p.registre_compile) === 'n/d' ? 'n/d' : `il y a ${age(p.registre_compile)}`],

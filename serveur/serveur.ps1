@@ -53,16 +53,29 @@ function Read-Etat([string]$Chemin) {
     catch { if (Test-Path $Chemin) { Write-Warning "État illisible ($Chemin) : $_" } }
 }
 
+# Fichier demandé (ADR-003) : sans ?projet=, l'amont ; sinon <dossier de l'amont>/<nom>/etat-circuit.json,
+# seulement si <nom> est exactement un nom de la liste amont. $null : 404. \z et non $ : $ accepte un saut de ligne final.
+function Get-FichierEtat($Config, [string]$Requete) {
+    $nom = [Web.HttpUtility]::ParseQueryString($Requete).GetValues('projet')
+    if ($null -eq $nom) { return $Config.etat }
+    if ($nom.Count -ne 1 -or $nom[0] -cnotmatch '^[a-z0-9][a-z0-9-]{0,63}\z') { return }
+    $amont = Read-Etat $Config.etat
+    if (-not $amont) { return }
+    $noms = @(($amont | ConvertFrom-Json -AsHashtable).projets | ForEach-Object { if ($_ -is [hashtable]) { $_.nom } })
+    if ($noms -ccontains $nom[0]) { Join-Path (Split-Path $Config.etat) $nom[0] 'etat-circuit.json' }
+}
+
 # Décide la réponse et journalise. Chemin = URL brute : /a/../etat n'est pas normalisé, il vaut 404.
 function Invoke-Requete($Config, [string]$Methode, [string]$Chemin, [string]$Client, [string]$Local, [string]$Hote = $Local) {
-    $route = ($Chemin -split '\?')[0]
+    $route, $requete = $Chemin -split '\?', 2
     $r = @{ Code = 200; Type = 'text/plain'; Corps = '' }
     # Arrivée et en-tête Host (contre le DNS rebinding : http.sys accepte tout Host) doivent être des adresses écoutées.
     if (-not (Test-Adresse $Client) -or $Config.ecoute -notcontains ($Local -replace '^::ffff:') -or $Config.ecoute -notcontains ($Hote -replace ':\d+$')) { $r.Code = 403 }
     elseif ($Methode -cne 'GET') { $r.Code = 405 }
     elseif ($route -cne '/' -and $route -cne '/etat') { $r.Code = 404 }
+    elseif (-not ($fichier = $route -eq '/etat' ? (Get-FichierEtat $Config $requete) : $Config.etat)) { $r.Code = 404 }
     else {
-        $etat = Read-Etat $Config.etat
+        $etat = Read-Etat $fichier
         if ($route -eq '/etat') {
             $r.Type = 'application/json'
             $r.Corps = $etat ? $etat : '{"bandeau":"aucun état"}'
