@@ -1,13 +1,13 @@
 {
-  "version": "0.27",
+  "version": "0.28",
   "compteurs": {
-    "sujets": 11,
-    "lecons_actives": 11,
-    "decisions": 11,
-    "lots": 28,
-    "passations": 25
+    "sujets": 12,
+    "lecons_actives": 13,
+    "decisions": 12,
+    "lots": 30,
+    "passations": 26
   },
-  "derniere_passe": "2026-12-09T15:22:04",
+  "derniere_passe": "2026-12-09T17:55:58",
   "a_revoir": 0,
   "alertes": []
 }

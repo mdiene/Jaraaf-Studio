@@ -2,7 +2,8 @@
 ## Carte (carte.md)
 Modules, chemins, scripts, environnements. Pointer vers la source, ne rien recopier. 80 lignes au plus ; les 10 premières entrent dans l'INDEX.
 - (à remplir)
-## Sujets (11)
+## Sujets (12)
+- [accueil](sujets/accueil.md)
 - [actions](sujets/actions.md)
 - [arbitrages](sujets/arbitrages.md)
 - [contexte](sujets/contexte.md)
@@ -12,10 +13,8 @@ Modules, chemins, scripts, environnements. Pointer vers la source, ne rien recop
 - [nouveau-projet](sujets/nouveau-projet.md)
 - [plan](sujets/plan.md)
 - [projets](sujets/projets.md)
-- [sessions](sujets/sessions.md)
-- … 1 autre(s) dans sujets/
+- … 2 autre(s) dans sujets/
 ## Dernières décisions (decisions.md)
-- 2026-12-07 | web | B1 : web/etat.mjs lit et contrôle etat-circuit/1, web/vue.mjs rend par textContent ; sans Google Fonts (repli système) ; essai : python ...
 - 2026-12-07 | web | Thème : web/theme (jetons + habillage importé par style.css, hors de sa couche « socle »), guide docs/design/THEME.md ; captures avant/a...
 - 2026-12-07 | web | Maquettes de référence : scratch-kit\_essais\studio\html, capturées en ref-* par scripts/captures.ps1 ; écarts par vue dans docs/design/...
 - 2026-12-07 | web | B10b : état d'un agent lu dans branches[].agent et statut_lot ; equipe[] (id, fonction, skills, perimetre, etat) facultatif, pas encore ...
@@ -25,13 +24,14 @@ Modules, chemins, scripts, environnements. Pointer vers la source, ne rien recop
 - 2026-12-09 | samm | Décisions SPEC_SAMM §7 reprises : Sàmm lit etat-circuit.json sans recalcul (Natt reste dans la trousse) ; actions à distance en liste f...
 - 2026-12-09 | regroupement | r1 : Sàmm entre dans jaraaf-studio (serveur/, samm.ps1, docs/samm/), historique gardé par merge -s ours ; serveur/** est un che...
 - 2026-12-09 | serveur | r2 (ADR-003) : GET /etat?projet=<nom> sert <dossier amont>/<nom>/etat-circuit.json si nom de forme ^[a-z0-9][a-z0-9-]{0,63}\z et dan...
+- 2026-12-09 | servir-web | r3 : Sàmm sert web/ à la racine (Get-FichierWeb, serveur/serveur.ps1) ; html, mjs, css, json seulement ; forme stricte puis préfi...
 ## Derniers lots (journal/)
-- 2026-12-07 lot design-ref (1e2f924f)
-- 2026-12-07 lot design-theme (381ec8bf)
 - 2026-12-07 lot retouches (bf0c80e7)
 - 2026-12-07 lot s0-cadrage (03b90a97)
+- 2026-12-09 lot b15b-accueil (5e98dce7)
 - 2026-12-09 lot r2-vue-par-projet (7b2ee1e7)
-## Leçons actives (11, lecons/)
+- 2026-12-09 lot r3-servir-web (bf9fcf94)
+## Leçons actives (13, lecons/)
 - L-apercu-001 (candidate) : L'aperçu studio-fixtures sert le dossier d'origine : voir un worktree par /.scratch/worktrees/<lot>/web/index.html.
 - L-apercu-002 (candidate) : Le navigateur intégré est en prefers-reduced-motion : tester l'animation en appelant les modules à la main.
 - L-apercu-003 (candidate) : Voir un état sans modifier le dépôt : copier web/ et fixtures/ en dossier temporaire, y injecter, servir et capturer Edge sans t...
@@ -43,3 +43,5 @@ Modules, chemins, scripts, environnements. Pointer vers la source, ne rien recop
 - L-serveur-lecture-001 (candidate) : HttpListener avec préfixe IP littérale refuse les autres adresses de boucle (127.0.0.2, ::1) ; les chemins /../ se test...
 - L-serveur-lecture-002 (candidate) : HttpListener : replier sur 127.0.0.1 seulement si ErrorCode 5 (accès refusé) ; un port pris donne un autre code et doit...
 - L-serveur-lecture-003 (candidate) : PowerShell/.NET : $ accepte un saut de ligne final ; ancrer avec \z pour valider un nom venu d'une requête.
+- L-serveur-lecture-004 (candidate) : Servir un dossier : vérifier forme, préfixe et absence de point d analyse (jonction) du fichier jusqu à la racine servi...
+- L-serveur-lecture-005 (candidate) : http.sys répond lui-même 403 aux chemins bruts au-dessus de la racine (/../x) : un test de refus en TCP brut accepte 40...
