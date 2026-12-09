@@ -13,7 +13,7 @@ Le serveur de Sàmm (lot/m1a-serveur-lecture) rejoint ce dépôt avec son histor
 - Sortie : samm.ps1, samm.config.json, serveur/, serveur/tests/, docs/samm/ (ADR-S01, ADR-S02), .xamxam/lecons/serveur-lecture.md.
 
 ## Invariants concernés
-- Dépôt samm inchangé ; aucun fichier de la trousse de samm gardé ; aucune envoi vers GitHub.
+- Dépôt samm inchangé ; aucun fichier de la trousse de samm gardé ; aucun envoi vers GitHub.
 
 ## Critères d'acceptation (binaires)
 - [x] git log --follow serveur/serveur.ps1 : remonte aux commits de samm
