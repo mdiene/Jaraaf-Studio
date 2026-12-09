@@ -2,6 +2,7 @@
 import { ETATS, liste, texte, dit } from './lots.mjs';
 import { sessions, net, NON_RELEVE } from './sessions.mjs';
 import { commande } from './actions/actions.mjs';
+import { installerJournal } from './journal.mjs';
 
 export const NOMS = ['Fiche et ticket', 'Spécification', 'Code et tests', 'Porte', 'Décisions de Moussa', 'Double relecture', 'Fusion', 'Clôture'];
 const SCHEMA = [0, 1, 2, 3, null, 4, 5, 6]; // étape de la méthode -> `etapes[].n` ; les décisions n'ont pas d'étape relevée
@@ -59,11 +60,12 @@ export function installerVueLot(el, retour, doc) {
   noeud.setAttribute('tabindex', '-1');
   const titre = el('h2'), place = el('div');
   let etat = null, nom = null, sel = 0, vu = '';
-  const cacher = () => { nom = null; vu = ''; noeud.hidden = true; place.replaceChildren(); };
+  const cacher = () => { nom = fixe.lot = null; vu = ''; noeud.hidden = true; place.replaceChildren(); };
   const fermer = () => { const q = nom; cacher(); retour(q); };
   const x = el('button', 'Fermer');
   x.onclick = fermer;
-  noeud.append(el('header', '', '', titre, x), place);
+  const fixe = { lot: '' }, journal = installerJournal(el, fixe); // journal préfiltré sur le lot ouvert
+  noeud.append(el('header', '', '', titre, x), place, journal.noeud);
   noeud.onkeydown = e => {
     if (e.key !== 'Escape') return;
     e.stopPropagation(); // le panneau et le graphe gardent leur propre Échap
@@ -111,18 +113,19 @@ export function installerVueLot(el, retour, doc) {
     noeud,
     cacher,
     ouvrir(choisi) {
-      nom = choisi;
+      nom = fixe.lot = choisi;
       vu = '';
       titre.textContent = net(nom);
       noeud.setAttribute('aria-label', `Vue du lot ${net(nom)}`);
       noeud.hidden = false;
       sel = modele(etat, nom)?.courant ?? 0;
+      journal.rafraichir(etat?.journal);
       peindre();
       x.focus?.({ preventScroll: true });
     },
     rafraichir(lu) {
       etat = lu;
-      if (nom !== null) peindre();
+      if (nom !== null) { journal.rafraichir(etat?.journal); peindre(); }
     },
   };
 }

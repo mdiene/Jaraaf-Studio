@@ -1,0 +1,9 @@
+{
+  "journal": [
+    { "date": "2026-12-09T09:00:00Z", "projet": "alpha", "lot": "delta-vue", "agent": "developpeur", "nature": "INFO", "texte": "lot ouvert" },
+    { "date": "2026-12-09T10:00:00Z", "projet": "alpha", "lot": "delta-vue", "agent": "controleur", "nature": "PASS", "texte": "porte PASS" },
+    { "date": "2026-12-09T11:00:00Z", "projet": "beta", "lot": "gamma", "agent": "developpeur", "nature": "FAIL", "texte": "<b>test</b> en échec" },
+    { "date": "2026-12-09T12:00:00Z", "projet": "alpha", "lot": "delta-echec", "agent": "testeur", "nature": "FAIL", "texte": "porte en échec" },
+    { "date": "2026-12-09T13:00:00Z", "projet": "alpha", "lot": "delta-vue", "nature": "C", "texte": "ticket C ouvert" }
+  ]
+}

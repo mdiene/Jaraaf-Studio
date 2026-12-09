@@ -25,3 +25,5 @@
 @keyframes vue-lot-halo { 50% { box-shadow: 0 0 0 1px var(--blocage), 0 0 2px var(--blocage); } }
 @keyframes vue-lot-paquet { to { transform: translateX(var(--esp-3)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #vue-lot .halo, #vue-lot .halo::before { animation: none; } }
+
+#vue-lot .journal select { margin-right: .5rem; }
