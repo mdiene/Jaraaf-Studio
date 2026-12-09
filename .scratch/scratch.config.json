@@ -150,6 +150,24 @@
                                          "command":  "node -e \"process.exit(require(\u0027child_process\u0027).spawnSync(\u0027git\u0027,[\u0027grep\u0027,\u0027-qIE\u0027,\u0027sk-[A-Za-z0-9]{20}|eyJ[A-Za-z0-9_-]{30}|BEGIN [A-Z ]*PRIVATE KEY\u0027,\u0027--\u0027,\u0027.\u0027,\u0027:!.scratch\u0027]).status===1?0:1)\"",
                                          "required":  true,
                                          "timeout_seconds":  120
+                                     },
+                                     {
+                                         "id":  "serveur_tests",
+                                         "command":  "pwsh -NoProfile -File serveur/tests/run.ps1",
+                                         "required":  true,
+                                         "timeout_seconds":  300
+                                     },
+                                     {
+                                         "id":  "serveur_relecture",
+                                         "command":  "pwsh -NoProfile -File serveur/tests/relecture.ps1",
+                                         "required":  true,
+                                         "timeout_seconds":  300
+                                     },
+                                     {
+                                         "id":  "serveur_lint",
+                                         "command":  "pwsh -NoProfile -File serveur/tests/lint.ps1",
+                                         "required":  true,
+                                         "timeout_seconds":  300
                                      }
                                  ],
                       "regression_benchmark":  {
