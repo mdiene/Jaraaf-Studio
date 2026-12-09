@@ -16,7 +16,7 @@ Le serveur de Sàmm (lot/m1a-serveur-lecture) rejoint ce dépôt avec son histor
 - Dépôt samm inchangé ; aucun fichier de la trousse de samm gardé ; aucun envoi vers GitHub.
 
 ## Critères d'acceptation (binaires)
-- [x] git log --follow serveur/serveur.ps1 : remonte aux commits de samm
+- [x] git merge-base --is-ancestor cf601e4 HEAD : code 0 ; git log 251c8ca^2 -- serveur/serveur.ps1 : liste les commits de samm (--follow ne traverse pas un import par préfixe)
 - [x] node --test tests/*.test.mjs : 224 pass, 0 fail
 - [x] pwsh -NoProfile -File serveur/tests/run.ps1, relecture.ps1, lint.ps1 : code 0
 - [x] REVIEW.md liste serveur/** ; décisions de samm dans .xamxam/decisions.md
