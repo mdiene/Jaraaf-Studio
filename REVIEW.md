@@ -17,6 +17,8 @@ Chemins C du projet (tout fichier modifié sous ces motifs est « important ») 
 Règles propres au projet :
 - (aucune règle propre au projet)
 
+Un constat « important » posé au seul titre de ce classement (sujet ou chemin C), sans défaut constaté ni correction proposée, signale que la cérémonie C s'applique ; ce n'est pas un écart et il n'impose pas `VERDICT: ECARTS` (décision de Moussa, 09/12/2026, ticket T-20261209-1615-r3-coupe-circuit).
+
 ## À ignorer (bruit)
 - style, mise en forme, noms de variables ou de fonctions, ordre des imports ;
 - commentaires et documentation, sauf s'ils contredisent le code ;
