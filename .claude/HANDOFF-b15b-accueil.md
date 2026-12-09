@@ -14,3 +14,4 @@ Fiche : C:\IT-Mozaic\jaraaf\jaraaf-studio\bekneeg\idees\I-20261209-1021-b15-coqu
 2. Écrire la table d'attendus et le test avant le code.
 3. Coder, `node --test tests/*.test.mjs`, porte, review, queue.
 - [auto] étape porte : FAIL (7a6c843d1e) 2026-12-09T17:26:16Z
+- [auto] étape porte : PASS (861d9fa878) 2026-12-09T17:27:05Z
