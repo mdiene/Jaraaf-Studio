@@ -1,0 +1,9 @@
+# scratch : chemins protégés (une expression régulière par ligne, appliquée au chemin relatif au dépôt).
+# Un agent exécutant ne les écrit jamais ; il dépose sa proposition dans .scratch/quarantine/.
+# Modifier cette liste = décision de Moussa (elle est elle-même protégée).
+(^|/)(tests?|e2e|__tests__)/
+\.(test|spec)\.(ts|tsx|js|mjs)$
+verify-payroll\.ps1$
+(^|/)\.scratch/(scratch\.config\.json|protected-paths\.txt|hooks/|checks/|benchmarks/)
+(^|/)\.claude/settings(\.local)?\.json$
+(^|/)\.env

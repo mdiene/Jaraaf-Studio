@@ -1,0 +1,6 @@
+{
+  "port": 7788,
+  "adresses": ["127.0.0.1", "tailscale"],
+  "etat": "C:/IT-Mozaic/jaraaf/etat-circuit.json",
+  "journal": "journal"
+}

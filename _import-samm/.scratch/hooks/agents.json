@@ -1,0 +1,31 @@
+{
+  "note": "Équipe Mozaïc, seule source (K29b). Lue par outils\\agents-generer.ps1, natt.ps1 et la garde (.scratch/hooks/agents.json). outils vide = tous ; ecriture : globs permis à l'agent (liste vide = lecture seule).",
+  "agents": [
+    { "id": "developpeur", "nom": "Defarkat", "fonction": "Code l'interface et l'API, dans son worktree.", "modele": "sonnet", "vient_de": ["soma-codage"],
+      "skills": { "Coder": ["tdd-workflow (test d'abord)", "typescript-patterns, react-patterns, frontend-patterns (web)", "backend-patterns (passerelle, API)"] } },
+    { "id": "base-donnees", "nom": "Denckat", "fonction": "Migrations, RLS et moteur de paie ; seul agent sur la base.", "modele": "opus", "vient_de": ["soma-base"],
+      "skills": { "Coder": ["postgres-patterns, database-migrations", "tdd-workflow (renvoi)"] } },
+    { "id": "testeur", "nom": "Jéemkat", "fonction": "Tests, bout en bout et non-régression de la paie ; n'écrit que des tests.", "modele": "sonnet", "vient_de": ["soma-tests"],
+      "skills": { "Vérifier avant la porte": ["verification-loop", "e2e-testing (un seul run Playwright)", "accessibility (renvoi)"] } },
+    { "id": "controleur", "nom": "Saytukat", "fonction": "Relecture des lots S et J, en lecture seule.", "modele": "sonnet", "vient_de": ["soma-controle"], "outils": ["Read", "Grep", "Glob", "Bash"], "ecriture": [],
+      "skills": { "Relire": ["/code-review medium (intégré à Claude Code)"] } },
+    { "id": "conformite", "nom": "Aar", "fonction": "Conformité et sécurité : cadrage, scanner, audit, en lecture seule.", "modele": "sonnet", "vient_de": ["soma-conformite", "soma-securite", "securite", "aegis-conformite"], "outils": ["Read", "Grep", "Glob", "Bash"], "ecriture": [],
+      "skills": { "Vérifier avant la porte": ["aegis-conformite-app (données personnelles)", "/security-review (authentification, données, RLS)"] } },
+    { "id": "designer", "nom": "designer", "fonction": "Écrans, composants et accessibilité ; chemins d'interface.", "modele": "sonnet", "vient_de": ["soma-design"],
+      "skills": { "Interface": ["frontend-design (direction visuelle)", "accessibility", "react-patterns, frontend-patterns (renvoi)", "skills_ui_requis du projet (jaraaf.config.json) dès que le lot touche ses chemins_ui"] } },
+    { "id": "redacteur", "nom": "Bindkat", "fonction": "Guides, FAQ et documentation ; écrit seulement dans docs.", "modele": "sonnet", "vient_de": ["soma-doc"], "outils": ["Read", "Grep", "Glob", "Write", "Edit"], "ecriture": ["docs/**"], "skills": {} }
+  ],
+  "roles_skills": [
+    { "nom": "Jaraaf", "fonction": "superviseur, tranche J", "skills": ["council (choix ambigu)", "architecture-decision-records (ADR)", "analyse-decision-critique (J en doute et cadrage seulement)"] },
+    { "nom": "Bëkk-néeg", "fonction": "idées, benchmarks, recherche", "skills": ["search-first (existant avant de coder)", "benchmark-methodology"] },
+    { "nom": "Seetkat", "fonction": "relecture unique des lots C", "skills": ["seetkat"] },
+    { "nom": "Gewel", "fonction": "marketing", "skills": [] }
+  ],
+  "retires": ["orchestrateur", "chercheur", "securite", "aegis-conformite"],
+  "acteurs": [
+    { "id": "m", "nom": "Moussa" },
+    { "id": "j", "nom": "Jaraaf" },
+    { "id": "s", "nom": "Session" },
+    { "id": "g", "nom": "Porte" }
+  ]
+}
