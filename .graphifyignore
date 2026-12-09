@@ -1,0 +1,13 @@
+
+# graphify
+.scratch/
+.xamxam/journal/
+node_modules/
+dist/
+build/
+backups/
+db/seed/
+*.dump
+.env*
+tests/.env*
+graphify-out/

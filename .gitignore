@@ -17,3 +17,6 @@ dist
 # studio
 *.log
 /journal/
+
+# graphify
+graphify-out/
