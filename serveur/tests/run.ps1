@@ -54,14 +54,14 @@ try {
     # État absent, illisible, présent
     foreach ($contenu in $null, '{ cassé', '') {
         if ($null -ne $contenu) { Set-Content $etat $contenu }
-        foreach ($c in '/', '/etat') {
+        # r3 : / sert web/index.html (serveur/tests/web.ps1) ; le bandeau ne vit plus que dans /etat
+        foreach ($c in @('/etat')) {
             $r = Invoke-Requete $config GET $c '127.0.0.1' '127.0.0.1'
             Assert ($r.Code -eq 200 -and $r.Corps -match 'aucun état') "$c sans état lisible ('$contenu') : bandeau"
         }
     }
     Set-Content $etat '{"version":1}'
     Assert ((Invoke-Requete $config GET '/etat' '127.0.0.1' '127.0.0.1').Corps.Trim() -eq '{"version":1}') '/etat rend le fichier tel quel'
-    Assert ((Invoke-Requete $config GET '/' '127.0.0.1' '127.0.0.1').Corps -notmatch 'aucun état') '/ sans bandeau si état lisible'
     Remove-Item $etat
 
     # Adresses d'écoute : jamais autre chose que locale ou Tailscale
@@ -83,7 +83,7 @@ try {
         try { $null = Invoke-WebRequest "$base/" -TimeoutSec 2; $pret = $true; break } catch { Start-Sleep -Milliseconds 200 }
     }
     Assert $pret 'le serveur démarre'
-    foreach ($c in '/', '/etat') {
+    foreach ($c in @('/etat')) {
         $r = Invoke-WebRequest "$base$c" -TimeoutSec 5 -SkipHttpErrorCheck
         Assert ($r.StatusCode -eq 200 -and $r.Content -match 'aucun état') "HTTP GET $c 200, bandeau"
     }

@@ -4,7 +4,10 @@
 function Read-Config([string]$Chemin) {
     $complet = (Resolve-Path $Chemin).Path
     $c = Get-Content $complet -Raw | ConvertFrom-Json -AsHashtable
-    foreach ($cle in 'etat', 'journal') { $c[$cle] = [IO.Path]::GetFullPath($c[$cle], (Split-Path $complet)) }
+    # web : dossier servi (r3), par défaut web/ de ce dépôt ; la clé n'existe que pour les tests
+    if (-not $c.web) { $c.web = Join-Path $PSScriptRoot '..' 'web' }
+    foreach ($cle in 'etat', 'journal', 'web') { $c[$cle] = [IO.Path]::GetFullPath($c[$cle], (Split-Path $complet)) }
+    $c.web = $c.web.TrimEnd('\', '/')
     $c.ecoute = @()
     $c
 }
@@ -65,6 +68,23 @@ function Get-FichierEtat($Config, [string]$Requete) {
     if ($noms -ccontains $nom[0]) { Join-Path (Split-Path $Config.etat) $nom[0] 'etat-circuit.json' }
 }
 
+# Types servis (docs/INTEGRATION_SAMM.md §1) ; toute autre extension vaut 404
+$script:TypesWeb = @{ html = 'text/html'; mjs = 'text/javascript'; css = 'text/css'; json = 'application/json' }
+
+# Fichier de web/ pour une route (r3). Forme stricte d'abord : pas de %, \, :, ~, //, ni segment qui commence par un point ;
+# puis chemin complet sous web/ et aucun point d'analyse (jonction, lien) entre web/ et le fichier. $null : 404.
+function Get-FichierWeb($Config, [string]$Route) {
+    if ($Route -ceq '/') { $Route = '/index.html' }
+    if ($Route -cnotmatch '^(/[A-Za-z0-9_-]+)*/[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*\.(html|mjs|css|json)\z') { return }
+    $chemin = [IO.Path]::GetFullPath($Config.web + $Route)
+    if (-not $chemin.StartsWith($Config.web + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { return }
+    if (-not [IO.File]::Exists($chemin)) { return }
+    for ($p = $chemin; $p.Length -gt $Config.web.Length; $p = Split-Path $p) {
+        if ([IO.File]::GetAttributes($p).HasFlag([IO.FileAttributes]::ReparsePoint)) { return }
+    }
+    $chemin
+}
+
 # Décide la réponse et journalise. Chemin = URL brute : /a/../etat n'est pas normalisé, il vaut 404.
 function Invoke-Requete($Config, [string]$Methode, [string]$Chemin, [string]$Client, [string]$Local, [string]$Hote = $Local) {
     $route, $requete = $Chemin -split '\?', 2
@@ -72,18 +92,20 @@ function Invoke-Requete($Config, [string]$Methode, [string]$Chemin, [string]$Cli
     # Arrivée et en-tête Host (contre le DNS rebinding : http.sys accepte tout Host) doivent être des adresses écoutées.
     if (-not (Test-Adresse $Client) -or $Config.ecoute -notcontains ($Local -replace '^::ffff:') -or $Config.ecoute -notcontains ($Hote -replace ':\d+$')) { $r.Code = 403 }
     elseif ($Methode -cne 'GET') { $r.Code = 405 }
-    elseif ($route -cne '/' -and $route -cne '/etat') { $r.Code = 404 }
-    elseif (-not ($fichier = $route -eq '/etat' ? (Get-FichierEtat $Config $requete) : $Config.etat)) { $r.Code = 404 }
-    else {
-        $etat = Read-Etat $fichier
-        if ($route -eq '/etat') {
+    elseif ($route -ceq '/etat') {
+        if (-not ($fichier = Get-FichierEtat $Config $requete)) { $r.Code = 404 }
+        else {
+            $etat = Read-Etat $fichier
             $r.Type = 'application/json'
             $r.Corps = $etat ? $etat : '{"bandeau":"aucun état"}'
-        } else {
-            $r.Type = 'text/html'
-            $message = $etat ? '<p><a href="/etat">État du circuit</a></p>' : '<p role="status">aucun état</p>'
-            $r.Corps = "<!doctype html><html lang=`"fr`"><meta charset=`"utf-8`"><meta name=`"viewport`" content=`"width=device-width`"><title>Sàmm</title><h1>Sàmm</h1>$message</html>"
         }
+    }
+    elseif (-not ($fichier = Get-FichierWeb $Config $route)) { $r.Code = 404 }
+    else {
+        try {
+            $r.Corps = [IO.File]::ReadAllBytes($fichier)   # octets tels quels : pas de réencodage
+            $r.Type = $script:TypesWeb[[IO.Path]::GetExtension($fichier).Substring(1)]
+        } catch { $r.Code = 404; $r.Corps = ''; Write-Warning "Fichier illisible ($fichier) : $_" }
     }
     try {
         if (-not (Test-Path (Join-Path $Config.journal '.gitignore'))) {
@@ -120,7 +142,7 @@ function Start-Samm($Config) {
                 $s.Headers['Cache-Control'] = 'no-store'
                 $s.Headers['X-Content-Type-Options'] = 'nosniff'
                 if ($r.Code -eq 405) { $s.Headers['Allow'] = 'GET' }
-                $octets = [Text.Encoding]::UTF8.GetBytes($r.Corps)
+                $octets = $r.Corps -is [byte[]] ? $r.Corps : [Text.Encoding]::UTF8.GetBytes($r.Corps)
                 if ($q.HttpMethod -ne 'HEAD') {
                     $s.ContentLength64 = $octets.Length
                     $s.OutputStream.Write($octets, 0, $octets.Length)
