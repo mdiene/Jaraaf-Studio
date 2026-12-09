@@ -95,3 +95,16 @@ test('rendu : titre suivi, une action par ligne, texte posé tel quel', () => {
   rendre(null); // lecture en échec : rien ne casse
   assert.equal(doc.title, 'Jaraaf Studio');
 });
+
+test('relecture sans changement : la section n\'est pas refaite', () => {
+  const doc = { createElement: noeud, title: '' };
+  const section = noeud('section');
+  const rendre = installerAccueil(doc, section, { arbitrer() {}, localiser() {}, copier() {} });
+  rendre(etat);
+  const avant = section.enfants;
+  rendre(structuredClone(etat));
+  assert.equal(section.enfants, avant);
+  rendre({ ...etat, alertes: [] });
+  assert.notEqual(section.enfants, avant);
+  assert.equal(doc.title, '(3) Jaraaf Studio');
+});

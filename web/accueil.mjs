@@ -64,9 +64,14 @@ export function installerAccueil(doc, section, { arbitrer, localiser, copier }) 
       () => { b.textContent = l.action === 'Copier' ? 'Copie refusée : sélectionner la ligne' : `${l.action} : absent de la page`; }));
     return el('li', '', `a-toi a-${l.type}${l.c ? ' critique' : ''}`, el('span', l.texte), b);
   };
+  let vu = null;
   return etat => {
     const { lignes, nonReleves, groupes } = aToi(etat);
     doc.title = titre(lignes.length);
+    // Rien n'est refait sans changement : le focus et le retour d'un bouton (« Copié ») survivent à la relecture.
+    const signature = JSON.stringify([lignes, nonReleves, groupes]);
+    if (signature === vu) return;
+    vu = signature;
     section.replaceChildren(
       el('h2', `À toi (${lignes.length})`),
       lignes.length ? el('ul', '', 'a-toi', ...lignes.map(ligne)) : el('p', RIEN, 'vide'),
