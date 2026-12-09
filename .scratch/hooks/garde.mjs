@@ -5,7 +5,7 @@
 // Lit à côté de lui (posés par refresh) : noyau.json, agents.json, perimetres.json (facultatif) ;
 // dans le dépôt : .scratch/protected-paths.txt, .scratch/scratch.config.json, .claude/hooks/proprietes.json (facultatif).
 // Dérogation SCRATCH_ALLOW_PROTECTED=1 (posée par Moussa) : chemins protégés seulement, jamais le noyau ni les périmètres.
-import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -233,8 +233,52 @@ function decider(entree, env) {
   }
 }
 
+// 0.28 (K29g) : battement de l'agent, écrit à chaque appel d'outil admis : <JARAAF_DIR>\<projet>\battements\<session>.json.
+// Sans le dossier Jaraaf, ou en cas d'erreur, rien n'est écrit et la session n'est jamais gênée. Le nombre de tours est
+// incrémenté par le crochet de fin de tour (stop-check.ps1). Écriture atomique ; aucun appel à git.
+function battement(e, env) {
+  try {
+    const jdir = env.JARAAF_DIR || 'C:/IT-Mozaic/jaraaf'
+    const cfgf = path.join(jdir, 'jaraaf.config.json')
+    if (!e.session_id || !existsSync(cfgf)) return
+    const cwd = e.cwd || env.CLAUDE_PROJECT_DIR || process.cwd()
+    // dépôt principal et lot (nom du worktree) lus dans .git, sans lancer git
+    let d = path.resolve(cwd), principal = '', lot = ''
+    for (let i = 0; i < 12 && !principal; i++, d = path.dirname(d)) {
+      const g = path.join(d, '.git')
+      if (existsSync(g)) {
+        if (statSync(g).isDirectory()) principal = slash(d)
+        else { const m = /gitdir:\s*(.+)/.exec(readFileSync(g, 'utf8')); if (m) { const gd = slash(m[1].trim()); principal = gd.replace(/\/\.git\/worktrees\/.*$/, ''); lot = gd.split('/').pop() } }
+      }
+      if (path.dirname(d) === d) break
+    }
+    if (!principal) return
+    const norm = p => slash(path.resolve(p)).toLowerCase()
+    const depots = lireJson(cfgf).depots || {}
+    const projet = Object.keys(depots).find(k => norm(depots[k]) === norm(principal))
+    if (!projet) return
+    const dossier = path.join(jdir, projet, 'battements')
+    mkdirSync(dossier, { recursive: true })
+    const f = path.join(dossier, `${e.session_id.replace(/[^\w.-]/g, '_')}.json`)
+    let avant = {}
+    try { avant = lireJson(f) } catch { }
+    const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z')
+    const outil = String(e.tool_name || '')
+    const b = {
+      session: e.session_id, agent: String(env.JARAAF_AGENT || e.agent_type || ''), lot: String(env.JARAAF_LOT || lot || ''), etape: String(env.JARAAF_ETAPE || avant.etape || ''),
+      dernier_outil: outil, tours: Number(avant.tours || 0), depuis: avant.depuis || now, ts: now,
+      parent: String(env.JARAAF_PARENT || ''), sous_agent: ['Agent', 'Task'].includes(outil) ? String((e.tool_input && e.tool_input.subagent_type) || 'agent').replace(/[^\w.-]/g, '').slice(0, 40) : ''
+    }
+    const tmp = `${f}.${process.pid}.tmp`
+    writeFileSync(tmp, JSON.stringify(b) + '\n')
+    try { renameSync(tmp, f) } catch { try { unlinkSync(tmp) } catch { } }
+  } catch { }
+}
+
 try {
-  decider(JSON.parse(readFileSync(0, 'utf8').replace(/^﻿/, '')), process.env)
+  const entree = JSON.parse(readFileSync(0, 'utf8').replace(/^﻿/, ''))
+  decider(entree, process.env)
+  battement(entree, process.env)
 } catch (e) {
   process.stderr.write(e instanceof Refus ? `${e.message}\n` : `scratch : crochet du noyau en erreur (${e.message}), action bloquée par prudence.\n`)
   process.exitCode = 2

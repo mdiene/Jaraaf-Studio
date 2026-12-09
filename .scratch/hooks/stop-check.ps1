@@ -12,6 +12,21 @@ if ([Console]::IsInputRedirected) { try { $entree = [Console]::In.ReadToEnd() | 
 $dejaRelance = ($entree -and $entree.PSObject.Properties['stop_hook_active'] -and $entree.stop_hook_active -eq $true)
 $jDir = $(if ($env:JARAAF_DIR) { $env:JARAAF_DIR } else { 'C:\IT-Mozaic\jaraaf' })
 $jCfg = Join-Path $jDir 'jaraaf.config.json'
+# 0.28 (K29g) : une fin de tour de plus dans le battement de la session (hors relance du crochet) ; jamais bloquant
+if (-not $dejaRelance -and $entree -and $entree.PSObject.Properties['session_id'] -and $entree.session_id -and (Test-Path -LiteralPath $jCfg)) {
+    try {
+        $common0 = [string](& git -C $root rev-parse --path-format=absolute --git-common-dir 2>$null)
+        $main0 = $(if ($common0) { Split-Path -Parent ([System.IO.Path]::GetFullPath($common0)) } else { $root })
+        $n0 = { param($p) ([System.IO.Path]::GetFullPath($p) -replace '\\', '/').TrimEnd('/').ToLowerInvariant() }
+        foreach ($d0 in (Get-Content -LiteralPath $jCfg -Raw | ConvertFrom-Json).depots.PSObject.Properties) {
+            if ((& $n0 ([string]$d0.Value)) -ne (& $n0 $main0)) { continue }
+            $bf = Join-Path $jDir "$($d0.Name)/battements/$(([string]$entree.session_id) -replace '[^\w.-]', '_').json"
+            if (Test-Path -LiteralPath $bf) { $b0 = Get-Content -LiteralPath $bf -Raw | ConvertFrom-Json; $b0.tours = [int]$b0.tours + 1; $b0.sous_agent = ''; $b0.ts = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); [System.IO.File]::WriteAllText("$bf.tmp", ($b0 | ConvertTo-Json -Compress) + "`
+"); Move-Item -LiteralPath "$bf.tmp" -Destination $bf -Force }
+        }
+    }
+    catch { }
+}
 if (-not $dejaRelance -and (Test-Path -LiteralPath $jCfg)) {
     try {
         $common = [string](& git -C $root rev-parse --path-format=absolute --git-common-dir 2>$null)
