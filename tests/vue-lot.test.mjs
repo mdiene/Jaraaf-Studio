@@ -135,3 +135,11 @@ test('session sans résumé : message distinct de l’absence de session ; nom d
   vue.ouvrir('delta\u202Evue');
   assert.ok(!tous(vue.noeud).some(n => n.textContent.includes('\u202E')));
 });
+test('ticket C cité par une autre étape : listé dans les décisions qu’il fait attendre', () => {
+  const e = structuredClone(etat);
+  e.branches[0].etapes[2].ticket = 'T-20261209-1000-delta-bareme';
+  const vue = installerVueLot(el, () => {});
+  vue.rafraichir(e);
+  vue.ouvrir('delta-vue'); // courant = décisions (halo)
+  assert.ok(textes(vue.noeud).includes('T-20261209-1000-delta-bareme : Quelle option retenir ?'));
+});

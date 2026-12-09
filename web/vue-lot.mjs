@@ -82,7 +82,7 @@ export function installerVueLot(el, retour) {
     vu = signature;
     foyers.clear();
     const e = m.etapes[sel];
-    const choisies = sel === DECISION ? m.tickets.filter(t => t.etape === DECISION).map(t => `${t.id} : ${t.question}`) : e.cases.map(coche);
+    const choisies = sel === DECISION ? m.tickets.filter(t => t.classe === 'C' || t.etape === DECISION).map(t => `${t.id} : ${t.question}`) : e.cases.map(coche);
     place.replaceChildren(
       el('dl', '', 'entete', ...m.bandeau.flatMap(([k, v]) => [el('dt', k), el('dd', v)])),
       el('p', 'pas de fusion forcée', 'repere'),
