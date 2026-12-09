@@ -15,3 +15,4 @@ Fiche : C:\IT-Mozaic\jaraaf\jaraaf-studio\bekneeg\idees\I-20261209-1021-b15-coqu
 3. Coder, `node --test tests/*.test.mjs`, porte, review, queue.
 - [auto] étape porte : FAIL (7a6c843d1e) 2026-12-09T17:26:16Z
 - [auto] étape porte : PASS (861d9fa878) 2026-12-09T17:27:05Z
+- [auto] étape porte : PASS (fa31549e01) 2026-12-09T17:27:49Z
