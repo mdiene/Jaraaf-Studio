@@ -13,3 +13,4 @@ Fiche : C:\IT-Mozaic\jaraaf\jaraaf-studio\bekneeg\idees\I-20261209-1021-b15-coqu
 1. `pwsh -File C:\IT-Mozaic\scratch-kit\scratch.ps1 validate` puis `spec -Name b15b-accueil` (10 lignes, critères avec commande exacte).
 2. Écrire la table d'attendus et le test avant le code.
 3. Coder, `node --test tests/*.test.mjs`, porte, review, queue.
+- [auto] étape porte : FAIL (7a6c843d1e) 2026-12-09T17:26:16Z
