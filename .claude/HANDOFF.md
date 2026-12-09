@@ -17,3 +17,18 @@ Skills chargés : scratch-methode, seetkat. Aucun absent. Worktree : .scratch\wo
 1. Lire resultats\ ou reponses\ de Jaraaf pour la demande de fusion D-20261209-r2-fusion.
 2. Après fusion : marquer la fiche I-20261209-1029-ticket-1845-oui-mais-sous-cette faite (demande D-20261209-r2-prendre).
 3. Prochain lot de la file : r3 servir web/ (rang 3). Prêt à pousser après fusion : `pwsh -File C:\IT-Mozaic\scratch-kit\scratch.ps1 pousser -HostRepo C:\IT-Mozaic\jaraaf-studio -Branche main` (Moussa).
+- étape citer : exigences ADR-002 (35ea25d4b0) 2026-12-09T14:57:32Z
+- étape porte : PASS (35ea25d4b0) 2026-12-09T14:57:37Z
+- étape relecture : OK (35ea25d4b0) 2026-12-09T14:59:01Z
+- étape porte : FAIL (484abb39c6) 2026-12-09T15:06:07Z
+- étape porte : PASS (484abb39c6) 2026-12-09T15:06:44Z
+- étape citer : exigences ADR-002 (87da8bf657) 2026-12-09T15:06:55Z
+- étape porte : PASS (87da8bf657) 2026-12-09T15:07:11Z
+
+## r3-servir-web : coupe-circuit Seetkat (2026-12-09)
+- Tour 1 (35ea25d) : B ECARTS (test node cassé par la code page OEM) ; corrigé en 484abb3, porte PASS (PORTE-8ce1d36f8f), citer 87da8bf.
+- Tour 2 (87da8bf) : relecteurs de session OK/OK ; `scratch.ps1 seetkat` signé : ECARTS (A ECARTS sans défaut de code, au seul titre de serveur/** chemin C ; B OK, 7/7).
+- bloque_sur: T-20261209-1615-r3-coupe-circuit (Jaraaf, classe J, doute: oui). Ne pas relancer seetkat avant sa réponse.
+- Reprise : 1. lire reponses\ de Jaraaf ; 2. option A (grille) ou B (tour 3) en session neuve ; 3. seetkat OK puis citer, queue.
+- Décision Moussa (09/12) sur T-20261209-1615 : option A. Fait : règle ajoutée à scratch-kit/templates/REVIEW.template.md, rendue dans scratch-kit/_sorties/jaraaf-studio/REVIEW.md (diff : un paragraphe).
+- Reste, dans l'ordre : 1. Moussa : `pwsh -File C:\IT-Mozaic\scratch-kit\outils\maj-depot.ps1 -HostRepo C:\IT-Mozaic\jaraaf-studio` (OUI sur REVIEW.md), commit sur main ; 2. session neuve : rebase lot/r3-servir-web sur main, porte -Name r3-servir-web, citer, `scratch.ps1 seetkat` ; 3. si OK : .scratch/revues/r3-servir-web.md puis queue.
