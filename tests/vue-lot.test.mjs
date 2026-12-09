@@ -43,6 +43,21 @@ test('lot absent, sans étapes : repli « non relevé »', () => {
   assert.deepEqual(m.bandeau.find(([k]) => k === 'étape'), ['étape', 'non relevé']);
 });
 
+test('échec de porte et ticket C ensemble : le halo reste sur la porte, antérieure', () => {
+  const e = structuredClone(etat);
+  e.tickets.push({ ...e.tickets[0], id: 'T-x', lot: 'delta-echec' });
+  const m = modele(e, 'delta-echec');
+  assert.deepEqual(m.etapes.flatMap((p, i) => p.halo ? [i] : []), [3]);
+  assert.equal(m.courant, 3);
+});
+
+test('lot du plan sans branche : l’écran le dit au lieu de rester muet', () => {
+  const vue = installerVueLot(el, () => {});
+  vue.rafraichir(etat);
+  vue.ouvrir('absent');
+  assert.ok(textes(vue.noeud).includes('lot non relevé dans l’état lu'));
+});
+
 test('HANDOFF : texte, jamais du balisage ; sans session « non relevé »', () => {
   assert.deepEqual(modele(etat, 'delta-vue').handoff.lignes, ['Fait : écran', 'Reste : <b>relecture</b>', 'Prochaine action : attendre la réponse']);
   const sans = modele(etat, 'delta-echec').handoff;

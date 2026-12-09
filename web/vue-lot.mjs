@@ -15,14 +15,15 @@ export function modele(etat, nom) {
   if (!b) return null;
   const sch = liste(b.etapes);
   const de = n => sch.find(e => e.n === n);
-  const tickets = liste(etat.tickets).filter(t => t.lot === nom);
+  const tickets = liste(etat.tickets).filter(t => texte(t.lot) === nom);
   const attend = tickets.some(t => t.classe === 'C');
   const etapes = NOMS.map((n, i) => {
     const e = de(SCHEMA[i]);
     const s = !sch.length ? RELEVE : i === DECISION ? (attend ? 'question' : de(4)?.etat === 'a_venir' ? 'a_venir' : 'fait') : e?.etat ?? RELEVE;
     return { nom: n, etat: s, halo: false, cases: cases(e) };
   });
-  const bloque = !sch.length ? -1 : attend ? DECISION : etapes.findIndex(e => e.etat === 'echec' || e.etat === 'question');
+  // Le halo va sur le premier blocage du circuit : un échec, puis la décision attendue, puis une question.
+  const bloque = !sch.length ? -1 : [etapes.findIndex(e => e.etat === 'echec'), attend ? DECISION : -1, etapes.findIndex(e => e.etat === 'question')].find(i => i >= 0) ?? -1;
   if (bloque >= 0) etapes[bloque].halo = true;
   const courant = bloque >= 0 ? bloque : Math.max(0, etapes.findIndex(e => e.etat !== 'fait'));
   const porte = de(3)?.etat;
@@ -74,7 +75,7 @@ export function installerVueLot(el, retour) {
 
   function peindre() {
     const m = modele(etat, nom);
-    if (!m) return cacher();
+    if (!m) { vu = ''; return place.replaceChildren(el('p', `lot ${RELEVE} dans l’état lu`, 'vide')); } // lot du plan sans branche : on le dit
     const signature = JSON.stringify([m, sel]);
     if (signature === vu) return;
     vu = signature;
