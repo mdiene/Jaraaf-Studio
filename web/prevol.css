@@ -1,0 +1,16 @@
+/* Pré-vol (b21a). Jetons seulement ; le niveau est aussi écrit en toutes lettres. */
+#prevol { box-sizing: border-box; padding: var(--esp-3); background: var(--panneau); border: 1px solid var(--bordure); border-radius: var(--rayon-panneau); }
+#prevol h2 { margin: 0 0 var(--esp-2); }
+#prevol .global { display: flex; gap: var(--esp-2); align-items: baseline; margin: 0 0 var(--esp-2); }
+#prevol .voyants { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--esp-2); margin: 0; padding: 0; list-style: none; }
+#prevol .voyant { display: grid; gap: var(--esp-1); padding: var(--esp-2) var(--esp-3); background: var(--carte); border: 1px solid var(--bordure-forte); border-left-width: 4px; border-radius: var(--rayon-bloc); }
+#prevol .nom { color: var(--texte-discret); font-size: var(--t-petit); }
+#prevol .valeur { font-family: var(--police-mono); overflow-wrap: anywhere; }
+#prevol .raison { font-size: var(--t-petit); overflow-wrap: anywhere; }
+#prevol .niveau { justify-self: start; padding: 0 var(--esp-2); border-radius: var(--rayon-pilule); font-size: var(--t-petit); color: var(--texte-discret); background: var(--controle); }
+#prevol [data-niveau="vert"] { border-color: var(--pass); }
+#prevol [data-niveau="vert"] > .niveau, #prevol[data-niveau="vert"] .global .niveau { color: var(--pass-texte); background: var(--pass-fond); }
+#prevol [data-niveau="ambre"] { border-color: var(--attente); }
+#prevol [data-niveau="ambre"] > .niveau, #prevol[data-niveau="ambre"] .global .niveau { color: var(--attente-texte); background: var(--attente-fond); }
+#prevol [data-niveau="rouge"] { border-color: var(--blocage); }
+#prevol [data-niveau="rouge"] > .niveau, #prevol[data-niveau="rouge"] .global .niveau { color: var(--blocage-texte); background: var(--blocage-fond); }
