@@ -15,7 +15,7 @@ Si l'une manque : ne rien coder, écrire `bloque_sur: b15a-coque` (ou `b21b-coup
 
 ## Définitions fixées ici
 - Écran étroit : largeur de fenêtre de 759 px au plus (B19 : « sous 760 px »). C'est une limite de mise en page, pas un seuil métier : elle vit dans le CSS, pas dans `web/seuils.mjs`.
-- Barre à 5 onglets (défaut appliqué par Jaraaf, voir « Décisions ») : Accueil, Circuit, Plan, Lots, Plus. « Plus » ouvre Équipe, Journal et Nouveau projet. Au-dessus de 759 px, le rail de b15a reste tel quel (six vues et Nouveau projet).
+- Barre à 5 onglets (décidée le 10/12/2026, voir « Décisions ») : Accueil, Circuit, Plan, Lots, Plus. « Plus » ouvre Équipe, Journal et Nouveau projet. Au-dessus de 759 px, le rail de b15a reste tel quel (six vues et Nouveau projet).
 - Carte d'urgence C : en tête de la vue Accueil, les lignes « À toi » de classe C (`critique`, web/accueil.mjs) regroupées dans un bloc visible sans défilement à 360 × 800, avec leur bouton « Arbitrer ». Aucun ticket C : pas de carte. Pas de nouvelle donnée : mêmes lignes et même ordre que `aToi(etat)`.
 - Circuit compact : en écran étroit, le graphe SVG de la vue Circuit est remplacé par la liste des acteurs actifs (mêmes champs que les cartes de `equipe(etat)`, web/equipe.mjs, filtrées sur l'état actif). Le graphe reste en place au-delà de 759 px.
 - Cible tactile : 44 × 44 px au moins pour chaque onglet, le bouton Plus, ses entrées et les boutons de la carte d'urgence (B19).
@@ -63,7 +63,7 @@ Seuils de taille (tests exclus) : alerte à 150 lignes de production ou 8 fichie
 - Tout seuil nouveau : 759 px et 44 px sont des valeurs de mise en page reprises de B19, pas des seuils métier. Tout autre seuil : ticket C à Moussa, partie mise de côté.
 
 ## Décisions (recopiées ici ; la session cloud ne lit pas `reponses\`)
-- Défaut appliqué par Jaraaf le 10/12/2026 (classe J, revu par Jaraaf) : les 5 onglets sont Accueil, Circuit, Plan, Lots, Plus. La fiche dit « barre à 5 onglets » sans les nommer, alors que le rail de b15a en compte sept. Si Moussa ou Jaraaf en choisissent d'autres, seul l'ordre des entrées change.
+- Décision du 10/12/2026 (classe J, défaut de Jaraaf confirmé dans la session de rédaction : « Oui, garder ») : les 5 onglets sont Accueil, Circuit, Plan, Lots, Plus. La fiche dit « barre à 5 onglets » sans les nommer, alors que le rail de b15a en compte sept. Ne se rediscute pas dans la session de code.
 - Défaut appliqué par Jaraaf le 10/12/2026 : la carte d'urgence C est la liste des lignes C de l'accueil, sans donnée nouvelle.
 - T-20261210-0916-b21a-adr002-seuils : A, amender ADR-002 par ajout, exception limitée aux seuils du pré-vol posés dans `web/seuils.mjs` ; toute autre comparaison à un seuil reste interdite (décision de Jaraaf, classe J, 2026-12-10). Ce lot n'ajoute aucun seuil.
 - T-20261210-0916-b21a-forme-prevol : A, garder la forme `prevol {natt_s, ram_libre_go, git: propre|modifie|conflit}` (décision de Jaraaf, classe J, 2026-12-10).
