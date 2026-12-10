@@ -28,6 +28,8 @@ let lecture = { etat: null, erreur: null };
 // Accueil : chaque action mène à ce qui existe déjà (fiche d'arbitrage B4, carte de lot B5) ; absent : erreur affichée.
 const aller = n => {
   if (!n) throw new Error('absent');
+  const vue = n.closest('.vue'); // B15a : la cible peut être dans une vue cachée (Lots) ; on l'ouvre d'abord
+  if (vue?.hidden) { location.hash = `#/${vue.id.slice(4)}`; vue.hidden = false; }
   n.scrollIntoView({ block: 'center' });
   n.focus({ preventScroll: true });
 };
