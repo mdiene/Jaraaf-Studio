@@ -17,9 +17,9 @@ Remplacer la page unique par une coque : rail à gauche (Accueil, Circuit, Plan,
   - amont `#/circuit` et `#/accueil` : idem, message « se lit par projet » dans Circuit ; depot-alpha `#/inconnue` : Accueil ; `#/circuit` puis `location.hash = '#/lots'` à 3 s : vue Lots seule.
 - Un premier passage, avant ces deux, avait noté une fois un événement `error` sans message sur `#/journal` ; non reproduit en trois passages (cause inconnue, noté au HANDOFF).
 - Captures 1 440 × 900 (`scripts/captures.ps1 -Taille 1440,900 -Seulement coque-*`), dans `.scratch/reports/captures/` du dépôt d'origine, listées dans son INDEX.md : avant `20261209-1545-coque-*.png` (8), après `20261209-1557-coque-*.png` (8) : depot-accueil, -circuit, -plan, -lots, -equipe, -journal, alpha-accueil, amont-accueil.
-## Relevé après rebase sur main 1927400 (10/12, commit 8d103e3)
+## Relevé après rebase sur main 1927400 (10/12, commits 8d103e3 puis correctif CLS)
 - Même relevé (Edge sans tête, 1 440 × 900, lu à 6,5 s) : depot-sessions `#/accueil` … `#/journal`, amont `#/circuit` et `#/accueil`, depot-alpha `#/inconnue` : une seule vue visible, `aria-current` sur sa seule entrée, 0 erreur.
-- CLS : 0 sur toutes les vues sauf Accueil en portée dépôt (0,040 depot-sessions, 0,049 depot-alpha), un seul décalage à la première lecture : la section « À toi » de b15b se remplit et pousse `#racine`. Sur main sans la coque, même page : 0,110 et 0,106. Aucun décalage après la première lecture.
+- CLS : sur b3e7608, Accueil en portée dépôt à 0,040 (depot-sessions) et 0,049 (depot-alpha) : « Lecture… » posé dans `#racine` était poussé par la section « À toi » (b15b) remplie à la première lecture (main sans la coque : 0,110 et 0,106 ; relecture controleur, critère 5 en écart). Correctif : « Lecture… » posé dans `#accueil`, que la première lecture remplace ; `#racine` part vide. Relevé refait : CLS 0 sur les 12 adresses (dont depot-alpha et depot-accueil `#/accueil`), 0 erreur.
 - Accueil (b15b) « Localiser » : la carte du lot est dans la vue Lots, cachée ; `aller` (web/app.mjs) ouvre la vue (`#/lots`) avant le focus. Relevé depot-accueil : vue Lots seule, focus sur le bouton du lot, 0 erreur.
 ## Tests modifiés
 - aucun

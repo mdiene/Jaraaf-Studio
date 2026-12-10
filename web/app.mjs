@@ -29,7 +29,10 @@ let lecture = { etat: null, erreur: null };
 const aller = n => {
   if (!n) throw new Error('absent');
   const vue = n.closest('.vue'); // B15a : la cible peut être dans une vue cachée (Lots) ; on l'ouvre d'abord
-  if (vue?.hidden) { location.hash = `#/${vue.id.slice(4)}`; vue.hidden = false; }
+  if (vue?.hidden) {
+    for (const s of document.querySelectorAll('.vue')) s.hidden = s !== vue; // tout de suite : le défilement vise la vue seule
+    location.hash = `#/${vue.id.slice(4)}`;
+  }
   n.scrollIntoView({ block: 'center' });
   n.focus({ preventScroll: true });
 };
