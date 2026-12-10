@@ -32,9 +32,3 @@ Skills chargés : scratch-methode, seetkat. Aucun absent. Worktree : .scratch\wo
 - Reprise : 1. lire reponses\ de Jaraaf ; 2. option A (grille) ou B (tour 3) en session neuve ; 3. seetkat OK puis citer, queue.
 - Décision Moussa (09/12) sur T-20261209-1615 : option A. Fait : règle ajoutée à scratch-kit/templates/REVIEW.template.md, rendue dans scratch-kit/_sorties/jaraaf-studio/REVIEW.md (diff : un paragraphe).
 - Reste, dans l'ordre : 1. Moussa : `pwsh -File C:\IT-Mozaic\scratch-kit\outils\maj-depot.ps1 -HostRepo C:\IT-Mozaic\jaraaf-studio` (OUI sur REVIEW.md), commit sur main ; 2. session neuve : rebase lot/r3-servir-web sur main, porte -Name r3-servir-web, citer, `scratch.ps1 seetkat` ; 3. si OK : .scratch/revues/r3-servir-web.md puis queue.
-- [auto] étape porte : FAIL (bf9fcf94f4) 2026-12-09T15:59:03Z
-- [auto] étape porte : PASS (d3778fdff1) 2026-12-09T15:59:56Z
-- [auto] étape relecture : ECARTS (d3778fdff1) 2026-12-09T16:01:30Z
-- [auto] étape porte : PASS (d6b6311a60) 2026-12-09T16:02:36Z
-- [auto] étape relecture : ECARTS (d6b6311a60) 2026-12-09T16:03:54Z
-- [auto] étape porte : PASS (ce3bf439a9) 2026-12-09T16:05:57Z

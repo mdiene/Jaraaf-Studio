@@ -14,3 +14,4 @@ Skills : scratch-methode, frontend-design, ecc:accessibility. Worktree .scratch\
 2. Session neuve dans le worktree : scratch.ps1 review -Name b15a-coque ; si OK, queue, merge, preuve.
 3. Puis b15b-accueil (accueil À toi, titre « (n) Jaraaf Studio »), depuis main après fusion.
 - [auto] étape porte : PASS (b3e7608eeb) 2026-12-10T11:23:33Z
+- [auto] étape porte : PASS (91ca333a67) 2026-12-10T11:29:49Z
