@@ -47,16 +47,23 @@ export function urlSource(recherche) {
   return `../fixtures/${/^[a-z0-9-]+$/.test(f) ? f : 'amont'}.json`;
 }
 
-// Rend toujours {etat, erreur} : en échec, l'état précédent est gardé.
+// Rend toujours {etat, erreur, cause} : en échec, l'état précédent est gardé ;
+// cause « reseau » si la requête n'aboutit pas (rejet, délai), « lecture » si la réponse est inutilisable.
+const delai = e => e?.name === 'TimeoutError' || e?.name === 'AbortError';
 export async function lire(avant, url, requete = fetch) {
+  let r;
   try {
-    const r = await requete(url, { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(4000) });
+    r = await requete(url, { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(4000) });
+  } catch (e) {
+    return { etat: avant.etat, erreur: e.message, cause: 'reseau' };
+  }
+  try {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const etat = await r.json();
     const raison = controler(etat);
     if (raison) throw new Error(raison);
-    return { etat, erreur: null };
+    return { etat, erreur: null, cause: null };
   } catch (e) {
-    return { etat: avant.etat, erreur: e.message };
+    return { etat: avant.etat, erreur: e.message, cause: delai(e) ? 'reseau' : 'lecture' };
   }
 }

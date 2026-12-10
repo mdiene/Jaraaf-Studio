@@ -10,6 +10,8 @@ const objet = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const nombre = v => typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null;
 // Affichage seulement, une décimale tronquée (5,99 Go ne s'écrit pas « 6 Go ») ; les seuils comparent la valeur lue.
 const fr = v => String(Math.floor(v * 10) / 10).replace('.', ',');
+// Au-delà du seuil rouge, arrondi vers le haut : 60,05 s ne s'écrit pas « 60 s : au-delà de 60 s » (b21b).
+const frHaut = v => String(Math.ceil(v * 10) / 10).replace('.', ',');
 
 export function niveauNatt(s, seuils = SEUILS) {
   const v = nombre(s);
@@ -31,8 +33,9 @@ export function prevol(etat, seuils = SEUILS) {
     raison: niveau === ND ? `${nom} : non relevé` : raison(),
   });
   const { ambre_des_s: ambre, rouge_au_dela_s: rouge } = seuils.natt;
-  const s = () => `${fr(p.natt_s)} s`, go = () => `${fr(p.ram_libre_go)} Go`, git = () => GIT[p.git];
+  const go = () => `${fr(p.ram_libre_go)} Go`, git = () => GIT[p.git];
   const nNatt = niveauNatt(p.natt_s, seuils), nRam = niveauRam(p.ram_libre_go, seuils);
+  const s = () => `${(nNatt === 'rouge' ? frHaut : fr)(p.natt_s)} s`;
   const voyants = [
     voyant('natt', 'Relevé Natt', nNatt, s, () => `Relevé Natt ${s()} : ${
       { vert: `sous ${fr(ambre)} s`, ambre: `entre ${fr(ambre)} s et ${fr(rouge)} s`, rouge: `au-delà de ${fr(rouge)} s` }[nNatt]}`),

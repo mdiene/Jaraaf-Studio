@@ -8,3 +8,7 @@ export const SEUILS = Object.freeze({
   // Git : propre, modifié, conflit.
   git: Object.freeze({ propre: 'vert', modifie: 'ambre', conflit: 'rouge' }),
 });
+
+// Coupure de flux (b21b) : aucun battement (`genere`) depuis plus de 15 s. Critère de réussite de la mission pré-vol,
+// validé par Moussa (Natt écrit toutes les 10 s) ; export séparé pour ne pas changer SEUILS.
+export const SEUILS_COUPURE = Object.freeze({ sans_battement_au_dela_s: 15 });

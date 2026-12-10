@@ -1,0 +1,35 @@
+{
+ "schema": "etat-circuit/1",
+ "genere": "2026-12-10T09:59:54Z",
+ "portee": "depot",
+ "trousse": {
+  "kit": "0.28",
+  "methode": "3.1"
+ },
+ "projet": {
+  "nom": "projet-coupure",
+  "registre_compile": "2026-12-09T09:59:00Z",
+  "perime": false,
+  "kpi": {
+   "branches_ouvertes": 0,
+   "decisions_c": 0,
+   "tickets_s": 0,
+   "tickets_j": 0,
+   "a_faire": 0,
+   "lots_fusionnes": 0
+  }
+ },
+ "acteurs": [],
+ "branches": [],
+ "tickets": [],
+ "xamxam": {
+  "index_lignes": 12,
+  "index_plafond": 200,
+  "lecons": 0,
+  "lecons_plafond": 30,
+  "a_revoir": 0,
+  "usage": 0
+ },
+ "flux": [],
+ "alertes": []
+}
